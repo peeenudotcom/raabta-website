@@ -1,0 +1,680 @@
+/* ==========================================================================
+   Home — The journey of a hello
+   One object (.jy-obj) changes form across the story. Its surface, lime accent
+   and shadow never change, which is what ties the scenes together.
+   ========================================================================== */
+
+.jy-obj {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(16, 32, 26, 0.08);
+  box-shadow:
+    0 2px 4px rgba(7, 26, 18, 0.05),
+    0 40px 80px -30px rgba(7, 26, 18, 0.45);
+  color: var(--ink);
+}
+/* The constant accent: a soft lime halo that follows the object's shape */
+.jy-obj {
+  outline: 6px solid rgba(var(--lime-rgb), 0.35);
+  outline-offset: 0;
+}
+
+/* ---- forms (shared) ---- */
+.jy-form {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.jy-form b {
+  font-weight: 600;
+}
+.jy-form small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.jy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px 12px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+/* hello */
+.f-hello {
+  padding: 18px 22px 20px 26px;
+}
+.jy-hello-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.jy-hello-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.jy-hello-head .when {
+  font-size: 11px;
+  color: var(--muted);
+  align-self: flex-start;
+}
+.f-hello p {
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* inbox */
+.jy-inbox {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  height: calc(100% - 48px);
+}
+.jy-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 6px 8px 10px;
+  border-right: 1px solid var(--line);
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.jy-list li {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 8px;
+  border-radius: 10px;
+}
+.jy-list li.on {
+  background: var(--tint-2);
+}
+.jy-list li div {
+  min-width: 0;
+}
+.jy-list .chip {
+  margin-top: 3px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+}
+.jy-thread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #f6f2e8;
+}
+.jy-thread-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.jy-thread-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.jy-assign {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 500;
+}
+.jy-thread-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 14px;
+}
+.jy-thread-body .bubble,
+.jy-remind-body .bubble {
+  font-size: 13.5px;
+}
+.jy-sys {
+  align-self: center;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 32, 26, 0.06);
+  color: var(--ink-2);
+}
+
+/* calendar */
+.f-cal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f6f2e8;
+}
+.jy-book-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px 0 22px;
+  background: #f6f2e8;
+}
+.f-cal .bubble {
+  max-width: 86%;
+}
+.jy-chose {
+  align-self: flex-start;
+}
+/* WhatsApp-style tappable time buttons */
+.jy-slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  max-width: 86%;
+  align-self: flex-end;
+  width: 100%;
+}
+.jy-slots > span {
+  text-align: center;
+  padding: 9px 0;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper, #fff);
+  color: var(--accent-text);
+  border: 1px solid rgba(var(--tint-line-rgb), 0.16);
+}
+.jy-slots .jy-pick {
+  background: var(--lime);
+  color: var(--night);
+  border-color: var(--lime-deep);
+}
+.f-cal .jy-book-body {
+  flex: 1;
+}
+.jy-confirm {
+  margin: 12px 18px 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--tint-2);
+  border: 1px solid rgba(var(--tint-line-rgb), 0.16);
+}
+.jy-confirm .check {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+
+/* reminder & follow-up */
+.f-remind {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.jy-remind-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px 22px;
+  background: #f6f2e8;
+}
+.jy-day {
+  align-self: center;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.jy-qr {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.jy-qr span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+.f-remind .bubble {
+  max-width: 88%;
+}
+
+/* tile */
+.f-tile {
+  padding: 18px 18px 18px 24px;
+}
+.jy-tile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+/* next — three dots waiting for the next conversation */
+.f-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 100%;
+}
+.f-next i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--moss);
+  animation: jy-dot 1.4s infinite ease-in-out;
+}
+.f-next i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.f-next i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+@keyframes jy-dot {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  35% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* ---- workspace tiles ---- */
+.jy-tile {
+  width: 230px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(251, 248, 241, 0.96);
+  border: 1px solid rgba(16, 32, 26, 0.06);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  color: var(--ink);
+  font-size: 13px;
+}
+.jy-tile h4 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--f-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.jy-tile p {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+}
+.jy-tile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.jy-tile li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.jy-tile li small {
+  margin-left: auto;
+  color: var(--muted);
+}
+.jy-tile li.on {
+  background: var(--lime);
+}
+.jy-tile li.on small {
+  color: var(--night);
+}
+.jy-tile dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 12px;
+}
+.jy-tile dt {
+  color: var(--muted);
+}
+.jy-tile dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.jy-illus {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Pinned mode
+   ========================================================================== */
+
+.jy--pinned .story-stage {
+  height: 100vh;
+  height: 100svh;
+}
+.jy--pinned .story-grid {
+  height: 100%;
+  padding-top: 72px;
+}
+.jy--pinned .copy-stack {
+  position: relative;
+  height: 100%;
+  display: grid;
+  align-items: center;
+}
+.jy--pinned .copy-stack > * {
+  grid-area: 1 / 1;
+}
+.jy--pinned .jy-copy:not([data-s='0']),
+.jy--pinned .jy-finale {
+  visibility: hidden;
+  opacity: 0;
+}
+.jy--pinned .bigword:not([data-s='0']) {
+  opacity: 0;
+}
+.jy--pinned .bigword[data-s='0'] {
+  opacity: 1;
+}
+
+.jy-anchor {
+  position: relative;
+  height: 100%;
+  pointer-events: none;
+}
+.jy-rig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.jy--pinned .jy-obj {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  width: 400px;
+  height: 136px;
+  border-radius: 24px 24px 24px 6px;
+  overflow: visible;
+  z-index: 3;
+}
+/* Forms sit at their own fixed size, centred; the object clips them while it reshapes. */
+.jy-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.jy--pinned .jy-clip > .jy-form {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: calc(var(--w) / -2);
+  margin-top: calc(var(--h) / -2);
+  width: var(--w);
+  height: var(--h);
+}
+.jy--pinned .f-hello {
+  --w: 400px;
+  --h: 136px;
+}
+.jy--pinned .f-inbox {
+  --w: 560px;
+  --h: 400px;
+}
+.jy--pinned .f-cal {
+  --w: 420px;
+  --h: 420px;
+}
+.jy--pinned .f-remind {
+  --w: 380px;
+  --h: 360px;
+}
+.jy--pinned .f-tile {
+  --w: 250px;
+  --h: 136px;
+}
+.jy--pinned .f-next {
+  --w: 96px;
+  --h: 50px;
+}
+.jy--pinned .jy-clip > .jy-form:not(.f-hello) {
+  visibility: hidden;
+  opacity: 0;
+}
+.jy--pinned .jy-chip:not([data-s='0']) {
+  visibility: hidden;
+  opacity: 0;
+}
+.jy--pinned .jy-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.jy--pinned .jy-tile {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+}
+.jy--pinned .jy-illus {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 96px;
+  text-align: center;
+}
+
+.jy-top {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 92px;
+  translate: -50% 0;
+  width: min(820px, calc(100% - 2 * var(--gutter)));
+  text-align: center;
+}
+.jy-top h2 {
+  font-size: clamp(34px, 3.6vw, 58px);
+  margin: 10px 0 0;
+}
+.jy-finale {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  translate: -50% -30%;
+  width: min(1000px, calc(100% - 2 * var(--gutter)));
+  text-align: center;
+}
+.jy-finale h2,
+.jy-finale-static h2 {
+  font-size: clamp(48px, 6.4vw, 110px);
+  line-height: 0.98;
+  color: var(--ivory);
+}
+.jy-finale h2 .voice,
+.jy-finale-static h2 .voice {
+  display: block;
+  color: var(--lime);
+}
+.jy-finale-ctas {
+  justify-content: center;
+  margin-top: 34px;
+}
+.jy .on-dark-scene .btn-ghost {
+  color: var(--ivory);
+  border-color: rgba(244, 239, 228, 0.3);
+}
+
+/* Scale the stage to the viewport */
+@media (min-width: 1440px) and (min-height: 880px) {
+  .jy-anchor {
+    zoom: 1.12;
+  }
+}
+@media (max-height: 800px) {
+  .jy-anchor {
+    zoom: 0.88;
+  }
+}
+@media (max-height: 700px) {
+  .jy-anchor {
+    zoom: 0.78;
+  }
+}
+@media (max-width: 1180px) {
+  .jy-anchor {
+    zoom: 0.84;
+  }
+}
+@media (max-width: 1180px) and (max-height: 760px) {
+  .jy-anchor {
+    zoom: 0.74;
+  }
+}
+
+/* ==========================================================================
+   Static mode — mobile and reduced motion. Same story, stacked.
+   ========================================================================== */
+
+.jy-static {
+  padding-top: 110px;
+}
+.jy-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(56px, 9vw, 110px) 0;
+}
+.jy-scene > * {
+  min-width: 0;
+}
+.jy-scene + .jy-scene {
+  border-top: 1px solid var(--line);
+}
+.jy-scene--dark {
+  position: relative;
+  color: var(--ivory);
+  border-top: 0 !important;
+}
+.jy-scene--dark::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: var(--night);
+  z-index: -1;
+}
+.jy-card-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.jy-card {
+  width: 100%;
+  overflow: hidden;
+}
+.jy-card.c-hello {
+  max-width: 400px;
+  border-radius: 24px 24px 24px 6px;
+}
+.jy-card.c-inbox {
+  max-width: 560px;
+  border-radius: 22px;
+}
+.jy-card.c-booking {
+  max-width: 420px;
+  border-radius: 22px;
+}
+.jy-card.c-followup {
+  max-width: 400px;
+  border-radius: 24px 24px 24px 6px;
+}
+.jy-card.c-tile {
+  max-width: 280px;
+  border-radius: 18px;
+}
+.jy-card.c-next {
+  width: 96px;
+  height: 50px;
+  border-radius: 25px 25px 25px 6px;
+  margin: 0 auto 28px;
+}
+.jy--static .jy-confirm {
+  margin-top: 6px;
+}
+.jy--static .jy-inbox {
+  height: auto;
+}
+
+.jy-world-static {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.jy-world-static .jy-tile {
+  width: auto;
+}
+.jy-world-static .jy-card {
+  max-width: none;
+  grid-column: 1 / -1;
+}
+.jy-scene--dark .scene-copy h2 {
+  color: var(--ivory);
+}
+.jy-finale-static {
+  display: block;
+  text-align: center;
+  padding-bottom: clamp(80px, 12vw, 140px);
+}
+
+@media (max-width: 899px) {
+  .jy-scene {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .jy-inbox {
+    grid-template-columns: 1fr;
+  }
+  .jy-list {
+    display: none;
+  }
+  .jy-world-static {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-next i {
+    animation: none;
+    opacity: 0.7;
+  }
+}

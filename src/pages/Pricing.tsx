@@ -1,0 +1,308 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import { FinalCTA } from '../components/Chrome'
+import { gsap, prefersReducedMotion, useReveals } from '../lib/motion'
+import { LINKS, MATRIX, MESSAGE_RATES, PLANS, inr } from '../lib/site'
+
+type Cycle = 'monthly' | 'yearly'
+
+function BillingToggle({ cycle, setCycle }: { cycle: Cycle; setCycle: (c: Cycle) => void }) {
+  const wrap = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState({ left: 5, width: 0 })
+  useLayoutEffect(() => {
+    const measure = () => {
+      const btn = wrap.current?.querySelector<HTMLButtonElement>(`[data-c="${cycle}"]`)
+      if (btn) setPill({ left: btn.offsetLeft, width: btn.offsetWidth })
+    }
+    measure()
+    document.fonts?.ready.then(measure)
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [cycle])
+  return (
+    <div className="billing-toggle" ref={wrap} role="group" aria-label="Billing period">
+      <span className="pill" style={{ left: pill.left, width: pill.width }} aria-hidden />
+      <button type="button" data-c="monthly" aria-pressed={cycle === 'monthly'} onClick={() => setCycle('monthly')}>
+        Monthly
+      </button>
+      <button type="button" data-c="yearly" aria-pressed={cycle === 'yearly'} onClick={() => setCycle('yearly')}>
+        Yearly <span className="save">2 months free</span>
+      </button>
+    </div>
+  )
+}
+
+function Amount({ value }: { value: number }) {
+  const el = useRef<HTMLElement>(null)
+  const prev = useRef(value)
+  useLayoutEffect(() => {
+    if (!el.current) return
+    if (prefersReducedMotion() || prev.current === value) {
+      el.current.textContent = inr(value)
+      prev.current = value
+      return
+    }
+    const o = { v: prev.current }
+    const tw = gsap.to(o, {
+      v: value,
+      duration: 0.7,
+      ease: 'power3.out',
+      onUpdate: () => {
+        if (el.current) el.current.textContent = inr(Math.round(o.v))
+      },
+    })
+    prev.current = value
+    return () => {
+      tw.kill()
+    }
+  }, [value])
+  // Text is written imperatively (so it can count); React owns no children here.
+  return <b ref={el} />
+}
+
+function CostCalculator() {
+  const [count, setCount] = useState(500)
+  const [type, setType] = useState<'promo' | 'utility'>('promo')
+  const rate = type === 'promo' ? 0.99 : 0.13
+  const base = count * rate
+  const gst = base * 0.18
+  return (
+    <div className="calc">
+      <label htmlFor="calc-range">
+        Estimate a campaign <span style={{ opacity: 0.7 }}>— illustrative, using the published rates</span>
+      </label>
+      <div className="calc-row">
+        <input
+          id="calc-range"
+          type="range"
+          min={50}
+          max={5000}
+          step={50}
+          value={count}
+          onChange={(e) => setCount(Number(e.target.value))}
+          aria-valuetext={`${count} recipients`}
+        />
+        <output htmlFor="calc-range">{count.toLocaleString('en-IN')}</output>
+      </div>
+      <div className="calc-row" role="radiogroup" aria-label="Message type" style={{ marginTop: 12 }}>
+        <label style={{ display: 'inline-flex', gap: 8, alignItems: 'center', margin: 0 }}>
+          <input type="radio" name="mt" checked={type === 'promo'} onChange={() => setType('promo')} /> Promotion (₹0.99)
+        </label>
+        <label style={{ display: 'inline-flex', gap: 8, alignItems: 'center', margin: 0 }}>
+          <input type="radio" name="mt" checked={type === 'utility'} onChange={() => setType('utility')} /> Reminder or update (₹0.13)
+        </label>
+      </div>
+      <p className="calc-out" aria-live="polite">
+        {count.toLocaleString('en-IN')} messages × ₹{rate.toFixed(2)} = <b>{inr(Math.round(base * 100) / 100)}</b> +{' '}
+        {inr(Math.round(gst * 100) / 100)} GST. Failed messages and opted-out contacts cost nothing.
+      </p>
+    </div>
+  )
+}
+
+export default function Pricing() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [cycle, setCycle] = useState<Cycle>('monthly')
+  useReveals(ref)
+
+  return (
+    <div ref={ref}>
+      <header className="page-hero">
+        <div className="wrap">
+          <span className="eyebrow" data-reveal>
+            <span className="dot" /> Pricing
+          </span>
+          <h1 data-reveal data-delay="0.05">
+            Pay for the plan. <span className="voice">Messages at cost + 15%.</span>
+          </h1>
+          <p className="lede" data-reveal data-delay="0.1">
+            Software is priced monthly or yearly. Messages are prepaid from a wallet you top up in the app. Every
+            price is in Indian rupees and before 18% GST.
+          </p>
+          <div data-reveal data-delay="0.15">
+            <BillingToggle cycle={cycle} setCycle={setCycle} />
+          </div>
+        </div>
+        <div className="ghost-word" aria-hidden data-speed="-0.15">
+          ₹
+        </div>
+      </header>
+
+      <section className="wrap" aria-label="Plans" style={{ paddingBottom: 'clamp(70px, 9vw, 120px)' }}>
+        <div className="plans">
+          {PLANS.map((p, i) => {
+            const price = cycle === 'monthly' ? p.monthly : p.yearly
+            return (
+              <article key={p.id} className={`plan ${p.popular ? 'pop' : ''}`} data-reveal data-delay={i * 0.08} aria-labelledby={`plan-${p.id}`}>
+                {p.popular && <span className="chip lime badge">Most popular</span>}
+                <h3 id={`plan-${p.id}`}>{p.name}</h3>
+                <p className="for">{p.for}</p>
+                <div className="amount">
+                  <Amount value={price} />
+                  <span>{cycle === 'monthly' ? '/ month' : '/ year'} + GST</span>
+                </div>
+                <p className="sub">
+                  {cycle === 'monthly'
+                    ? `${inr(Math.round(p.monthly * 118) / 100)} a month with GST`
+                    : `Two months free · ${inr(Math.round(p.yearly * 118) / 100)} a year with GST`}
+                </p>
+                <a className={`btn ${p.popular ? 'btn-lime' : ''}`} href={LINKS.trial}>
+                  Start free trial <span className="arrow">→</span>
+                </a>
+                <dl>
+                  {p.limits.map((l) => (
+                    <div key={l.label} style={{ display: 'contents' }}>
+                      <dt>{l.label}</dt>
+                      <dd>
+                        {l.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul>
+                  {p.includes.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </article>
+            )
+          })}
+        </div>
+        <p style={{ marginTop: 22, color: 'var(--muted)', fontSize: 15, maxWidth: '60em' }}>
+          Every trial gets 14 days of everything in Growth, with ₹100 of messages and 50 AI replies. No card
+          needed. When it ends nothing is deleted; sending simply pauses until you pick a plan. Done-for-you setup is ₹2,999 once, and free on any yearly plan.
+        </p>
+      </section>
+
+      <section className="section on-dark" aria-labelledby="msg-title">
+        <div className="wrap rates">
+          <div>
+            <span className="eyebrow">
+              <span className="dot" /> What messages cost
+            </span>
+            <h2 id="msg-title" style={{ fontSize: 'clamp(40px, 5vw, 80px)', margin: '16px 0 20px' }} data-reveal>
+              WhatsApp's own rate, <span className="voice" style={{ color: 'var(--lime)' }}>plus 15%.</span>
+            </h2>
+            <p className="lede" data-reveal>
+              We run the account and pay Meta, so there is no separate Meta bill and no card attached to a
+              WhatsApp account. Only messages actually sent are charged, and you see a campaign's cost before you
+              confirm. When WhatsApp changes its rates, ours follow.
+            </p>
+            <CostCalculator />
+          </div>
+          <div>
+            <ul className="rate-table">
+              {MESSAGE_RATES.map((r) => (
+                <li key={r.type} data-reveal>
+                  <div>
+                    <b>{r.type}</b>
+                    <small>{r.meta}</small>
+                  </div>
+                  <span className={r.price.length > 8 ? 'long' : ''}>{r.price}</span>
+                </li>
+              ))}
+            </ul>
+            <p style={{ marginTop: 14, fontSize: 14, color: 'rgba(244,239,228,.6)' }}>
+              Per message, before 18% GST. Free replies are per number, per month.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="matrix-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="matrix-title" data-reveal>
+              Compare <span className="voice">every plan.</span>
+            </h2>
+            <p className="lede" data-reveal>
+              Every plan includes the shared inbox, campaigns and bookings. Bigger plans add people, calendars,
+              automation and AI.
+            </p>
+          </div>
+          <div className="matrix-wrap" data-reveal>
+            <table className="matrix">
+              <caption>Plan features and limits. Figures checked against raabta.tarahutaibuilds.com/pricing.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Starter</th>
+                  <th scope="col" className="col-pop">Growth</th>
+                  <th scope="col">Pro</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MATRIX.map((row) => (
+                  <tr key={row.feature}>
+                    <th scope="row">{row.feature}</th>
+                    {(['starter', 'growth', 'pro'] as const).map((k) => {
+                      const v = row[k]
+                      return (
+                        <td key={k} className={k === 'growth' ? 'col-pop' : ''}>
+                          {v === true ? (
+                            <span className="yes" aria-label="Included">✓</span>
+                          ) : v === false ? (
+                            <span className="no" aria-label="Not included">—</span>
+                          ) : (
+                            v
+                          )}
+                        </td>
+                      )
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="fine-title">
+        <div className="wrap">
+          <h2 id="fine-title" className="sr-only">
+            The details
+          </h2>
+          <div className="notes">
+            <div className="note" data-reveal>
+              <h3>GST</h3>
+              <p>Prices are in Indian rupees and exclude GST. 18% GST is added to plans and to wallet top-ups at checkout.</p>
+              <p>For example, Starter with GST comes to ₹824.82 a month.</p>
+            </div>
+            <div className="note" data-reveal data-delay="0.06">
+              <h3>How contacts are counted</h3>
+              <p>Only people who are currently subscribed count towards your plan. Anyone who has opted out doesn't.</p>
+            </div>
+            <div className="note" data-reveal>
+              <h3>Changing or cancelling</h3>
+              <p>Pay monthly or yearly and stop any time — no notice period, no cancellation fee.</p>
+              <p>
+                <a className="text-link" href={LINKS.refunds}>
+                  Read the refunds &amp; cancellation policy
+                </a>
+              </p>
+            </div>
+            <div className="note" data-reveal data-delay="0.06">
+              <h3>Plan limits</h3>
+              <p>
+                Limits cover contacts, team logins, booking calendars and included AI replies. Message charges are
+                separate and come from your wallet.
+              </p>
+              <p>
+                <a className="text-link" href={LINKS.pricingDetails}>
+                  See the full pricing page
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FinalCTA
+        title={
+          <>
+            Try Growth <span className="voice">free</span> for 14 days.
+          </>
+        }
+      />
+    </div>
+  )
+}

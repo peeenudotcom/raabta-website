@@ -1,0 +1,206 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { FinalCTA } from '../components/Chrome'
+import { AiMock, BookingMock, CampaignMock, EcosystemMock, InboxMock } from '../components/Mocks'
+import { useReveals } from '../lib/motion'
+import { FEATURE_COUNT, GROUPS, PLAN_LABEL, THEMES, type PlanTag } from '../lib/features'
+import '../product.css'
+
+type Filter = 'any' | PlanTag
+
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'any', label: 'Everything' },
+  { id: 'all', label: 'In every plan' },
+  { id: 'growth', label: 'Added in Growth' },
+  { id: 'pro', label: 'Added in Pro' },
+]
+
+const VISUALS: Record<string, ReactNode> = {
+  inbox: <InboxMock />,
+  ai: <AiMock />,
+  campaigns: <CampaignMock />,
+  bookings: <BookingMock />,
+  automations: <EcosystemMock />,
+}
+
+export default function Product() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<Filter>('any')
+  const [theme, setTheme] = useState(THEMES[0].id)
+  useReveals(ref)
+
+  const q = query.trim().toLowerCase()
+  const groups = useMemo(
+    () =>
+      GROUPS.map((g) => ({
+        ...g,
+        items: g.items.filter((f) => {
+          const plan = f.plan ?? g.plan ?? 'all'
+          if (filter !== 'any' && plan !== filter) return false
+          if (!q) return true
+          return `${f.t} ${f.d} ${g.title}`.toLowerCase().includes(q)
+        }),
+      })).filter((g) => g.items.length > 0),
+    [q, filter],
+  )
+  const shown = groups.reduce((n, g) => n + g.items.length, 0)
+  const narrowed = q !== '' || filter !== 'any'
+
+  // Highlight the theme in view
+  useEffect(() => {
+    const els = THEMES.map((t) => document.getElementById(`theme-${t.id}`)).filter(Boolean) as HTMLElement[]
+    const io = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (vis[0]) setTheme(vis[0].target.id.replace('theme-', '') as typeof theme)
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [groups])
+
+  return (
+    <div ref={ref} className="prod">
+      <header className="page-hero prod-hero">
+        <div className="wrap">
+          <span className="eyebrow" data-reveal>
+            <span className="dot" /> Product
+          </span>
+          <h1 data-reveal data-delay="0.05">
+            Every feature, <span className="voice">in one place.</span>
+          </h1>
+          <p className="lede" data-reveal data-delay="0.1">
+            {FEATURE_COUNT} features across WhatsApp and Instagram. Tap any one to see what it does.
+          </p>
+
+          <div className="prod-tools" data-reveal data-delay="0.15">
+            <label className="prod-search">
+              <span className="sr-only">Search features</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" strokeLinecap="round" />
+              </svg>
+              <input
+                type="search"
+                placeholder="Search: booking, Hindi, STOP, Instagram…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+            <div className="prod-filter" role="group" aria-label="Filter by plan">
+              {FILTERS.map((f) => (
+                <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="prod-count" aria-live="polite">
+            {narrowed ? (
+              <>
+                Showing <b>{shown}</b> of {FEATURE_COUNT}
+                <button type="button" onClick={() => (setQuery(''), setFilter('any'))}>
+                  Clear
+                </button>
+              </>
+            ) : (
+              <>Prices for each plan are on the pricing page.</>
+            )}
+          </p>
+        </div>
+        <div className="ghost-word" aria-hidden data-speed="-0.15">
+          Raabta
+        </div>
+      </header>
+
+      {!narrowed && (
+        <nav className="prod-themes" aria-label="Feature themes">
+          <div className="wrap">
+            {THEMES.map((t) => (
+              <a key={t.id} href={`#theme-${t.id}`} aria-current={theme === t.id ? 'true' : undefined}>
+                {t.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+
+      <div className="wrap prod-body">
+        {shown === 0 && (
+          <div className="prod-empty">
+            <p>Nothing matches “{query}”.</p>
+            <button type="button" className="btn btn-ghost" onClick={() => (setQuery(''), setFilter('any'))}>
+              Show every feature
+            </button>
+          </div>
+        )}
+
+        {THEMES.map((t) => {
+          const tg = groups.filter((g) => g.theme === t.id)
+          if (!tg.length) return null
+          return (
+            <section key={t.id} id={`theme-${t.id}`} className="prod-theme" aria-labelledby={`th-${t.id}`}>
+              {t.id === 'run' && <span id="more" className="prod-alias" />}
+              {!narrowed && (
+                <div className="prod-theme-head">
+                  <h2 id={`th-${t.id}`}>{t.label}</h2>
+                  <p>{t.line}</p>
+                </div>
+              )}
+              {narrowed && (
+                <h2 id={`th-${t.id}`} className="sr-only">
+                  {t.label}
+                </h2>
+              )}
+
+              {tg.map((g) => {
+                const vis = !narrowed && VISUALS[g.id]
+                return (
+                  <article key={g.id} id={g.id} className={`prod-group${vis ? ' has-vis' : ''}`} aria-labelledby={`g-${g.id}`}>
+                    <div className="prod-group-head">
+                      <h3 id={`g-${g.id}`}>{g.title}</h3>
+                      {g.plan && <span className="chip lime">{PLAN_LABEL[g.plan]}</span>}
+                      <p>{g.summary}</p>
+                      {vis && <div className="prod-vis">{vis}</div>}
+                    </div>
+                    <ul className="prod-grid" key={`${q}-${filter}`}>
+                      {g.items.map((f) => {
+                        const plan = f.plan && f.plan !== g.plan ? f.plan : null
+                        return (
+                          <li key={f.t}>
+                            <details open={narrowed || undefined}>
+                              <summary>
+                                <span className="t">{f.t}</span>
+                                {plan && <span className="pl">{PLAN_LABEL[plan]}</span>}
+                                <span className="plus" aria-hidden />
+                              </summary>
+                              <p>{f.d}</p>
+                            </details>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </article>
+                )
+              })}
+            </section>
+          )
+        })}
+
+        <p className="prod-foot">
+          Not on this list: the internal tools the Raabta team uses, and features still being built. Ask the team
+          about anything you need.
+        </p>
+      </div>
+
+      <FinalCTA
+        title={
+          <>
+            See it on <span className="voice">your own</span> number.
+          </>
+        }
+      />
+    </div>
+  )
+}
