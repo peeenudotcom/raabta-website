@@ -80,7 +80,7 @@ export default function Home() {
         // Hero: cards deal out of a stack, wordmark rises
         gsap.from('.h-fc-body', { y: 120, rotate: 0, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.15 })
         gsap.from('.h-word', { yPercent: 40, opacity: 0, duration: 1.3, ease: 'expo.out' })
-        gsap.to('.h-word', {
+        if (pin) gsap.to('.h-word', {
           yPercent: 18,
           ease: 'none',
           scrollTrigger: { trigger: '.h-hero', start: 'top top', end: 'bottom top', scrub: true },

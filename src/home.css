@@ -766,3 +766,34 @@
     transition: none !important;
   }
 }
+
+/* ---- phone fixes: campaign card chip + full wordmark ------------------- */
+.h-fc-content .chip {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.3;
+}
+@media (max-width: 899px) {
+  .h-word {
+    margin-top: 0;
+    font-size: 24vw;
+    line-height: 0.95;
+    padding-bottom: 0.12em;
+  }
+  .h-illus {
+    position: static;
+    margin: 0 0 16px;
+    text-align: center;
+    color: var(--muted);
+    mix-blend-mode: normal;
+  }
+}
+@media (max-width: 520px) {
+  .h-fc-content .chip {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 520px) {
+  .h-fan { height: 250px; }
+}
