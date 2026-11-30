@@ -797,3 +797,26 @@
 @media (max-width: 520px) {
   .h-fan { height: 250px; }
 }
+
+/* ---- desktop hero: cards sit above the wordmark, only tips overlap ----- */
+@media (min-width: 900px) {
+  .h-fan {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 268px;
+    margin-top: auto;
+  }
+  .h-fc {
+    left: 50%;
+    top: 50%;
+    width: 196px;
+    height: 240px;
+    margin: -120px 0 0 -98px;
+  }
+  .h-word {
+    margin-top: -18px;
+    font-size: clamp(110px, 15vw, 250px);
+  }
+}
