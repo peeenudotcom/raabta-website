@@ -78,8 +78,8 @@ export default function Home() {
         if (!motion) return
 
         // Hero: cards deal out of a stack, wordmark rises
-        gsap.from('.h-fc-body', { y: 120, rotate: 0, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.15 })
-        gsap.from('.h-word', { yPercent: 40, opacity: 0, duration: 1.3, ease: 'expo.out' })
+        gsap.fromTo('.h-fc-body', { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.15, clearProps: 'transform,opacity' })
+        gsap.fromTo('.h-word', { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' })
 
         // Split words open into the demo
         if (pin) {
