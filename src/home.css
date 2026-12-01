@@ -820,3 +820,37 @@
     font-size: clamp(110px, 15vw, 250px);
   }
 }
+
+/* Phones: the pinned demo screen must fit one screen */
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  .h-window .demo-stage {
+    background: var(--ivory);
+    padding: 8px 0;
+  }
+  .h-window .device {
+    height: min(520px, calc(100svh - 150px));
+  }
+}
+#demo-title:focus {
+  outline: none;
+}
+
+/* Hero copy: category, specific headline, trial terms */
+.h-hero-intro .eyebrow {
+  margin-bottom: 16px;
+}
+.h-hero-intro h1 {
+  max-width: 21ch;
+  margin-bottom: 14px;
+}
+.h-hero-sub {
+  margin: 0 0 22px;
+  max-width: 34em;
+  color: var(--ink-2);
+  font-size: clamp(16px, 1.3vw, 19px);
+}
+.h-hero-trial {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}

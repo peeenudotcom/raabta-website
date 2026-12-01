@@ -219,7 +219,10 @@ export default function Pricing() {
               automation and AI.
             </p>
           </div>
-          <div className="matrix-wrap" data-reveal>
+          <p className="matrix-cue" aria-hidden>
+            Swipe the table to see all three plans <span className="arrow">→</span>
+          </p>
+          <div className="matrix-wrap" data-reveal tabIndex={0} role="region" aria-label="Plan comparison table, scrolls sideways">
             <table className="matrix">
               <caption>Plan features and limits. Figures checked against raabta.tarahutaibuilds.com/pricing.</caption>
               <thead>

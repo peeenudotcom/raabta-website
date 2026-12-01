@@ -6,19 +6,40 @@ import Product from './pages/Product'
 import Solutions from './pages/Solutions'
 import Pricing from './pages/Pricing'
 import About from './pages/About'
+import SEO from './seo.json'
 
-const TITLES: Record<string, string> = {
-  '/': 'Raabta — WhatsApp campaigns, team inbox and bookings, the official way',
-  '/product': 'Product · Raabta',
-  '/solutions': 'Solutions · Raabta',
-  '/pricing': 'Pricing · Raabta',
-  '/about': 'About & contact · Raabta',
+type PageMeta = { title: string; description: string }
+const PAGES = SEO.pages as Record<string, PageMeta>
+
+function setMeta(attr: 'name' | 'property', key: string, value: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
+  if (!el) {
+    el = document.createElement('meta')
+    el.setAttribute(attr, key)
+    document.head.appendChild(el)
+  }
+  el.content = value
 }
 
+/** Keeps title, description, canonical and social tags right as people move between pages. */
 function Titles() {
   const { pathname } = useLocation()
   useEffect(() => {
-    document.title = TITLES[pathname] ?? 'Page not found · Raabta'
+    const page = PAGES[pathname]
+    document.title = page?.title ?? 'Page not found · Raabta'
+    if (!page) return
+    const url = SEO.site + (pathname === '/' ? '/' : pathname)
+    setMeta('name', 'description', page.description)
+    setMeta('property', 'og:title', page.title)
+    setMeta('property', 'og:description', page.description)
+    setMeta('property', 'og:url', url)
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'canonical'
+      document.head.appendChild(link)
+    }
+    link.href = url
   }, [pathname])
   return null
 }

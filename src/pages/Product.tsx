@@ -14,6 +14,24 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'pro', label: 'Added in Pro' },
 ]
 
+const TASKS = [
+  {
+    to: '#inbox',
+    k: 'Handle enquiries as a team',
+    d: 'One shared inbox. See who is waiting, assign a chat, and let the AI assistant answer the rest.',
+  },
+  {
+    to: '#bookings',
+    k: 'Fill your appointments',
+    d: 'Customers pick a time inside WhatsApp. Confirmations and reminders go out on their own.',
+  },
+  {
+    to: '#campaigns',
+    k: 'Send campaigns, cost shown first',
+    d: 'Message everyone who said yes, or one group, and see the exact cost before you press send.',
+  },
+]
+
 const VISUALS: Record<string, ReactNode> = {
   inbox: <InboxMock />,
   ai: <AiMock />,
@@ -71,8 +89,23 @@ export default function Product() {
             Every feature, <span className="voice">in one place.</span>
           </h1>
           <p className="lede" data-reveal data-delay="0.1">
-            {FEATURE_COUNT} features across WhatsApp and Instagram. Tap any one to see what it does.
+            Start with the three jobs most businesses hire Raabta for. The full list of {FEATURE_COUNT} features is below.
           </p>
+
+          <ul className="prod-tasks" data-reveal data-delay="0.12">
+            {TASKS.map((t, i) => (
+              <li key={t.to}>
+                <a href={t.to}>
+                  <span className="n">0{i + 1}</span>
+                  <b>{t.k}</b>
+                  <span className="d">{t.d}</span>
+                  <span className="go">
+                    See how <span className="arrow">→</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
 
           <div className="prod-tools" data-reveal data-delay="0.15">
             <label className="prod-search">

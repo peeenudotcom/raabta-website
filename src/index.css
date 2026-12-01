@@ -2954,3 +2954,45 @@ p {
     display: none;
   }
 }
+
+/* Pricing table on phones: swipe cue + feature names stay visible */
+.matrix-cue {
+  display: none;
+}
+@media (max-width: 700px) {
+  .matrix-cue {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+  .matrix-cue .arrow {
+    animation: cue-nudge 1.6s ease-in-out infinite;
+  }
+  .matrix th[scope='row'],
+  .matrix thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--paper);
+    box-shadow: 1px 0 0 var(--line);
+    min-width: 140px;
+  }
+}
+.matrix-wrap:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 3px;
+}
+@keyframes cue-nudge {
+  50% {
+    transform: translateX(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .matrix-cue .arrow {
+    animation: none;
+  }
+}

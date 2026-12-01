@@ -370,3 +370,62 @@
     transition: none !important;
   }
 }
+
+/* three buyer tasks */
+.prod-tasks {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.prod-tasks a {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.prod-tasks a:hover {
+  border-color: rgba(var(--tint-line-rgb), 0.4);
+  box-shadow: 0 16px 34px -24px rgba(var(--deep-rgb), 0.55);
+  transform: translateY(-2px);
+}
+.prod-tasks a:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 3px;
+}
+.prod-tasks .n {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+.prod-tasks b {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.prod-tasks .d {
+  flex: 1;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.prod-tasks .go {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+@media (max-width: 899px) {
+  .prod-tasks {
+    grid-template-columns: 1fr;
+  }
+}

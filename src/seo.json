@@ -1,0 +1,26 @@
+{
+  "site": "https://raabta-website.vercel.app",
+  "image": "/brand/raabta-logo-ink.png",
+  "pages": {
+    "/": {
+      "title": "Raabta — WhatsApp campaigns, team inbox and bookings, the official way",
+      "description": "Run campaigns, share an inbox and take bookings on WhatsApp. Raabta is built on the official WhatsApp Business API for shops, studios, clinics and coaches in India. 14 days free, no card needed."
+    },
+    "/product": {
+      "title": "Product · Raabta",
+      "description": "Every Raabta feature in one place: shared WhatsApp inbox, AI assistant in the customer's language, campaigns with the cost shown first, bookings and reminders, automations and analytics."
+    },
+    "/solutions": {
+      "title": "Solutions · Raabta",
+      "description": "How clinics, salons, studios, coaches, shops and creators use Raabta to answer enquiries, fill appointments and follow up on WhatsApp."
+    },
+    "/pricing": {
+      "title": "Pricing · Raabta",
+      "description": "Raabta plans from ₹699 a month plus GST. WhatsApp messages at Meta's own rate plus 15%, prepaid from a wallet, with the campaign cost shown before you send."
+    },
+    "/about": {
+      "title": "About & contact · Raabta",
+      "description": "Raabta is built in India by TARAHUT. Get in touch with the team about WhatsApp campaigns, the shared inbox, bookings or setting up your number."
+    }
+  }
+}

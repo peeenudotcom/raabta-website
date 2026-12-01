@@ -23,7 +23,16 @@ export const BEATS = 10
 const SLOTS = ['Sat 10:30', 'Sat 11:00', 'Sat 12:30', 'Sun 10:00']
 const HELLO = 'Hi! Do you have an appointment available?'
 
-export default function Demo({ embed = false, beat }: { embed?: boolean; beat?: number }) {
+export default function Demo({
+  embed = false,
+  beat,
+  onBeat,
+}: {
+  embed?: boolean
+  beat?: number
+  /** When the page drives the demo by scroll, taps ask the page to scroll to a beat. */
+  onBeat?: (b: number) => void
+}) {
   const [step, setStep] = useState<Step>(0)
   const [sent, setSent] = useState(false)
   const [assigned, setAssigned] = useState(false)
@@ -57,28 +66,36 @@ export default function Demo({ embed = false, beat }: { embed?: boolean; beat?: 
     const b = beat
     setSent(b >= 1)
     setAssigned(b >= 3)
-    setSlot(b >= 5 ? 'Sat 11:00' : null)
+    setSlot((prev) => (b >= 5 ? (prev ?? 'Sat 11:00') : null))
     setReminded(b >= 7)
     setAnswer(b >= 8 ? 'See you there' : null)
     setStep((b >= 9 ? 4 : b >= 6 ? 3 : b >= 4 ? 2 : b >= 2 ? 1 : 0) as Step)
   }, [beat])
 
+  const STEP_BEAT = [0, 2, 4, 6, 9]
   const send = () => {
+    if (onBeat) return onBeat(2)
     setSent(true)
     later(() => setStep(1), 900)
   }
   const assign = () => {
+    if (onBeat) return onBeat(4)
     setAssigned(true)
     later(() => setStep(2), 1600)
   }
   const pick = (s: string) => {
     if (slot) return
+    if (onBeat) {
+      setSlot(s)
+      return onBeat(6)
+    }
     setSlot(s)
     later(() => setStep(3), 2000)
   }
-  const remind = () => setReminded(true)
+  const remind = () => (onBeat ? onBeat(7) : setReminded(true))
   const reply = (a: string) => {
     if (answer) return
+    if (onBeat) return onBeat(9)
     setAnswer(a)
     later(() => setStep(4), 1200)
   }
@@ -94,7 +111,7 @@ export default function Demo({ embed = false, beat }: { embed?: boolean; beat?: 
           </span>
           {embed ? (
             <>
-              <h2 id="demo-title">
+              <h2 id="demo-title" tabIndex={-1}>
                 {beat !== undefined ? (
                   <>
                     Keep scrolling. <span className="voice">Watch it work.</span>
@@ -107,7 +124,7 @@ export default function Demo({ embed = false, beat }: { embed?: boolean; beat?: 
               </h2>
               <p className="lede">
                 {beat !== undefined
-                  ? 'One customer, from first hello to reminder. You can still tap a step to jump to it.'
+                  ? 'One customer, from first hello to reminder. Scroll, or tap to move ahead.'
                   : 'Play the customer and the team, from first hello to reminder.'}
               </p>
             </>
@@ -127,7 +144,7 @@ export default function Demo({ embed = false, beat }: { embed?: boolean; beat?: 
                   type="button"
                   className={i < step ? 'done' : ''}
                   aria-current={i === step ? 'step' : undefined}
-                  onClick={() => goTo(i as Step)}
+                  onClick={() => (onBeat ? onBeat(STEP_BEAT[i]) : goTo(i as Step))}
                 >
                   <span className="ic" aria-hidden>
                     {i < step ? <IconCheck /> : s.icon}
@@ -267,7 +284,7 @@ export default function Demo({ embed = false, beat }: { embed?: boolean; beat?: 
                     <a className="btn btn-lime" href={LINKS.trial}>
                       Start free trial <span className="arrow">→</span>
                     </a>
-                    <button type="button" className="btn btn-ghost" onClick={() => goTo(0)}>
+                    <button type="button" className="btn btn-ghost" onClick={() => (onBeat ? onBeat(0) : goTo(0))}>
                       ↺ Play again
                     </button>
                   </div>

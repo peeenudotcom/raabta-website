@@ -1,9 +1,9 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import Demo, { BEATS, IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
 import { AiMock, BookingMock, CampaignMock, EcosystemMock, InboxMock } from '../components/Mocks'
 import { gsap, ScrollTrigger, useGsap, useReveals } from '../lib/motion'
-import { LINKS, PLANS, inr } from '../lib/site'
+import { LINKS, PLANS, TRIAL, inr } from '../lib/site'
 import '../home.css'
 
 /* --------------------------------------------------------------------------
@@ -63,12 +63,32 @@ const starter = PLANS[0]
 
 // Pinned demo timeline: window opens over REVEAL, then the demo plays over PLAY
 const REVEAL = 1.35
-const PLAY = 4
+const PLAY = 2.6
 
 export default function Home() {
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [beat, setBeat] = useState<number | undefined>(undefined)
+  // The scroll trigger that drives the demo, and where the demo part of it starts (0–1)
+  const demoST = useRef<{ st: ScrollTrigger; open: number } | null>(null)
+
+  const beatY = (b: number) => {
+    const d = demoST.current
+    if (!d) return null
+    const p = d.open + ((b + 0.5) / BEATS) * (1 - d.open)
+    return d.st.start + p * (d.st.end - d.st.start)
+  }
+  const scrollToBeat = (b: number) => {
+    const y = beatY(b)
+    if (y !== null) window.scrollTo({ top: y, behavior: 'smooth' })
+  }
+  const openDemo = (e: MouseEvent) => {
+    const y = beatY(0)
+    if (y === null) return // no scroll-driven demo: let the #try link work normally
+    e.preventDefault()
+    window.scrollTo({ top: y, behavior: 'smooth' })
+    document.getElementById('demo-title')?.focus({ preventScroll: true })
+  }
   useReveals(ref)
 
   useGsap(ref, () => {
@@ -77,9 +97,10 @@ export default function Home() {
       {
         motion: '(prefers-reduced-motion: no-preference)',
         pin: '(prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 600px)',
+        phone: '(prefers-reduced-motion: no-preference) and (max-width: 899px)',
       },
       (ctx) => {
-        const { motion, pin } = ctx.conditions as { motion: boolean; pin: boolean }
+        const { motion, pin, phone } = ctx.conditions as { motion: boolean; pin: boolean; phone: boolean }
         if (!motion) return
 
         // Hero: cards deal out of a stack, wordmark rises
@@ -92,7 +113,7 @@ export default function Home() {
             scrollTrigger: {
               trigger: '.h-split',
               start: 'top top',
-              end: '+=560%',
+              end: '+=400%',
               pin: true,
               scrub: 0.6,
               // After the window opens, scrolling plays the demo beat by beat
@@ -103,6 +124,7 @@ export default function Home() {
               },
             },
           })
+          demoST.current = { st: tl.scrollTrigger!, open: REVEAL / (REVEAL + PLAY) }
           tl.fromTo('.h-split .w-l', { xPercent: 0 }, { xPercent: -60, ease: 'power2.in', duration: 1 }, 0)
             .fromTo('.h-split .w-r', { xPercent: 0 }, { xPercent: 60, ease: 'power2.in', duration: 1 }, 0)
             .from('.h-strip span', { scale: 0.4, opacity: 0, stagger: 0.06, duration: 0.3 }, 0)
@@ -115,6 +137,19 @@ export default function Home() {
             )
             .to('.h-split-words', { opacity: 0, duration: 0.25 }, 0.9)
             .to({}, { duration: PLAY }, REVEAL)
+        }
+
+        // Phones: hold the phone screen in place and play the demo as you scroll
+        if (phone) {
+          const st = ScrollTrigger.create({
+            trigger: '.h-window .demo-stage',
+            start: 'center center',
+            end: '+=260%',
+            pin: true,
+            onUpdate: (self) => setBeat(Math.min(BEATS - 1, Math.floor(self.progress * BEATS))),
+          })
+          demoST.current = { st, open: 0 }
+          setBeat(0)
         }
 
         // Statement: words light up as you read
@@ -154,7 +189,10 @@ export default function Home() {
           scrollTrigger: { trigger: '.h-flow-grid', start: 'top 75%', once: true },
         })
         // Leaving the pinned layout hands the demo back to taps
-        return () => setBeat(undefined)
+        return () => {
+          demoST.current = null
+          setBeat(undefined)
+        }
       },
     )
     requestAnimationFrame(() => ScrollTrigger.refresh())
@@ -167,23 +205,25 @@ export default function Home() {
       <section className="h-hero" aria-labelledby="hero-title">
         <div className="wrap h-hero-top">
           <div className="h-hero-intro">
+            <span className="eyebrow">
+              <span className="dot" /> Official WhatsApp Business API · Built in India by TARAHUT
+            </span>
             <h1 id="hero-title">
-              Turn everyday conversations into <span className="voice">lasting customer relationships.</span>
+              Run campaigns, share an inbox and take bookings <span className="voice">on WhatsApp.</span>
             </h1>
+            <p className="h-hero-sub">Turn everyday conversations into lasting customer relationships.</p>
             <div className="hero-ctas">
               <a className="btn btn-lime" href={LINKS.trial}>
                 Start free trial <span className="arrow">→</span>
               </a>
-              <a className="btn btn-ghost" href="#try">
+              <a className="btn btn-ghost" href="#try" onClick={openDemo}>
                 Try the demo ↓
               </a>
             </div>
+            <p className="h-hero-trial">
+              {TRIAL.days} days free · {TRIAL.credit} of messages included · No card needed
+            </p>
           </div>
-          <p className="h-hero-meta">
-            Official WhatsApp Business API
-            <br />
-            Built in India by TARAHUT
-          </p>
         </div>
 
         <div className="h-fan" aria-hidden>
@@ -242,7 +282,7 @@ export default function Home() {
           </span>
         </div>
         <div className="h-window">
-          <Demo embed beat={beat} />
+          <Demo embed beat={beat} onBeat={beat === undefined ? undefined : scrollToBeat} />
         </div>
       </section>
 
