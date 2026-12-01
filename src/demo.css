@@ -476,10 +476,10 @@
 }
 
 /* motion */
-.pop {
+.demo-stage .pop {
   animation: demo-pop 0.4s ease both;
 }
-.pop.late {
+.demo-stage .pop.late {
   animation-delay: 0.6s;
 }
 @keyframes demo-pop {
