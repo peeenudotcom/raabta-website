@@ -10,17 +10,20 @@ import '../demo.css'
 
 type Step = 0 | 1 | 2 | 3 | 4
 
-const STEPS: { label: string; hint: string; icon: ReactNode }[] = [
-  { label: 'Message', hint: 'Tap send to message the business', icon: <IconChat /> },
-  { label: 'Inbox', hint: 'Tap assign to hand it to a teammate', icon: <IconTeam /> },
-  { label: 'Book', hint: 'Pick any time — it’s your choice', icon: <IconCal /> },
-  { label: 'Remind', hint: 'Skip ahead to the day before', icon: <IconBell /> },
+const STEPS: { label: string; hint: string; scrollHint: string; icon: ReactNode }[] = [
+  { label: 'Message', hint: 'Tap send to message the business', scrollHint: 'A customer messages the business', icon: <IconChat /> },
+  { label: 'Inbox', hint: 'Tap assign to hand it to a teammate', scrollHint: 'The team picks it up in the inbox', icon: <IconTeam /> },
+  { label: 'Book', hint: 'Pick any time — it’s your choice', scrollHint: 'The customer picks a time', icon: <IconCal /> },
+  { label: 'Remind', hint: 'Skip ahead to the day before', scrollHint: 'A reminder the day before', icon: <IconBell /> },
 ]
+
+/** Scroll-driven script: each beat is a snapshot of the demo. */
+export const BEATS = 10
 
 const SLOTS = ['Sat 10:30', 'Sat 11:00', 'Sat 12:30', 'Sun 10:00']
 const HELLO = 'Hi! Do you have an appointment available?'
 
-export default function Demo({ embed = false }: { embed?: boolean }) {
+export default function Demo({ embed = false, beat }: { embed?: boolean; beat?: number }) {
   const [step, setStep] = useState<Step>(0)
   const [sent, setSent] = useState(false)
   const [assigned, setAssigned] = useState(false)
@@ -45,6 +48,20 @@ export default function Demo({ embed = false }: { embed?: boolean }) {
     setAnswer(s > 3 ? 'See you there' : null)
     setStep(s)
   }
+
+  // When the page drives the demo by scroll, show the snapshot for this beat.
+  useEffect(() => {
+    if (beat === undefined) return
+    timers.current.forEach(clearTimeout)
+    timers.current = []
+    const b = beat
+    setSent(b >= 1)
+    setAssigned(b >= 3)
+    setSlot(b >= 5 ? 'Sat 11:00' : null)
+    setReminded(b >= 7)
+    setAnswer(b >= 8 ? 'See you there' : null)
+    setStep((b >= 9 ? 4 : b >= 6 ? 3 : b >= 4 ? 2 : b >= 2 ? 1 : 0) as Step)
+  }, [beat])
 
   const send = () => {
     setSent(true)
@@ -78,9 +95,21 @@ export default function Demo({ embed = false }: { embed?: boolean }) {
           {embed ? (
             <>
               <h2 id="demo-title">
-                Try it. <span className="voice">Four taps.</span>
+                {beat !== undefined ? (
+                  <>
+                    Keep scrolling. <span className="voice">Watch it work.</span>
+                  </>
+                ) : (
+                  <>
+                    Try it. <span className="voice">Four taps.</span>
+                  </>
+                )}
               </h2>
-              <p className="lede">Play the customer and the team, from first hello to reminder.</p>
+              <p className="lede">
+                {beat !== undefined
+                  ? 'One customer, from first hello to reminder. You can still tap a step to jump to it.'
+                  : 'Play the customer and the team, from first hello to reminder.'}
+              </p>
             </>
           ) : (
             <>
@@ -128,7 +157,7 @@ export default function Demo({ embed = false }: { embed?: boolean }) {
           <p className="demo-hint" aria-live="polite">
             {step < 4 ? (
               <>
-                <b>{step + 1}/4</b> {STEPS[step].hint}
+                <b>{step + 1}/4</b> {beat !== undefined ? STEPS[step].scrollHint : STEPS[step].hint}
               </>
             ) : (
               <>

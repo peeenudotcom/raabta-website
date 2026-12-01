@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import Demo, { IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
+import Demo, { BEATS, IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
 import { AiMock, BookingMock, CampaignMock, EcosystemMock, InboxMock } from '../components/Mocks'
 import { gsap, ScrollTrigger, useGsap, useReveals } from '../lib/motion'
 import { LINKS, PLANS, inr } from '../lib/site'
@@ -61,9 +61,14 @@ const FLOW = [
 
 const starter = PLANS[0]
 
+// Pinned demo timeline: window opens over REVEAL, then the demo plays over PLAY
+const REVEAL = 1.35
+const PLAY = 4
+
 export default function Home() {
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
+  const [beat, setBeat] = useState<number | undefined>(undefined)
   useReveals(ref)
 
   useGsap(ref, () => {
@@ -84,7 +89,19 @@ export default function Home() {
         // Split words open into the demo
         if (pin) {
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: '.h-split', start: 'top top', end: '+=140%', pin: true, scrub: 0.6 },
+            scrollTrigger: {
+              trigger: '.h-split',
+              start: 'top top',
+              end: '+=560%',
+              pin: true,
+              scrub: 0.6,
+              // After the window opens, scrolling plays the demo beat by beat
+              onUpdate: (self) => {
+                const open = REVEAL / (REVEAL + PLAY)
+                const p = (self.progress - open) / (1 - open)
+                setBeat(Math.max(0, Math.min(BEATS - 1, Math.floor(p * BEATS))))
+              },
+            },
           })
           tl.fromTo('.h-split .w-l', { xPercent: 0 }, { xPercent: -60, ease: 'power2.in', duration: 1 }, 0)
             .fromTo('.h-split .w-r', { xPercent: 0 }, { xPercent: 60, ease: 'power2.in', duration: 1 }, 0)
@@ -97,6 +114,7 @@ export default function Home() {
               0.35,
             )
             .to('.h-split-words', { opacity: 0, duration: 0.25 }, 0.9)
+            .to({}, { duration: PLAY }, REVEAL)
         }
 
         // Statement: words light up as you read
@@ -135,6 +153,8 @@ export default function Home() {
           stagger: 0.12,
           scrollTrigger: { trigger: '.h-flow-grid', start: 'top 75%', once: true },
         })
+        // Leaving the pinned layout hands the demo back to taps
+        return () => setBeat(undefined)
       },
     )
     requestAnimationFrame(() => ScrollTrigger.refresh())
@@ -222,7 +242,7 @@ export default function Home() {
           </span>
         </div>
         <div className="h-window">
-          <Demo embed />
+          <Demo embed beat={beat} />
         </div>
       </section>
 
