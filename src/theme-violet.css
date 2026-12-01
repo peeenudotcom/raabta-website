@@ -1,0 +1,26 @@
+/* Live palette: Night Garden · Midnight Violet · Amethyst Bloom · Ivory Whisper.
+   Default theme (set in main.tsx). Add ?theme=green to see the old green. */
+html[data-theme='violet'] {
+  --night: #1c2f28;          /* Night Garden */
+  --forest: #4b2c5e;         /* Midnight Violet */
+  --forest-2: #5a3870;
+  --moss: #4b2c5e;
+  --ivory: #eee9e6;          /* Ivory Whisper */
+  --paper: #f7f4f2;
+  --sand: #e2dbd7;
+  --lime: #d8c6ea;           /* light Amethyst for highlights and buttons */
+  --lime-deep: #8b5fae;      /* Amethyst Bloom */
+  --mint: #e6dcef;
+  --tint: #ece3f3;
+  --tint-2: #f2ecf6;
+  --mid: #8b5fae;
+  --accent-text: #6e4592;
+  --tint-line-rgb: 75, 44, 94;
+  --mint-rgb: 216, 198, 234;
+  --lime-rgb: 216, 198, 234;
+  --deep-rgb: 28, 47, 40;
+  --lime-shadow-rgb: 75, 44, 94;
+  --ink: #1c2f28;
+  --ink-2: #3f4a46;
+  --muted: #646b68;
+}
