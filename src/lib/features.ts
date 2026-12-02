@@ -16,12 +16,13 @@ export interface FeatureGroup {
   plan?: PlanTag
   items: Feature[]
 }
-export type ThemeId = 'talk' | 'grow' | 'book' | 'run' | 'trust'
+export type ThemeId = 'talk' | 'grow' | 'book' | 'enquire' | 'run' | 'trust'
 
 export const THEMES: { id: ThemeId; label: string; line: string }[] = [
   { id: 'talk', label: 'Talk', line: 'Answer every chat, with your team and an AI that helps' },
   { id: 'grow', label: 'Grow', line: 'Reach the people who said yes' },
-  { id: 'book', label: 'Book & sell', line: 'Turn chats into bookings and payments' },
+  { id: 'book', label: 'Appointment booking', line: 'Calendar: turn chats into confirmed appointments' },
+  { id: 'enquire', label: 'Enquiry pipeline', line: 'Enquiries: capture every lead, see its full story and follow it up' },
   { id: 'run', label: 'Run', line: 'Let the routine run itself' },
   { id: 'trust', label: 'Set up & trust', line: 'Connected, safe and simply priced' },
 ]
@@ -46,6 +47,8 @@ export const GROUPS: FeatureGroup[] = [
       { t: 'Assign to a teammate', d: 'Put a chat in someone’s name so everyone knows who is handling it.' },
       { t: 'Resolve and reopen', d: 'Close a chat when it’s done; it reopens by itself when the customer writes again.' },
       { t: 'Internal notes', d: 'Notes for your team on a conversation. The customer never sees them.' },
+      { t: 'Delete a chat', d: 'Remove a conversation you no longer need.' },
+      { t: 'Reply to messages WhatsApp can’t show', d: 'An automatic reply when a customer sends something WhatsApp can’t display.' },
       { t: 'Saved replies', d: 'Drop in the answers you type again and again, and edit before sending. Most-used rise to the top.' },
       { t: '24-hour window on every chat', d: 'See whether WhatsApp’s free reply window is open; when it’s closed, the reply box offers your approved templates.' },
       { t: 'Send a template from the chat', d: 'Reopen a conversation the right way with an approved template.' },
@@ -67,7 +70,7 @@ export const GROUPS: FeatureGroup[] = [
     id: 'ai',
     theme: 'talk',
     title: 'AI assistant',
-    summary: 'An AI receptionist that answers every enquiry instantly in the customer’s own language, collects the details and hands over when it should.',
+    summary: 'An AI receptionist that answers enquiries instantly in the customer’s own language, collects the details and hands over to your team when needed.',
     items: [
       { t: 'Answers in their language', d: 'English, Hindi, Hinglish, Punjabi and more, whatever the customer writes in.' },
       { t: 'WhatsApp and Instagram DMs', d: 'Switch it on for either or both. Instagram is on Growth and Pro.' },
@@ -151,7 +154,7 @@ export const GROUPS: FeatureGroup[] = [
       { t: 'Delivery funnel', d: 'Recipients, sent, delivered, read and failed, live while sending.' },
       { t: 'Failures in plain words', d: 'Why messages failed, and which are retried automatically.' },
       { t: 'Link click tracking', d: 'Links become trackable: total clicks, unique clicks, click rate.' },
-      { t: 'Only successful sends charged', d: 'Failed and skipped messages cost nothing.' },
+      { t: 'Charged when sent', d: 'Refunded automatically if WhatsApp can’t deliver it.' },
       { t: 'Cancel or duplicate', d: 'Stop a running campaign, or copy one into a new draft.' },
       { t: 'Campaign list with totals', d: 'Filter by status and see delivered, read rate and spend.' },
       { t: 'YouTube auto-campaigns', d: 'Every new upload can become a ready-made campaign.' },
@@ -163,7 +166,7 @@ export const GROUPS: FeatureGroup[] = [
     title: 'Templates',
     summary: 'Write WhatsApp templates in plain words, get them approved by Meta and track their status in one place.',
     items: [
-      { t: '20 ready-made templates', d: 'For shops, coaching, clinics, artists and communities: offers, reminders, reviews, payments and more.' },
+      { t: '23 ready-made templates', d: 'For shops, coaching, clinics, artists and communities: offers, reminders, reviews, payments and more.' },
       { t: 'Plain-language builder', d: 'Write [Customer name] instead of codes; Raabta converts it for Meta.' },
       { t: 'Message type explained', d: '“News or an offer” or “An update they expect”, with the price difference.' },
       { t: 'Heading, picture, footer and buttons', d: 'A link button and a quick-reply button too.' },
@@ -270,11 +273,12 @@ export const GROUPS: FeatureGroup[] = [
   },
   {
     id: 'enquiries',
-    theme: 'book',
+    theme: 'enquire',
     title: 'Enquiries, quotes & payments',
-    summary: 'A simple pipeline for enquiries, with quotes from your rate card and payment links that confirm the booking when paid.',
+    summary: 'Every lead on a board with its full story, quotes from your rate card, and payment links that confirm the booking when paid.',
     items: [
-      { t: 'Enquiry pipeline', d: 'New, Contacted, Confirmed, Declined and Closed, with every detail.' },
+      { t: 'Pipeline board', d: 'Drag an enquiry between New, Contacted, Confirmed, Declined and Closed. A list view is also available.' },
+      { t: 'Lead page with the full story', d: 'Every message, note, quote, payment and alert in order, plus one line on what Raabta does next.' },
       { t: 'Leads from the AI arrive here', d: 'With details already filled in.' },
       { t: 'Follow-up tasks', d: 'Due dates so a promised call-back never slips.' },
       { t: 'One booking per date', d: 'For performers and venues: a warning when two enquiries want one date.' },
@@ -290,15 +294,30 @@ export const GROUPS: FeatureGroup[] = [
     ],
   },
   {
+    id: 'today',
+    theme: 'enquire',
+    title: 'Today list',
+    summary: 'One list of what needs you today. Each item opens the exact chat or enquiry.',
+    items: [
+      { t: 'Customers waiting for a reply', d: 'Chats still waiting on your team.' },
+      { t: 'Untouched new leads', d: 'New leads nobody has touched for a day.' },
+      { t: 'Follow-up tasks due', d: 'Call-backs and tasks that are due now.' },
+      { t: 'Quotes with no answer', d: 'Quotes the customer hasn’t answered for 2 days.' },
+      { t: 'Advances not paid', d: 'Payment links still waiting to be paid.' },
+      { t: 'Opens the right place', d: 'Each item opens the exact chat or enquiry.' },
+    ],
+  },
+  {
     id: 'automations',
     theme: 'run',
     title: 'Automations',
     summary: 'Ready-made recipes that run on real events, so routine messages go out without anyone typing them.',
     items: [
-      { t: 'Recipe dashboard', d: 'Every automation on one page, with status and when it last ran.' },
+      { t: 'Recipe dashboard', d: 'Every automation on one page, with when it last ran and whether its messages were delivered.' },
       { t: 'Welcome and contact card', d: 'Instantly, for new subscribers.' },
       { t: 'Opt-out handling', d: 'STOP unsubscribes, confirms and can’t be re-imported.' },
-      { t: 'Keyword auto-replies', d: 'HOURS or PRICES gets your reply instantly.', plan: 'growth' },
+      { t: 'Keyword auto-replies', d: 'HOURS or PRICES gets your reply instantly. Match the exact message or the word anywhere; keywords run before the AI.', plan: 'growth' },
+      { t: '“Who answers a message”', d: 'One page showing the order: opt-in and STOP, “talk to a person”, chatbot flows and keywords, the AI, then away and fallback replies.', plan: 'growth' },
       { t: 'Talk to a person', d: 'HUMAN or AGENT sends the chat to your team.', plan: 'growth' },
       { t: 'Away message', d: 'Outside your hours, at most once every 12 hours per chat.', plan: 'growth' },
       { t: 'Fallback reply', d: 'A helpful pointer instead of silence.', plan: 'growth' },
@@ -322,6 +341,9 @@ export const GROUPS: FeatureGroup[] = [
       { t: 'Escalation', d: 'Not picked up in time? Sent again, to the same or other numbers.' },
       { t: 'Up to 5 numbers', d: 'Each alert links straight to the conversation.' },
       { t: 'Test alert', d: 'Check it reads right.' },
+      { t: 'Free when you’ve chatted', d: 'Sent as a free message if the manager has chatted in the last 24 hours.' },
+      { t: 'Delivery shown', d: 'See whether every alert was delivered.' },
+      { t: 'Template warning', d: 'A warning if the alert template is Marketing, which Meta can hold back.' },
       { t: 'Never bothers customers', d: 'Only your numbers, never twice for one event.' },
     ],
   },
@@ -332,8 +354,6 @@ export const GROUPS: FeatureGroup[] = [
     summary: 'See what your messages achieve: delivery, reads, replies, link taps and where enquiries come from.',
     items: [
       { t: 'Overview dashboard', d: 'Audience, delivered, read rate and replies against the last period.' },
-      { t: 'Today’s priorities', d: 'Unread chats, campaigns, enquiries and follow-ups, a tap away.' },
-      { t: 'Getting-started checklist', d: 'From connecting WhatsApp to your first campaign.' },
       { t: '7, 30 or 90 days', d: 'Delivery, reads, replies, opt-outs and spend.' },
       { t: 'Best time to send', d: 'When most of your audience reads messages.' },
       { t: 'Best-performing campaigns', d: 'Ranked by delivery and reads.' },
@@ -355,6 +375,7 @@ export const GROUPS: FeatureGroup[] = [
       { t: 'Warnings when something’s wrong', d: 'Disconnected number, paused sending or a falling rating.' },
       { t: 'Stays connected', d: 'Access refreshes automatically.' },
       { t: 'Instagram', d: 'Connect, reconnect or disconnect.', plan: 'growth' },
+      { t: 'Setup guide', d: 'A step-by-step guide that ends at your first lead, with a check that billing works. Steps TARAhut handles are marked as done for you.' },
       { t: 'Done-for-you setup', d: '₹2,999 once, free on any yearly plan.' },
     ],
   },
@@ -381,13 +402,13 @@ export const GROUPS: FeatureGroup[] = [
     title: 'Billing, wallet & plans',
     summary: 'Simple monthly plans plus prepaid messages at WhatsApp’s own rates plus 15%, with no separate bill from Meta.',
     items: [
-      { t: 'Free 14-day trial', d: 'Everything in Growth, 50 AI replies and ₹100 of messages. No card.' },
+      { t: 'Free 14-day trial', d: 'Everything in Growth, with 50 AI replies, 500 contacts and 2 team logins. No card.' },
       { t: 'Nothing deleted when it ends', d: 'Sending pauses until you choose a plan; incoming messages are kept.' },
       { t: 'Monthly or yearly', d: 'Yearly costs ten months.' },
       { t: 'Cancel any time', d: 'Active until the end of the paid period.' },
       { t: 'Prepaid wallet', d: 'Top up from ₹100 through Razorpay; charged as messages go out.' },
-      { t: 'No separate Meta bill', d: 'Raabta pays Meta; no card on WhatsApp.' },
-      { t: 'Only sent messages charged', d: 'Failed and skipped messages are free.' },
+      { t: 'No separate Meta bill', d: 'We pay Meta for you, so there’s no separate Meta bill or card.' },
+      { t: 'Charged when sent', d: 'Refunded automatically if WhatsApp can’t deliver it.' },
       { t: 'Usage and wallet history', d: 'Every top-up and charge, by message type.' },
       { t: 'Empty-wallet protection', d: 'Campaigns pause at ₹0 and resume after a top-up.' },
     ],
@@ -399,7 +420,7 @@ export const GROUPS: FeatureGroup[] = [
     summary: 'Connect your website or other apps to send WhatsApp alerts and add contacts automatically.',
     items: [
       { t: 'Order alerts API', d: 'Your shop or website sends an approved template, like “new order” to the owner.', plan: 'pro' },
-      { t: 'Connect-an-app API', d: 'An app can add contacts and message people who opted in.', plan: 'pro' },
+      { t: 'Connect-an-app API', d: 'An app can add contacts and message people who opted in. Up to 60 requests a minute per key.', plan: 'pro' },
       { t: 'Safe keys', d: 'Shown once, revocable instantly, with a recipient allowlist.', plan: 'pro' },
       { t: 'Safe retries and receipts', d: 'Never sends twice; delivered, read and failed recorded.', plan: 'pro' },
       { t: 'Razorpay', d: 'Your own account for advances and quotes.' },

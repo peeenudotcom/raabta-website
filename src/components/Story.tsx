@@ -302,7 +302,7 @@ const STAGES: Stage[] = [
           team can share. Follow one hello to see how.
         </p>
         {CTAS}
-        <p className="hero-note">14 days of Growth · ₹100 of messages · no card needed</p>
+        <p className="hero-note">14 days of Growth free · No card needed</p>
       </>
     ),
     chip: { text: 'Opted in via your join page', icon: '✓', pos: { left: '40%', top: '-58px' } },

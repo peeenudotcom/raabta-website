@@ -444,10 +444,10 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--line);
   background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
-  background-size: 20% 100%;
+  background-size: calc(100% / 6) 100%;
 }
 .h-flow-grid li {
   display: contents;
@@ -482,7 +482,7 @@
   transition: background-color 0.25s, color 0.25s;
 }
 .h-flow-grid li:last-child .h-bar {
-  grid-column: 5 / span 1;
+  grid-column: 6 / span 1;
 }
 .h-bar i {
   font-style: normal;
@@ -842,6 +842,29 @@
 .h-hero-intro h1 {
   max-width: 21ch;
   margin-bottom: 14px;
+}
+.h-outcomes {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(16px, 1.3vw, 19px);
+  color: var(--ink-2);
+}
+.h-outcomes li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.h-outcomes svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--night);
 }
 .h-hero-sub {
   margin: 0 0 22px;

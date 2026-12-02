@@ -213,6 +213,45 @@ const SOLUTIONS: Solution[] = [
       ],
     },
   },
+  {
+    id: 'leads',
+    kicker: 'Gyms, institutes & consultants',
+    title: (
+      <>
+        Every lead, <span className="voice">followed up.</span>
+      </>
+    ),
+    intro:
+      'Gyms, coaching institutes and visa or education consultants win on follow-up. Every enquiry is captured, lands on your board and is followed up until a paid trial or a call is booked.',
+    who: ['Gyms & fitness studios', 'Institutes & academies', 'Visa & education consultants'],
+    moments: [
+      {
+        title: 'The AI captures the enquiry',
+        text: 'It replies in the customer’s own language at any hour, asks what they need and saves the details as a lead.',
+        feat: 'AI assistant · 300 / 750 replies a month included',
+      },
+      {
+        title: 'It lands on your board',
+        text: 'Every lead appears on the enquiry board with its full story, and the Today list shows who has waited too long.',
+        feat: 'Enquiry board & Today list · every plan',
+      },
+      {
+        title: 'Follow up to a trial or a call',
+        text: 'Set a follow-up, send a payment link for a paid trial, or share your booking page for a call.',
+        feat: 'Follow-ups, payment links & booking',
+      },
+    ],
+    thread: {
+      name: 'Your institute',
+      sub: 'Business account',
+      initial: 'I',
+      day: 'Tuesday',
+      msgs: [
+        { from: 'in', time: '21:05', text: 'Hi, do you have a trial class this week?' },
+        { from: 'out', time: '21:05', text: 'Yes! I’ve noted your details. Would you like to book a trial or a quick call with our counsellor?', buttons: ['Book a trial', 'Request a call'] },
+      ],
+    },
+  },
 ]
 
 function Thread({ t }: { t: Solution['thread'] }) {

@@ -85,8 +85,8 @@ export default function About() {
               <div>
                 <h3>Leaving is one word</h3>
                 <p>
-                  Anyone who replies STOP is removed from every list. Messages skipped for an opt-out are never
-                  charged, and opted-out people don't count towards your plan.
+                  Anyone who replies STOP is removed from every list. Opted-out people are never sent to, and they
+                  don't count towards your plan.
                 </p>
               </div>
             </li>
@@ -94,7 +94,8 @@ export default function About() {
               <div>
                 <h3>Clear costs, no surprises</h3>
                 <p>
-                  You see what a campaign will cost before you send it, and only messages actually sent are charged.
+                  You see what a campaign will cost before you send it. Messages are charged when sent, and refunded
+                  automatically if WhatsApp can't deliver them.
                 </p>
               </div>
             </li>

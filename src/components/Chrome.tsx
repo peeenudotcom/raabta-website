@@ -190,14 +190,14 @@ export function FinalCTA({
           {title}
         </h2>
         <p className="lede" data-reveal data-delay="0.1">
-          14 days of everything in Growth, with ₹100 of messages to try it. No card needed.
+          14 days of everything in Growth, free. No card needed.
         </p>
         <div className="hero-ctas" data-reveal data-delay="0.2">
           <a className="btn btn-lime" href={LINKS.trial}>
             Start your free trial <span className="arrow">→</span>
           </a>
-          <a className="btn btn-ghost" href={LINKS.contact}>
-            Talk to the team
+          <a className="btn btn-ghost" href={LINKS.demo}>
+            Book a demo
           </a>
         </div>
       </div>

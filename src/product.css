@@ -429,3 +429,38 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* WhatsApp vs Instagram */
+.prod-channels {
+  max-width: 720px;
+  margin: clamp(48px, 6vw, 88px) 0 32px;
+}
+.prod-channels h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  margin: 0 0 8px;
+}
+.prod-channels p {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.prod-channels .matrix {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+.prod-channels .matrix th[scope="row"] {
+  position: static;
+}
+.prod-channels .matrix thead th {
+  font-family: var(--f-sans);
+  font-size: 15px;
+  font-weight: 600;
+}
+.prod-channels .matrix th,
+.prod-channels .matrix td {
+  padding: 12px 10px;
+  font-size: 15px;
+}
+.prod-channels .matrix th:first-child {
+  width: 42%;
+}

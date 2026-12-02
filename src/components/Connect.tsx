@@ -23,7 +23,6 @@ const APPS: Record<AppId, { name: string; tag: string; price: string; steps: Ste
     steps: [
       { label: 'Join', at: 'src', text: 'A customer joins your loyalty card: by scanning your counter QR, online, or added by you.' },
       { label: 'Opt in', at: 'src', text: 'They tick the box to get messages from you on WhatsApp.' },
-      { label: 'Card', at: 'phone', text: 'Their card link arrives on WhatsApp in seconds, from your business number.' },
       { label: 'Sync', at: 'hub', text: 'Within a minute they are a contact in Raabta, tagged loyaltyfold, with their tier and where they joined.' },
       { label: 'Reach', at: 'phone', text: 'Send a festival offer or a double-points weekend to everyone who opted in, in one campaign.' },
       { label: 'Chat', at: 'hub', text: 'Replies land in your Raabta inbox, and your team already knows who they are.' },
@@ -31,7 +30,7 @@ const APPS: Record<AppId, { name: string; tag: string; price: string; steps: Ste
   },
   qr: {
     name: 'TheQRLinks',
-    tag: 'Every enquiry becomes a WhatsApp conversation',
+    tag: 'Every enquiry with a phone number gets an instant WhatsApp reply',
     price: `TheQRLinks Pro ₹249 a month`,
     steps: [
       { label: 'Scan', at: 'src', text: 'A customer scans your QR or wallet card, or taps your link.' },
@@ -102,7 +101,7 @@ export default function Connect() {
             Your loyalty card and your QR codes, <span className="voice">talking on WhatsApp.</span>
           </h2>
           <p className="lede" data-reveal data-delay="0.1">
-            LoyaltyFold and TheQRLinks connect to Raabta in about five minutes. Every customer they bring in lands in
+            LoyaltyFold and TheQRLinks connect with one Raabta key. Every customer they bring in lands in
             your WhatsApp inbox, ready for a reply, a booking or a campaign.
           </p>
         </div>
@@ -273,7 +272,7 @@ function LoyaltySource({ on }: { on: On }) {
 function LoyaltyHub({ on }: { on: On }) {
   return (
     <>
-      <div className={`cx-contact cx-in ${on(3)}`}>
+      <div className={`cx-contact cx-in ${on(2)}`}>
         <span className="av">A</span>
         <div>
           <b>Aman</b>
@@ -284,7 +283,7 @@ function LoyaltyHub({ on }: { on: On }) {
           <small>Joined at the counter · opted in</small>
         </div>
       </div>
-      <div className={`cx-row cx-in ${on(4)}`}>
+      <div className={`cx-row cx-in ${on(3)}`}>
         <span className="ic">
           <IconTeam />
         </span>
@@ -293,7 +292,7 @@ function LoyaltyHub({ on }: { on: On }) {
           Double-points weekend
         </div>
       </div>
-      <div className={`cx-row cx-in ${on(5)}`}>
+      <div className={`cx-row cx-in ${on(4)}`}>
         <span className="ic">
           <IconChat />
         </span>
@@ -302,7 +301,7 @@ function LoyaltyHub({ on }: { on: On }) {
           “I’ll come in on Saturday!”
         </div>
       </div>
-      {!on(3) && <p className="cx-wait">Waiting for new customers…</p>}
+      {!on(2) && <p className="cx-wait">Waiting for new customers…</p>}
     </>
   )
 }
@@ -310,11 +309,8 @@ function LoyaltyHub({ on }: { on: On }) {
 function LoyaltyPhone({ on }: { on: On }) {
   return (
     <>
-      <Bubble show={on(2)}>
-        Hi Aman, here is your loyalty card from Your shop: <u>link</u>. Tap the link to add it to your phone’s wallet.
-      </Bubble>
-      <Bubble show={on(4)}>Double points this weekend, just for our loyalty members. See you soon!</Bubble>
-      <Bubble show={on(5)} me>
+      <Bubble show={on(3)}>Double points this weekend, just for our loyalty members. See you soon!</Bubble>
+      <Bubble show={on(4)} me>
         I’ll come in on Saturday!
       </Bubble>
     </>

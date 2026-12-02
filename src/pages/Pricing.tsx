@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { FinalCTA } from '../components/Chrome'
 import { gsap, prefersReducedMotion, useReveals } from '../lib/motion'
-import { LINKS, MATRIX, MESSAGE_RATES, PLANS, inr } from '../lib/site'
+import { LINKS, MATRIX, MESSAGE_RATES, PLANS, TRIAL, inr } from '../lib/site'
 
 type Cycle = 'monthly' | 'yearly'
 
@@ -92,8 +92,8 @@ function CostCalculator() {
         </label>
       </div>
       <p className="calc-out" aria-live="polite">
-        {count.toLocaleString('en-IN')} messages × ₹{rate.toFixed(2)} = <b>{inr(Math.round(base * 100) / 100)}</b> +{' '}
-        {inr(Math.round(gst * 100) / 100)} GST. Failed messages and opted-out contacts cost nothing.
+        Estimate: {count.toLocaleString('en-IN')} messages × ₹{rate.toFixed(2)} = <b>{inr(Math.round(base * 100) / 100)}</b> +{' '}
+        {inr(Math.round(gst * 100) / 100)} GST. Messages WhatsApp can't deliver are refunded; opted-out contacts are never sent to.
       </p>
     </div>
   )
@@ -168,9 +168,26 @@ export default function Pricing() {
           })}
         </div>
         <p style={{ marginTop: 22, color: 'var(--muted)', fontSize: 15, maxWidth: '60em' }}>
-          Every trial gets 14 days of everything in Growth, with ₹100 of messages and 50 AI replies. No card
-          needed. When it ends nothing is deleted; sending simply pauses until you pick a plan. Done-for-you setup is ₹2,999 once, and free on any yearly plan.
+          Every trial gets 14 days of everything in Growth, with {TRIAL.aiReplies} AI replies, up to{' '}
+          {TRIAL.contacts} contacts and {TRIAL.logins} team logins. No card needed. When it ends nothing is deleted; sending simply pauses until you pick a plan. Done-for-you setup is ₹2,999 once, and free on any yearly plan.
         </p>
+        <div className="three-things" data-reveal>
+          <h2>Three different things</h2>
+          <dl>
+            <div>
+              <dt>Your plan</dt>
+              <dd>Starter, Growth or Pro: what you can use.</dd>
+            </div>
+            <div>
+              <dt>Your wallet</dt>
+              <dd>What your messages cost, topped up in the app.</dd>
+            </div>
+            <div>
+              <dt>WhatsApp’s daily limit</dt>
+              <dd>Set by Meta, not Raabta. It starts low and grows as your number keeps a good record.</dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       <section className="section on-dark" aria-labelledby="msg-title">
@@ -183,9 +200,9 @@ export default function Pricing() {
               WhatsApp's own rate, <span className="voice" style={{ color: 'var(--lime)' }}>plus 15%.</span>
             </h2>
             <p className="lede" data-reveal>
-              We run the account and pay Meta, so there is no separate Meta bill and no card attached to a
-              WhatsApp account. Only messages actually sent are charged, and you see a campaign's cost before you
-              confirm. When WhatsApp changes its rates, ours follow.
+              We run the account and pay Meta for you, so there's no separate Meta bill or card. Messages are
+              charged when sent, and refunded automatically if WhatsApp can't deliver them. You see a campaign's
+              cost before you confirm. When WhatsApp changes its rates, ours follow.
             </p>
             <CostCalculator />
           </div>
@@ -196,6 +213,7 @@ export default function Pricing() {
                   <div>
                     <b>{r.type}</b>
                     <small>{r.meta}</small>
+                    {r.note && <small className="rate-note">{r.note}</small>}
                   </div>
                   <span className={r.price.length > 8 ? 'long' : ''}>{r.price}</span>
                 </li>
@@ -224,7 +242,7 @@ export default function Pricing() {
           </p>
           <div className="matrix-wrap" data-reveal tabIndex={0} role="region" aria-label="Plan comparison table, scrolls sideways">
             <table className="matrix">
-              <caption>Plan features and limits. Figures checked against raabta.tarahutaibuilds.com/pricing.</caption>
+              <caption>Plan features and limits.</caption>
               <thead>
                 <tr>
                   <th scope="col">Feature</th>

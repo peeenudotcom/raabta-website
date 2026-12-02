@@ -2996,3 +2996,42 @@ p {
     animation: none;
   }
 }
+
+/* Pricing: plan vs wallet vs Meta's limit */
+.three-things {
+  margin-top: 32px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--r-l);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.three-things h2 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  margin: 0 0 18px;
+}
+.three-things dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 0;
+}
+.three-things dt {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.three-things dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .three-things dl {
+    grid-template-columns: 1fr;
+  }
+}
+.rate-table small.rate-note {
+  display: block;
+  margin-top: 4px;
+  opacity: 0.8;
+}

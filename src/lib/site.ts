@@ -9,6 +9,8 @@ export const LINKS = {
   trial: `${APP}/signup`,
   pricingDetails: `${APP}/pricing`,
   contact: `${APP}/contact`,
+  // TODO: swap for the demo booking page or WhatsApp link once chosen
+  demo: `${APP}/contact`,
   privacy: `${APP}/privacy`,
   terms: `${APP}/terms`,
   refunds: `${APP}/refunds`,
@@ -16,8 +18,10 @@ export const LINKS = {
 
 export const TRIAL = {
   days: 14,
-  credit: '₹100',
-  line: '14 days of everything in Growth · ₹100 of messages · no card needed',
+  line: '14 days of Growth free · No card needed',
+  aiReplies: 50,
+  contacts: 500,
+  logins: 2,
 }
 
 export type PlanId = 'starter' | 'growth' | 'pro'
@@ -109,8 +113,12 @@ export const MATRIX: { feature: string; starter: boolean | string; growth: boole
   { feature: 'AI assistant and smart follow-ups', starter: 'Own key', growth: true, pro: true },
   { feature: 'Tracked links and analytics', starter: true, growth: true, pro: true },
   { feature: 'Enquiries, quotes and payment links', starter: true, growth: true, pro: true },
+  { feature: 'Enquiry board and lead timeline', starter: true, growth: true, pro: true },
+  { feature: 'Today list', starter: true, growth: true, pro: true },
+  { feature: 'Setup guide', starter: true, growth: true, pro: true },
   { feature: 'Automations (keywords, away, win-back…)', starter: false, growth: true, pro: true },
   { feature: 'Chatbot flows', starter: false, growth: true, pro: true },
+  { feature: '“Who answers a message” settings', starter: false, growth: true, pro: true },
   { feature: 'Instagram DMs and comment offers', starter: false, growth: true, pro: true },
   { feature: 'Manager alerts', starter: false, growth: true, pro: true },
   { feature: 'Advance payments for bookings', starter: false, growth: true, pro: true },
@@ -118,11 +126,11 @@ export const MATRIX: { feature: string; starter: boolean | string; growth: boole
   { feature: 'Priority support', starter: false, growth: false, pro: true },
 ]
 
-export const MESSAGE_RATES = [
+export const MESSAGE_RATES: { type: string; meta: string; price: string; note?: string }[] = [
   { type: 'Promotions', meta: 'Marketing', price: '₹0.99' },
   { type: 'Confirmations & reminders', meta: 'Utility', price: '₹0.13' },
   { type: 'One-time codes', meta: 'Authentication', price: '₹0.13' },
-  { type: 'Replies inside 24 hours', meta: 'Service', price: 'First 1,000 a month free, then ₹0.13' },
+  { type: 'Replies inside 24 hours', meta: 'Service', price: 'First 1,000 a month free, then ₹0.13', note: 'Per WhatsApp number. Meta began charging for these on 1 Oct 2026.' },
 ]
 
 export const inr = (n: number) =>

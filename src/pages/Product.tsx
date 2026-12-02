@@ -16,13 +16,13 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 const TASKS = [
   {
-    to: '#inbox',
-    k: 'Handle enquiries as a team',
-    d: 'One shared inbox. See who is waiting, assign a chat, and let the AI assistant answer the rest.',
+    to: '#enquiries',
+    k: 'Capture and follow up every enquiry',
+    d: 'Every lead lands on a board with its full story, and the Today list shows who is waiting and what is due.',
   },
   {
     to: '#bookings',
-    k: 'Fill your appointments',
+    k: 'Appointment booking',
     d: 'Customers pick a time inside WhatsApp. Confirmations and reminders go out on their own.',
   },
   {
@@ -30,6 +30,16 @@ const TASKS = [
     k: 'Send campaigns, cost shown first',
     d: 'Message everyone who said yes, or one group, and see the exact cost before you press send.',
   },
+]
+
+const CHANNELS: [string, boolean, boolean][] = [
+  ['Inbox', true, true],
+  ['AI assistant', true, true],
+  ['Chatbot flows', true, true],
+  ['Comment offers', false, true],
+  ['Booking', true, false],
+  ['Campaigns', true, false],
+  ['Follow-ups', true, false],
 ]
 
 const VISUALS: Record<string, ReactNode> = {
@@ -220,6 +230,36 @@ export default function Product() {
             </section>
           )
         })}
+
+        <section className="prod-channels" aria-labelledby="channels-title">
+          <h2 id="channels-title">WhatsApp and Instagram</h2>
+          <p>What works on each channel. Instagram is on Growth and Pro.</p>
+          <table className="matrix">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">WhatsApp</th>
+                <th scope="col">Instagram</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CHANNELS.map(([f, wa, ig]) => (
+                <tr key={f}>
+                  <th scope="row">{f}</th>
+                  {[wa, ig].map((v, i) => (
+                    <td key={i}>
+                      {v ? (
+                        <span className="yes" aria-label="Yes">✓</span>
+                      ) : (
+                        <span className="no" aria-label="No">—</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
 
         <p className="prod-foot">
           Not on this list: the internal tools the Raabta team uses, and features still being built. Ask the team

@@ -165,7 +165,7 @@ export default function Demo({
                   Explore the product
                 </Link>
               </div>
-              <p className="hero-note">14 days of Growth · ₹100 of messages · no card needed</p>
+              <p className="hero-note">14 days of Growth free · No card needed</p>
             </>
           )}
         </div>

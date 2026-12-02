@@ -18,7 +18,7 @@ import '../home.css'
 const FEATURES = [
   {
     title: 'AI assistant',
-    text: 'Answers every enquiry instantly in Hindi, Hinglish, Punjabi or English, captures the lead and hands over to your team.',
+    text: 'Answers enquiries instantly in Hindi, Hinglish, Punjabi or English, captures the lead, and hands over to your team when needed.',
     plan: 'Included on Growth and Pro · your own key on Starter',
     to: '/product#ai',
     mock: <AiMock />,
@@ -53,9 +53,16 @@ const FEATURES = [
   },
 ]
 
+const OUTCOMES = [
+  'Answer enquiries as a team',
+  'Turn chats into bookings',
+  'Run opt-in campaigns with the cost shown first',
+]
+
 const FLOW = [
   { stage: 'Opt-in', bar: 'Join page, QR code & JOIN', to: '/product#join' },
   { stage: 'First chat', bar: 'AI replies in their language', to: '/product#ai' },
+  { stage: 'Enquiry tracked', bar: 'Every lead on a board, with follow-ups', to: '/product#enquiries' },
   { stage: 'Booking', bar: 'Book inside WhatsApp', to: '/product#bookings' },
   { stage: 'Reminder', bar: 'Automatic reminders', to: '/product#bookings' },
   { stage: 'Follow-up', bar: 'Smart follow-ups & campaigns', to: '/product#reminders' },
@@ -213,7 +220,13 @@ export default function Home() {
             <h1 id="hero-title">
               Run campaigns, share an inbox and take bookings <span className="voice">on WhatsApp.</span>
             </h1>
-            <p className="h-hero-sub">Turn everyday conversations into lasting customer relationships.</p>
+            <ul className="h-outcomes">
+              {OUTCOMES.map((o) => (
+                <li key={o}>
+                  <IconCheck /> {o}
+                </li>
+              ))}
+            </ul>
             <div className="hero-ctas">
               <a className="btn btn-lime" href={LINKS.trial}>
                 Start free trial <span className="arrow">→</span>
@@ -223,7 +236,7 @@ export default function Home() {
               </a>
             </div>
             <p className="h-hero-trial">
-              {TRIAL.days} days free · {TRIAL.credit} of messages included · No card needed
+              {TRIAL.line}
             </p>
           </div>
         </div>
@@ -316,9 +329,9 @@ export default function Home() {
           </div>
           <div data-reveal data-delay="0.06">
             <dt>
-              ₹<span data-count="100">100</span>
+              <span data-count="50">50</span>
             </dt>
-            <dd>of messages to get started</dd>
+            <dd>AI replies included in the trial</dd>
           </div>
           <div data-reveal data-delay="0.12">
             <dt>
@@ -440,12 +453,12 @@ export default function Home() {
             <a className="btn btn-lime" href={LINKS.trial}>
               Start free trial <span className="arrow">→</span>
             </a>
-            <a className="btn btn-ghost" href={LINKS.contact}>
-              Talk to the team
+            <a className="btn btn-ghost" href={LINKS.demo}>
+              Book a demo
             </a>
           </div>
           <p className="h-brief-note">
-            14 days of Growth · ₹100 of messages · no card needed · plans from {inr(starter.monthly)} a month
+            14 days of Growth free · No card needed · plans from {inr(starter.monthly)} a month
           </p>
         </div>
       </section>
