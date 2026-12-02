@@ -1,5 +1,6 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import Connect from '../components/Connect'
 import Demo, { BEATS, IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
 import { AiMock, BookingMock, CampaignMock, EcosystemMock, InboxMock } from '../components/Mocks'
 import { gsap, ScrollTrigger, useGsap, useReveals } from '../lib/motion'
@@ -9,7 +10,8 @@ import '../home.css'
 /* --------------------------------------------------------------------------
    Home. Section order: hero wordmark + card fan → split words that open into
    the click-through demo → statement → facts → two feature cards → customer
-   timeline → feature list with live preview → call to action.
+   timeline → feature list with live preview → connected apps film →
+   call to action.
    Every product screen is illustrative.
    -------------------------------------------------------------------------- */
 
@@ -425,7 +427,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8 · Call to action */}
+      {/* 8 · Works with LoyaltyFold and TheQRLinks */}
+      <Connect />
+
+      {/* 9 · Call to action */}
       <section className="h-brief" aria-labelledby="brief-title">
         <div className="wrap">
           <h2 id="brief-title" data-reveal>
