@@ -216,7 +216,7 @@ export default function Home() {
         <div className="wrap h-hero-top">
           <div className="h-hero-intro">
             <span className="eyebrow">
-              <span className="dot" /> Official WhatsApp Business API · Built in India by TARAHUT
+              <span className="dot" /> Official WhatsApp Business API · Made for how India sells
             </span>
             <h1 id="hero-title">
               Run campaigns, share an inbox and take bookings <span className="voice">on WhatsApp.</span>
