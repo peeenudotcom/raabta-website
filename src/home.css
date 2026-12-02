@@ -324,6 +324,24 @@
   margin: -0.12em 0.04em 0;
   border-radius: 999px;
 }
+.h-pill {
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+.h-pill:hover {
+  transform: translateY(-3px) rotate(-4deg);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+}
+.h-pill:active {
+  transform: scale(0.96);
+}
+.h-pill:focus-visible {
+  outline: 3px solid var(--ink, #17221d);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-pill, .h-pill:hover { transition: none; transform: none; }
+}
 .h-pill svg {
   width: 0.55em;
   height: 0.55em;

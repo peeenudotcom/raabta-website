@@ -305,8 +305,8 @@ export default function Home() {
       {/* 3 · Statement */}
       <section className="h-statement" aria-label="What Raabta does">
         <p className="wrap h-big">
-          {words('One WhatsApp number')} <Pill tone="lime"><IconChat /></Pill> {words('for your whole team,')}{' '}
-          <Pill tone="night"><IconTeam /></Pill> {words('every booking')} <Pill tone="tint"><IconCal /></Pill>{' '}
+          {words('One WhatsApp number')} <Pill tone="lime" to="/product#inbox" label="See the shared inbox"><IconChat /></Pill> {words('for your whole team,')}{' '}
+          <Pill tone="night" to="/product#team" label="See team logins and roles"><IconTeam /></Pill> {words('every booking')} <Pill tone="tint" to="/product#bookings" label="See bookings and reminders"><IconCal /></Pill>{' '}
           {words('and every reminder.')}
         </p>
       </section>
@@ -479,11 +479,11 @@ function FanCard({ i, tone, label, children }: { i: number; tone: string; label:
   )
 }
 
-function Pill({ tone, children }: { tone: string; children: ReactNode }) {
+function Pill({ tone, to, label, children }: { tone: string; to: string; label: string; children: ReactNode }) {
   return (
-    <span className={`h-pill t-${tone}`} aria-hidden>
+    <Link className={`h-pill t-${tone}`} to={to} aria-label={label} title={label}>
       {children}
-    </span>
+    </Link>
   )
 }
 
