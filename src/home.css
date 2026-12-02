@@ -342,6 +342,24 @@
 @media (prefers-reduced-motion: reduce) {
   .h-pill, .h-pill:hover { transition: none; transform: none; }
 }
+.h-pill-photo {
+  width: 2.3em;
+  overflow: hidden;
+  position: relative;
+}
+.h-pill-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.h-pill-photo:hover img {
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-pill-photo:hover img { transform: none; }
+}
 .h-pill svg {
   width: 0.55em;
   height: 0.55em;

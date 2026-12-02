@@ -305,8 +305,8 @@ export default function Home() {
       {/* 3 · Statement */}
       <section className="h-statement" aria-label="What Raabta does">
         <p className="wrap h-big">
-          {words('One WhatsApp number')} <Pill tone="lime" to="/product#inbox" label="See the shared inbox"><IconChat /></Pill> {words('for your whole team,')}{' '}
-          <Pill tone="night" to="/product#team" label="See team logins and roles"><IconTeam /></Pill> {words('every booking')} <Pill tone="tint" to="/product#bookings" label="See bookings and reminders"><IconCal /></Pill>{' '}
+          {words('One WhatsApp number')} <Pill tone="lime" to="/product#inbox" label="See the shared inbox" img="/pills/chat.webp" /> {words('for your whole team,')}{' '}
+          <Pill tone="night" to="/product#team" label="See team logins and roles" img="/pills/team.webp" /> {words('every booking')} <Pill tone="tint" to="/product#bookings" label="See bookings and reminders" img="/pills/book.webp" />{' '}
           {words('and every reminder.')}
         </p>
       </section>
@@ -479,10 +479,10 @@ function FanCard({ i, tone, label, children }: { i: number; tone: string; label:
   )
 }
 
-function Pill({ tone, to, label, children }: { tone: string; to: string; label: string; children: ReactNode }) {
+function Pill({ tone, to, label, img }: { tone: string; to: string; label: string; img: string }) {
   return (
-    <Link className={`h-pill t-${tone}`} to={to} aria-label={label} title={label}>
-      {children}
+    <Link className={`h-pill h-pill-photo t-${tone}`} to={to} aria-label={label} title={label}>
+      <img src={img} alt="" width={360} height={200} loading="lazy" decoding="async" />
     </Link>
   )
 }
