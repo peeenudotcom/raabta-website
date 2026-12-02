@@ -305,8 +305,8 @@ export default function Home() {
       {/* 3 · Statement */}
       <section className="h-statement" aria-label="What Raabta does">
         <p className="wrap h-big">
-          {words('One WhatsApp number')} <Pill tone="lime" to="/product#inbox" label="See the shared inbox" img="/pills/chat.webp" /> {words('for your whole team,')}{' '}
-          <Pill tone="night" to="/product#team" label="See team logins and roles" img="/pills/team.webp" /> {words('every booking')} <Pill tone="tint" to="/product#bookings" label="See bookings and reminders" img="/pills/book.webp" />{' '}
+          {words('One WhatsApp number')} <Pill tone="lime" to="/product#inbox" label="See the shared inbox" ><ChatMini /></Pill> {words('for your whole team,')}{' '}
+          <Pill tone="night" to="/product#team" label="See team logins and roles" ><TeamMini /></Pill> {words('every booking')} <Pill tone="tint" to="/product#bookings" label="See bookings and reminders" ><BookMini /></Pill>{' '}
           {words('and every reminder.')}
         </p>
       </section>
@@ -479,11 +479,48 @@ function FanCard({ i, tone, label, children }: { i: number; tone: string; label:
   )
 }
 
-function Pill({ tone, to, label, img }: { tone: string; to: string; label: string; img: string }) {
+function Pill({ tone, to, label, children }: { tone: string; to: string; label: string; children: ReactNode }) {
   return (
-    <Link className={`h-pill h-pill-photo t-${tone}`} to={to} aria-label={label} title={label}>
-      <img src={img} alt="" width={360} height={200} loading="lazy" decoding="async" />
+    <Link className={`h-pill h-pill-live t-${tone}`} to={to} aria-label={label} title={label}>
+      <span className="pm" aria-hidden>
+        {children}
+      </span>
     </Link>
+  )
+}
+
+/* Tiny looping scenes in the pills, drawn in the same style as the demo. */
+function ChatMini() {
+  return (
+    <span className="pm-chat">
+      <span className="pm-b pm-in">Is Sat free?</span>
+      <span className="pm-b pm-out">Yes, 11:00 ✓✓</span>
+    </span>
+  )
+}
+
+function TeamMini() {
+  return (
+    <span className="pm-team">
+      {['A', 'R', 'M'].map((l, i) => (
+        <span key={l} className={`pm-av pm-av${i}`}>
+          {l}
+        </span>
+      ))}
+      <span className="pm-dot" />
+    </span>
+  )
+}
+
+function BookMini() {
+  return (
+    <span className="pm-book">
+      <span className="pm-cal">
+        <span className="pm-day">Sat</span>
+        <span className="pm-num">11:00</span>
+      </span>
+      <span className="pm-tick">✓</span>
+    </span>
   )
 }
 

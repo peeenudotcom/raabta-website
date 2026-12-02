@@ -342,24 +342,146 @@
 @media (prefers-reduced-motion: reduce) {
   .h-pill, .h-pill:hover { transition: none; transform: none; }
 }
-.h-pill-photo {
-  width: 2.3em;
+.h-pill-live {
+  width: 2.6em;
   overflow: hidden;
   position: relative;
 }
-.h-pill-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+.pm {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-sans);
+  font-size: 0.185em;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 500;
 }
-.h-pill-photo:hover img {
-  transform: scale(1.08);
+
+/* Chat: an incoming bubble, then a reply */
+.pm-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  width: 82%;
 }
+.pm-b {
+  padding: 0.35em 0.7em;
+  border-radius: 0.9em;
+  white-space: nowrap;
+  opacity: 0;
+  animation: pm-pop 4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.pm-in {
+  align-self: flex-start;
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom-left-radius: 0.25em;
+}
+.pm-out {
+  align-self: flex-end;
+  background: var(--night);
+  color: var(--lime);
+  border-bottom-right-radius: 0.25em;
+  animation-delay: 0.7s;
+}
+@keyframes pm-pop {
+  0% { opacity: 0; transform: translateY(0.6em) scale(0.9); }
+  12%, 80% { opacity: 1; transform: none; }
+  92%, 100% { opacity: 0; transform: translateY(-0.3em); }
+}
+
+/* Team: three teammates join, then a live dot */
+.pm-team {
+  display: flex;
+  align-items: center;
+}
+.pm-av {
+  width: 2.6em;
+  height: 2.6em;
+  margin-left: -0.6em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  border: 0.18em solid var(--night);
+  opacity: 0;
+  animation: pm-join 4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.pm-av0 { margin-left: 0; background: var(--lime); color: var(--night); }
+.pm-av1 { background: var(--violet-soft); color: var(--ink); animation-delay: 0.25s; }
+.pm-av2 { background: var(--mint); color: var(--ink); animation-delay: 0.5s; }
+.pm-dot {
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.5em;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: pm-blink 1.4s ease-in-out infinite;
+}
+@keyframes pm-join {
+  0% { opacity: 0; transform: translateX(-0.8em) scale(0.6); }
+  12%, 82% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: scale(0.8); }
+}
+@keyframes pm-blink {
+  50% { opacity: 0.25; }
+}
+
+/* Booking: a slot appears, then it's confirmed */
+.pm-book {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.pm-cal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3em 0.7em;
+  border-radius: 0.6em;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0.2em 0.6em rgba(16, 32, 26, 0.12);
+  animation: pm-pop 4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.pm-day {
+  font-size: 0.8em;
+  color: var(--violet);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.pm-num {
+  font-weight: 600;
+}
+.pm-tick {
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-text);
+  color: #fff;
+  font-weight: 700;
+  opacity: 0;
+  animation: pm-tick 4s cubic-bezier(0.3, 1.6, 0.5, 1) infinite;
+  animation-delay: 0.8s;
+}
+@keyframes pm-tick {
+  0% { opacity: 0; transform: scale(0.2); }
+  12%, 78% { opacity: 1; transform: none; }
+  90%, 100% { opacity: 0; transform: scale(0.6); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .h-pill-photo:hover img { transform: none; }
+  .pm-b, .pm-av, .pm-cal, .pm-tick, .pm-dot {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
+
 .h-pill svg {
   width: 0.55em;
   height: 0.55em;
