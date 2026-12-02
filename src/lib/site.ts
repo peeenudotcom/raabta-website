@@ -9,12 +9,17 @@ export const LINKS = {
   trial: `${APP}/signup`,
   pricingDetails: `${APP}/pricing`,
   contact: `${APP}/contact`,
-  // TODO: swap for the demo booking page or WhatsApp link once chosen
-  demo: `${APP}/contact`,
+  // Raabta's own booking page, set up for demos
+  demo: `${APP}/book/tarahut-ai-builds`,
   privacy: `${APP}/privacy`,
   terms: `${APP}/terms`,
   refunds: `${APP}/refunds`,
 }
+
+// TARAhut's WhatsApp number in international format, digits only (e.g. '919876543210').
+// While it's empty, the "or chat with us on WhatsApp" link stays hidden.
+export const DEMO_WHATSAPP = ''
+export const demoChatLink = DEMO_WHATSAPP ? `https://wa.me/${DEMO_WHATSAPP}?text=DEMO` : ''
 
 export const TRIAL = {
   days: 14,

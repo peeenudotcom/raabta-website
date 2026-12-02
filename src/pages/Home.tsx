@@ -1,4 +1,5 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { DemoChat } from '../components/Chrome'
 import { Link } from 'react-router-dom'
 import Connect from '../components/Connect'
 import Demo, { BEATS, IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
@@ -457,6 +458,7 @@ export default function Home() {
               Book a demo
             </a>
           </div>
+          <DemoChat />
           <p className="h-brief-note">
             14 days of Growth free · No card needed · plans from {inr(starter.monthly)} a month
           </p>

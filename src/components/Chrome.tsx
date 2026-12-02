@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { LINKS } from '../lib/site'
+import { LINKS, demoChatLink } from '../lib/site'
 
 const PAGES = [
   { to: '/product', label: 'Product' },
@@ -200,7 +200,20 @@ export function FinalCTA({
             Book a demo
           </a>
         </div>
+        <DemoChat />
       </div>
     </section>
+  )
+}
+
+export function DemoChat() {
+  if (!demoChatLink) return null
+  return (
+    <p className="demo-chat">
+      or{' '}
+      <a className="text-link" href={demoChatLink} target="_blank" rel="noopener noreferrer">
+        chat with us on WhatsApp
+      </a>
+    </p>
   )
 }
