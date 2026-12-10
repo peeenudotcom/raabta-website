@@ -200,7 +200,7 @@ export default function Pricing() {
               WhatsApp's own rate, <span className="voice" style={{ color: 'var(--lime)' }}>plus 15%.</span>
             </h2>
             <p className="lede" data-reveal>
-              We run the account and pay Meta for you, so there's no separate Meta bill or card. Messages are
+              Pay Meta your way: with your own card, or through a Raabta wallet we manage for you. Messages are
               charged when sent, and refunded automatically if WhatsApp can't deliver them. You see a campaign's
               cost before you confirm. When WhatsApp changes its rates, ours follow.
             </p>

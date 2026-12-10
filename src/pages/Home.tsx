@@ -3,7 +3,7 @@ import { DemoChat } from '../components/Chrome'
 import { Link } from 'react-router-dom'
 import Connect from '../components/Connect'
 import Demo, { BEATS, IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
-import { AiMock, BookingMock, CampaignMock, EcosystemMock, InboxMock } from '../components/Mocks'
+import { AiMock, BookingMock, CampaignMock, EcosystemMock, FormsMock, InboxMock } from '../components/Mocks'
 import { gsap, ScrollTrigger, useGsap, useReveals } from '../lib/motion'
 import { LINKS, PLANS, TRIAL, inr } from '../lib/site'
 import '../home.css'
@@ -37,6 +37,14 @@ const FEATURES = [
     plan: 'Every plan',
     to: '/product#campaigns',
     mock: <CampaignMock />,
+  },
+  {
+    title: 'WhatsApp Forms',
+    isNew: true,
+    text: 'A neat form inside the chat, with no website or links. Answers are saved, turned into an enquiry and sent to your team.',
+    plan: 'Ready-made forms, or build your own in minutes',
+    to: '/product#forms',
+    mock: <FormsMock />,
   },
   {
     title: 'Bookings',
@@ -424,7 +432,10 @@ export default function Home() {
                 <li key={f.title} className={i === active ? 'on' : ''}>
                   <Link to={f.to} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
                     <span className="n">0{i + 1}</span>
-                    <span className="t">{f.title}</span>
+                    <span className="t">
+                      {f.title}
+                      {'isNew' in f && f.isNew && <span className="h-new">New</span>}
+                    </span>
                     <span className="d">
                       {f.text}
                       <small>{f.plan}</small>

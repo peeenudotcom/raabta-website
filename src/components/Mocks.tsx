@@ -390,3 +390,62 @@ export function AiMock() {
     </div>
   )
 }
+
+export function FormsMock() {
+  return (
+    <div className="mock mock-window" aria-hidden>
+      <div className="mock-chrome">
+        <span className="lights"><i /><i /><i /></span>
+        <span className="title">WhatsApp Forms</span>
+        <span className="crumb illus">Illustrative</span>
+      </div>
+      <div className="fm">
+        <div className="fm-chat">
+          <div className="bubble out fm-s1">
+            ENQUIRY
+            <span className="time">11:02</span>
+          </div>
+          <div className="bubble in fm-s2">
+            Happy to help! Tell us a little about what you need.
+            <span className="fm-open">Open form</span>
+          </div>
+          <div className="fm-sheet fm-s3">
+            <b>Your enquiry</b>
+            <label>
+              Name <span className="fm-field fm-type">Aman</span>
+            </label>
+            <label>
+              Looking for
+              <span className="fm-chips">
+                <span>Website</span>
+                <span className="on">WhatsApp setup</span>
+                <span>Both</span>
+              </span>
+            </label>
+            <label>
+              Budget <span className="fm-field fm-type fm-d2">₹15,000 – ₹25,000</span>
+            </label>
+            <span className="fm-send">Send</span>
+          </div>
+        </div>
+        <div className="fm-flow">
+          <small>Answers go straight to work</small>
+          {[
+            ['Saved to Aman’s record', 'Contact'],
+            ['New enquiry on the board', 'Enquiries'],
+            ['Alert sent to the team', 'WhatsApp'],
+            ['Added to the spreadsheet', 'Download'],
+          ].map(([t, k], i) => (
+            <div key={t} className={`fm-step fm-k${i}`}>
+              <span className="check">✓</span>
+              <span>
+                <b>{t}</b>
+                <em>{k}</em>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
