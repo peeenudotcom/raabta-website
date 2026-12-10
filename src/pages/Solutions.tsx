@@ -227,8 +227,8 @@ const SOLUTIONS: Solution[] = [
     moments: [
       {
         title: 'The AI captures the enquiry',
-        text: 'It replies in the customer’s own language at any hour, asks what they need and saves the details as a lead.',
-        feat: 'AI assistant · 300 / 750 replies a month included',
+        text: 'It replies in the customer’s own language at any hour, or sends a WhatsApp form when they type ENQUIRY, and saves the details as a lead.',
+        feat: 'AI assistant & WhatsApp Forms',
       },
       {
         title: 'It lands on your board',
