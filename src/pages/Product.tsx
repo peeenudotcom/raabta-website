@@ -50,11 +50,31 @@ const VISUALS: Record<string, ReactNode> = {
   automations: <EcosystemMock />,
 }
 
+// Items shown per group before "Show all"
+const PREVIEW = 6
+
 export default function Product() {
   const ref = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('any')
   const [theme, setTheme] = useState(THEMES[0].id)
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
+  const toggleGroup = (id: string) => {
+    const closing = expanded.has(id)
+    setExpanded((s) => {
+      const n = new Set(s)
+      if (n.has(id)) n.delete(id)
+      else n.add(id)
+      return n
+    })
+    // After collapsing a long list, bring its heading back into view
+    if (closing) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' })
+      })
+    }
+  }
   useReveals(ref)
 
   const q = query.trim().toLowerCase()
@@ -199,6 +219,9 @@ export default function Product() {
 
               {tg.map((g) => {
                 const vis = !narrowed && VISUALS[g.id]
+                const open = narrowed || expanded.has(g.id)
+                const items = open ? g.items : g.items.slice(0, PREVIEW)
+                const hidden = g.items.length - PREVIEW
                 return (
                   <article key={g.id} id={g.id} className={`prod-group${vis ? ' has-vis' : ''}`} aria-labelledby={`g-${g.id}`}>
                     <div className="prod-group-head">
@@ -207,8 +230,9 @@ export default function Product() {
                       <p>{g.summary}</p>
                       {vis && <div className="prod-vis">{vis}</div>}
                     </div>
-                    <ul className="prod-grid" key={`${q}-${filter}`}>
-                      {g.items.map((f) => {
+                    <div className="prod-list">
+                    <ul className={`prod-grid${open ? '' : ' collapsed'}`} key={`${q}-${filter}`} id={`items-${g.id}`}>
+                      {items.map((f) => {
                         const plan = f.plan && f.plan !== g.plan ? f.plan : null
                         return (
                           <li key={f.t}>
@@ -224,6 +248,19 @@ export default function Product() {
                         )
                       })}
                     </ul>
+                    {!narrowed && hidden > 0 && (
+                      <button
+                        type="button"
+                        className="prod-more"
+                        aria-expanded={open}
+                        aria-controls={`items-${g.id}`}
+                        onClick={() => toggleGroup(g.id)}
+                      >
+                        {open ? 'Show fewer' : `Show all ${g.items.length} features`}
+                        <span aria-hidden>{open ? '↑' : '↓'}</span>
+                      </button>
+                    )}
+                    </div>
                   </article>
                 )
               })}

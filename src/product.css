@@ -464,3 +464,80 @@
 .prod-channels .matrix th:first-child {
   width: 42%;
 }
+
+/* ---- Calmer feature lists: rows instead of boxed tiles ------------------ */
+.prod-list {
+  align-self: start;
+}
+.prod-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  column-gap: 32px;
+  row-gap: 0;
+}
+.prod-grid details {
+  height: auto;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.prod-grid details:hover {
+  box-shadow: none;
+  border-color: var(--line);
+}
+.prod-grid details:hover summary .t {
+  color: var(--accent-text);
+}
+.prod-grid details[open] {
+  background: transparent;
+}
+.prod-grid summary {
+  padding: 14px 0;
+  font-weight: 500;
+}
+.prod-grid summary:focus-visible {
+  border-radius: 6px;
+}
+.prod-grid details p {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.prod-more {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.prod-more:hover {
+  border-color: rgba(var(--tint-line-rgb), 0.4);
+  background: var(--tint-2);
+}
+.prod-more:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+
+/* Phones: the group previews repeat the homepage and double the page length */
+@media (max-width: 760px) {
+  .prod-vis {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .prod-grid.collapsed li:nth-child(n + 5) {
+    display: none;
+  }
+  .prod-group {
+    padding: 32px 0;
+  }
+}

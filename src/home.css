@@ -1050,3 +1050,39 @@
   text-transform: uppercase;
   vertical-align: middle;
 }
+
+/* Phones: three cards (chat → inbox → booking), spaced so none is cut off */
+@media (max-width: 600px) {
+  .h-fc:nth-child(4) {
+    display: none;
+  }
+  .h-fc {
+    width: 112px;
+    height: 160px;
+    margin: -80px 0 0 -56px;
+    transform: translateX(calc((var(--i) - 1) * 110px)) translateY(calc(abs(var(--i) - 1) * 8px))
+      rotate(calc((var(--i) - 1) * 5deg));
+  }
+  .h-fc:nth-child(2) {
+    z-index: 2;
+  }
+  .h-fc-body {
+    padding: 10px;
+  }
+  .h-fc-content {
+    font-size: 10.5px;
+  }
+  .h-mini-big {
+    font-size: 24px;
+  }
+  .h-fan {
+    height: 228px;
+  }
+}
+@supports not (width: abs(-1px)) {
+  @media (max-width: 600px) {
+    .h-fc {
+      transform: translateX(calc((var(--i) - 1) * 110px)) rotate(calc((var(--i) - 1) * 5deg));
+    }
+  }
+}
