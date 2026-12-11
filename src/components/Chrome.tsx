@@ -57,7 +57,10 @@ export function Nav() {
           <a className="nav-signin" href={LINKS.signin}>
             Sign in
           </a>
-          <a className="btn btn-lime btn-sm" href={LINKS.trial}>
+          <a className="nav-signin nav-demo" href={LINKS.demo}>
+            Book a demo
+          </a>
+          <a className="btn btn-lime btn-sm nav-trial" href={LINKS.trial}>
             Start free trial
           </a>
           <button
@@ -90,6 +93,9 @@ export function Nav() {
         <div className="sheet-actions">
           <a className="btn btn-ghost" href={LINKS.signin}>
             Sign in
+          </a>
+          <a className="btn btn-ghost" href={LINKS.demo}>
+            Book a demo
           </a>
           <a className="btn btn-lime" href={LINKS.trial}>
             Free trial

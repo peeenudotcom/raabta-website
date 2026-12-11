@@ -393,11 +393,20 @@ p {
   display: none;
 }
 
+@media (max-width: 1100px) {
+  .nav-actions .nav-demo {
+    display: none;
+  }
+}
 @media (max-width: 960px) {
   .nav-links,
-  .nav-actions .nav-signin,
-  .nav-actions .btn {
+  .nav-actions .nav-signin {
     display: none;
+  }
+  /* Keep the trial button in reach on phones, beside the menu */
+  .nav-actions .nav-trial {
+    padding: 8px 14px;
+    font-size: 14px;
   }
   .nav-toggle {
     display: inline-flex;
@@ -3179,4 +3188,70 @@ p {
 @media (max-width: 760px) {
   .fm { grid-template-columns: 1fr; }
   .fm-chat { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 480px) {
+  .hero-ctas .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  .nav-actions .nav-trial {
+    display: none;
+  }
+}
+
+/* ---- Pricing FAQ ---------------------------------------------------------- */
+.faq {
+  max-width: 860px;
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  font-family: var(--f-display);
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.25;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '+';
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  font-family: var(--f-sans);
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.faq details p {
+  margin: 0 0 20px;
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq summary::after { transition: none; }
 }

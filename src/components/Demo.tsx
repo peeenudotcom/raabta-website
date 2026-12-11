@@ -114,7 +114,7 @@ export default function Demo({
               <h2 id="demo-title" tabIndex={-1}>
                 {beat !== undefined ? (
                   <>
-                    Keep scrolling. <span className="voice">Watch it work.</span>
+                    One customer, <span className="voice">start to finish.</span>
                   </>
                 ) : (
                   <>

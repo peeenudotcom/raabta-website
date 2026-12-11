@@ -459,7 +459,7 @@ export default function Home() {
       <section className="h-brief" aria-labelledby="brief-title">
         <div className="wrap">
           <h2 id="brief-title" data-reveal>
-            Got a question? <span className="voice">Say hello.</span>
+            Try it on your <span className="voice">own number.</span>
           </h2>
           <div className="h-brief-actions" data-reveal data-delay="0.1">
             <a className="btn btn-lime" href={LINKS.trial}>
