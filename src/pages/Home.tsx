@@ -1,7 +1,7 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { DemoChat } from '../components/Chrome'
 import { Link } from 'react-router-dom'
-import Connect from '../components/Connect'
+import { FAQ } from '../lib/faq'
 import Demo, { BEATS, IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
 import { AiMock, BookingMock, CampaignMock, EcosystemMock, FormsMock, InboxMock } from '../components/Mocks'
 import { gsap, ScrollTrigger, useGsap, useReveals } from '../lib/motion'
@@ -9,10 +9,9 @@ import { LINKS, PLANS, TRIAL, inr } from '../lib/site'
 import '../home.css'
 
 /* --------------------------------------------------------------------------
-   Home. Section order: hero wordmark + card fan → split words that open into
-   the click-through demo → statement → facts → two feature cards → customer
-   timeline → feature list with live preview → connected apps film →
-   call to action.
+   Home. Section order: hero (copy + one live conversation) → split words that
+   open into the click-through demo → statement → facts → feature list with
+   live preview → use cases → questions → call to action.
    Every product screen is illustrative.
    -------------------------------------------------------------------------- */
 
@@ -62,19 +61,12 @@ const FEATURES = [
   },
 ]
 
-const OUTCOMES = [
-  'Answer enquiries as a team',
-  'Turn chats into bookings',
-  'Run opt-in campaigns with the cost shown first',
-]
 
-const FLOW = [
-  { stage: 'Opt-in', bar: 'Join page, QR code & JOIN', to: '/product#join' },
-  { stage: 'First chat', bar: 'AI replies in their language', to: '/product#ai' },
-  { stage: 'Enquiry tracked', bar: 'Every lead on a board, with follow-ups', to: '/product#enquiries' },
-  { stage: 'Booking', bar: 'Book inside WhatsApp', to: '/product#bookings' },
-  { stage: 'Reminder', bar: 'Automatic reminders', to: '/product#bookings' },
-  { stage: 'Follow-up', bar: 'Smart follow-ups & campaigns', to: '/product#reminders' },
+const USES = [
+  { id: 'retail', k: 'Retail & shops', line: 'Stock questions, offers and repeat customers' },
+  { id: 'studios', k: 'Studios & wellness', line: 'Class bookings and reminders that fill slots' },
+  { id: 'clinics', k: 'Clinics & services', line: 'Appointments that confirm themselves' },
+  { id: 'coaches', k: 'Coaches & consultants', line: 'Enquiries, calls and follow-ups in one place' },
 ]
 
 const starter = PLANS[0]
@@ -121,9 +113,6 @@ export default function Home() {
         const { motion, pin, phone } = ctx.conditions as { motion: boolean; pin: boolean; phone: boolean }
         if (!motion) return
 
-        // Hero: cards deal out of a stack, wordmark rises
-        gsap.fromTo('.h-fc-body', { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.15, clearProps: 'transform,opacity' })
-        gsap.fromTo('.h-word', { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' })
 
         // Split words open into the demo
         if (pin) {
@@ -197,15 +186,6 @@ export default function Home() {
           })
         })
 
-        // Timeline bars draw in
-        gsap.from('.h-bar', {
-          scaleX: 0,
-          transformOrigin: '0% 50%',
-          duration: 0.8,
-          ease: 'expo.out',
-          stagger: 0.12,
-          scrollTrigger: { trigger: '.h-flow-grid', start: 'top 75%', once: true },
-        })
         // Leaving the pinned layout hands the demo back to taps
         return () => {
           demoST.current = null
@@ -227,60 +207,26 @@ export default function Home() {
               <span className="dot" /> Official WhatsApp Business API · Made for how India sells
             </span>
             <h1 id="hero-title">
-              Run campaigns, share an inbox and take bookings <span className="voice">on WhatsApp.</span>
+              Turn WhatsApp chats into <span className="voice">confirmed bookings.</span>
             </h1>
-            <ul className="h-outcomes">
-              {OUTCOMES.map((o) => (
-                <li key={o}>
-                  <IconCheck /> {o}
-                </li>
-              ))}
-            </ul>
+            <p className="h-hero-lede">
+              Share one inbox, send automatic reminders and see what each campaign costs before you send it.
+            </p>
             <div className="hero-ctas">
               <a className="btn btn-lime" href={LINKS.trial}>
                 Start free trial <span className="arrow">→</span>
               </a>
               <a className="btn btn-ghost" href="#try" onClick={openDemo}>
-                Try the demo ↓
+                Try the chat demo ↓
               </a>
             </div>
             <p className="h-hero-trial">
               {TRIAL.line}
             </p>
           </div>
+          <HeroChat />
         </div>
 
-        <div className="h-fan" aria-hidden>
-          <FanCard i={0} tone="paper" label="WhatsApp">
-            <div className="h-mini-b them">Hi! Is Saturday free?</div>
-            <div className="h-mini-b me">Yes, 11:00 works?</div>
-          </FanCard>
-          <FanCard i={1} tone="night" label="Inbox · 3 waiting">
-            {['Ananya', 'Rohit', 'Kavya'].map((n, k) => (
-              <div key={n} className={`h-mini-row${k === 0 ? ' on' : ''}`}>
-                <span className="avatar">{n[0]}</span>
-                {n}
-              </div>
-            ))}
-          </FanCard>
-          <FanCard i={2} tone="lime" label="Booking">
-            <div className="h-mini-ok">
-              <IconCheck />
-            </div>
-            <b className="h-mini-big">Sat 11:00</b>
-            <small>with Meera · confirmed</small>
-          </FanCard>
-          <FanCard i={3} tone="tint" label="Campaign">
-            <b className="h-mini-big">412</b>
-            <small>opted-in contacts</small>
-            <span className="chip">Cost shown before sending</span>
-          </FanCard>
-        </div>
-
-        <div className="h-word" aria-hidden>
-          Raabta
-        </div>
-        <p className="h-illus">Product screens are illustrative</p>
       </section>
 
       {/* 2 · Split words → the demo */}
@@ -311,7 +257,7 @@ export default function Home() {
       </section>
 
       {/* 3 · Statement */}
-      <section className="h-statement" aria-label="What Raabta does">
+      <section className="h-statement" id="after-demo" aria-label="What Raabta does">
         <p className="wrap h-big">
           {words('One WhatsApp number')} <Pill tone="lime" to="/product#inbox" label="See the shared inbox" ><ChatMini /></Pill> {words('for your whole team,')}{' '}
           <Pill tone="night" to="/product#team" label="See team logins and roles" ><TeamMini /></Pill> {words('every booking')} <Pill tone="tint" to="/product#bookings" label="See bookings and reminders" ><BookMini /></Pill>{' '}
@@ -357,63 +303,7 @@ export default function Home() {
         </dl>
       </section>
 
-      {/* 5 · Two big cards */}
-      <section className="wrap h-work" aria-labelledby="work-title">
-        <div className="h-head">
-          <h2 id="work-title" data-reveal>
-            See it <span className="voice">at work.</span>
-          </h2>
-          <Link className="text-link" to="/product" data-reveal>
-            All features →
-          </Link>
-        </div>
-        <div className="h-work-grid">
-          <Link className="h-card" to="/product#inbox" data-reveal>
-            <div className="h-card-vis">
-              <InboxMock />
-            </div>
-            <div className="h-card-meta">
-              <h3>Shared inbox</h3>
-              <span>One number, the whole team</span>
-              <i aria-hidden>→</i>
-            </div>
-          </Link>
-          <Link className="h-card" to="/product#bookings" data-reveal data-delay="0.08">
-            <div className="h-card-vis tint">
-              <BookingMock />
-            </div>
-            <div className="h-card-meta">
-              <h3>Bookings</h3>
-              <span>Booked inside the chat</span>
-              <i aria-hidden>→</i>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* 6 · Customer timeline */}
-      <section className="wrap h-flow" aria-labelledby="flow-title">
-        <div className="h-head">
-          <h2 id="flow-title" data-reveal>
-            How a customer <span className="voice">moves.</span>
-          </h2>
-          <p data-reveal>Tap a step to see how it works.</p>
-        </div>
-        <ol className="h-flow-grid">
-          {FLOW.map((f, i) => (
-            <li key={f.stage} style={{ '--i': i } as React.CSSProperties}>
-              <span className="h-stage">
-                <b>0{i + 1}</b> {f.stage}
-              </span>
-              <Link className="h-bar" to={f.to}>
-                {f.bar} <i aria-hidden>→</i>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* 7 · Feature list with live preview */}
+      {/* 5 · Feature list with live preview */}
       <section className="h-features" aria-labelledby="feat-title">
         <div className="wrap">
           <h2 id="feat-title" className="h-feat-title" data-reveal>
@@ -452,10 +342,45 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8 · Works with LoyaltyFold and TheQRLinks */}
-      <Connect />
+      {/* 6 · Built for your business */}
+      <section className="wrap h-uses" aria-labelledby="uses-title">
+        <h2 id="uses-title" data-reveal>
+          Built for <span className="voice">how you sell.</span>
+        </h2>
+        <ul className="h-uses-list">
+          {USES.map((u, i) => (
+            <li key={u.id} data-reveal data-delay={String(i * 0.05)}>
+              <Link to={`/solutions#${u.id}`}>
+                <b>{u.k}</b>
+                <span>{u.line}</span>
+                <span className="arrow" aria-hidden>
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {/* 9 · Call to action */}
+      {/* 7 · Questions */}
+      <section className="wrap h-faq" aria-labelledby="hfaq-title">
+        <h2 id="hfaq-title" data-reveal>
+          Before you <span className="voice">start.</span>
+        </h2>
+        <div className="faq" data-reveal>
+          {FAQ.slice(0, 3).map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+          <Link className="text-link" to="/pricing#faq">
+            More questions →
+          </Link>
+        </div>
+      </section>
+
+      {/* 8 · Call to action */}
       <section className="h-brief" aria-labelledby="brief-title">
         <div className="wrap">
           <h2 id="brief-title" data-reveal>
@@ -466,7 +391,7 @@ export default function Home() {
               Start free trial <span className="arrow">→</span>
             </a>
             <a className="btn btn-ghost" href={LINKS.demo}>
-              Book a demo
+              Book a live walkthrough
             </a>
           </div>
           <DemoChat />
@@ -479,14 +404,44 @@ export default function Home() {
   )
 }
 
-function FanCard({ i, tone, label, children }: { i: number; tone: string; label: string; children: ReactNode }) {
+/** One illustrative conversation: enquiry → teammate → booking → reminder. Plays once on load. */
+function HeroChat() {
   return (
-    <div className="h-fc" style={{ '--i': i } as React.CSSProperties}>
-      <div className={`h-fc-body t-${tone}`}>
-        <span className="h-fc-label">{label}</span>
-        <div className="h-fc-content">{children}</div>
+    <figure className="hc" aria-label="Illustrative conversation: a customer asks for Saturday, Meera replies and the booking is confirmed with a reminder">
+      <div className="hc-card" aria-hidden>
+        <header className="hc-head">
+          <span className="avatar">A</span>
+          <div>
+            <b>Ananya</b>
+            <small>WhatsApp · new enquiry</small>
+          </div>
+          <span className="hc-tag">Illustrative</span>
+        </header>
+        <div className="hc-body">
+          <p className="hc-b them" style={{ '--d': 0.3 } as React.CSSProperties}>
+            Hi! Is Saturday free for a haircut?
+          </p>
+          <p className="hc-sys" style={{ '--d': 1.1 } as React.CSSProperties}>
+            <span className="avatar sm">M</span> Assigned to Meera
+          </p>
+          <p className="hc-b me" style={{ '--d': 1.9 } as React.CSSProperties}>
+            Yes! Saturday has 11:00 and 4:30 open. Which suits you?
+          </p>
+          <p className="hc-b them" style={{ '--d': 2.8 } as React.CSSProperties}>
+            11:00 please 🙂
+          </p>
+          <div className="hc-done" style={{ '--d': 3.6 } as React.CSSProperties}>
+            <span className="hc-ok">
+              <IconCheck />
+            </span>
+            <div>
+              <b>Booked · Sat 11:00 with Meera</b>
+              <small>Reminder goes out the day before</small>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </figure>
   )
 }
 

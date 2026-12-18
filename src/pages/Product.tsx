@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { FinalCTA } from '../components/Chrome'
+import Connect from '../components/Connect'
 import { AiMock, BookingMock, CampaignMock, EcosystemMock, InboxMock } from '../components/Mocks'
 import { useReveals } from '../lib/motion'
 import { FEATURE_COUNT, GROUPS, PLAN_LABEL, THEMES, type PlanTag } from '../lib/features'
@@ -303,6 +304,8 @@ export default function Product() {
           about anything you need.
         </p>
       </div>
+
+      <Connect />
 
       <FinalCTA
         title={

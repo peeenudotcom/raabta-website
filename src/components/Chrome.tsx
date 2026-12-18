@@ -58,7 +58,7 @@ export function Nav() {
             Sign in
           </a>
           <a className="nav-signin nav-demo" href={LINKS.demo}>
-            Book a demo
+            Book a walkthrough
           </a>
           <a className="btn btn-lime btn-sm nav-trial" href={LINKS.trial}>
             Start free trial
@@ -95,7 +95,7 @@ export function Nav() {
             Sign in
           </a>
           <a className="btn btn-ghost" href={LINKS.demo}>
-            Book a demo
+            Book a walkthrough
           </a>
           <a className="btn btn-lime" href={LINKS.trial}>
             Free trial
@@ -203,7 +203,7 @@ export function FinalCTA({
             Start your free trial <span className="arrow">→</span>
           </a>
           <a className="btn btn-ghost" href={LINKS.demo}>
-            Book a demo
+            Book a live walkthrough
           </a>
         </div>
         <DemoChat />

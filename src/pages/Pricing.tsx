@@ -1,36 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { FinalCTA } from '../components/Chrome'
-import { gsap, prefersReducedMotion, useReveals } from '../lib/motion'
+import { useReveals } from '../lib/motion'
+import { FAQ } from '../lib/faq'
 import { LINKS, MATRIX, MESSAGE_RATES, PLANS, TRIAL, inr } from '../lib/site'
 
 type Cycle = 'monthly' | 'yearly'
-
-const FAQ: [string, string][] = [
-  [
-    'Can I keep my WhatsApp number?',
-    'Yes. Your number keeps working in the WhatsApp Business app on your phone, and what you send from the phone shows in Raabta too.',
-  ],
-  [
-    'What happens when the free trial ends?',
-    'Nothing is deleted. Sending simply pauses until you pick a plan, and incoming messages are kept.',
-  ],
-  [
-    'Do I need a card to start?',
-    'No. The 14-day trial gives you everything in Growth, with 50 AI replies, up to 500 contacts and 2 team logins, and no card.',
-  ],
-  [
-    'How do I pay for messages?',
-    'Pay Meta your way: with your own card, or through a Raabta wallet we manage for you. Messages are charged when sent and refunded automatically if WhatsApp can’t deliver them.',
-  ],
-  [
-    'Is this the official WhatsApp API?',
-    'Yes. Raabta runs on the official WhatsApp Business API, and messages only go to people who opted in.',
-  ],
-  [
-    'Can I change plans or cancel?',
-    'Yes, any time. There’s no notice period and no cancellation fee. Yearly plans cost ten months and include free done-for-you setup.',
-  ],
-]
 
 function BillingToggle({ cycle, setCycle }: { cycle: Cycle; setCycle: (c: Cycle) => void }) {
   const wrap = useRef<HTMLDivElement>(null)
@@ -58,32 +32,9 @@ function BillingToggle({ cycle, setCycle }: { cycle: Cycle; setCycle: (c: Cycle)
   )
 }
 
+/** Prices never animate: what you read on the first frame is the price. */
 function Amount({ value }: { value: number }) {
-  const el = useRef<HTMLElement>(null)
-  const prev = useRef(value)
-  useLayoutEffect(() => {
-    if (!el.current) return
-    if (prefersReducedMotion() || prev.current === value) {
-      el.current.textContent = inr(value)
-      prev.current = value
-      return
-    }
-    const o = { v: prev.current }
-    const tw = gsap.to(o, {
-      v: value,
-      duration: 0.7,
-      ease: 'power3.out',
-      onUpdate: () => {
-        if (el.current) el.current.textContent = inr(Math.round(o.v))
-      },
-    })
-    prev.current = value
-    return () => {
-      tw.kill()
-    }
-  }, [value])
-  // Text is written imperatively (so it can count); React owns no children here.
-  return <b ref={el} />
+  return <b>{value.toLocaleString('en-IN')}</b>
 }
 
 function CostCalculator() {
@@ -104,11 +55,20 @@ function CostCalculator() {
           min={50}
           max={5000}
           step={50}
-          value={count}
+          value={Math.min(count, 5000)}
           onChange={(e) => setCount(Number(e.target.value))}
           aria-valuetext={`${count} recipients`}
         />
-        <output htmlFor="calc-range">{count.toLocaleString('en-IN')}</output>
+        <input
+          className="calc-qty"
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={100000}
+          value={count}
+          onChange={(e) => setCount(Math.max(0, Math.min(100000, Math.floor(Number(e.target.value) || 0))))}
+          aria-label="Number of messages"
+        />
       </div>
       <div className="calc-row" role="radiogroup" aria-label="Message type" style={{ marginTop: 12 }}>
         <label style={{ display: 'inline-flex', gap: 8, alignItems: 'center', margin: 0 }}>
@@ -118,10 +78,19 @@ function CostCalculator() {
           <input type="radio" name="mt" checked={type === 'utility'} onChange={() => setType('utility')} /> Reminder or update (₹0.13)
         </label>
       </div>
-      <p className="calc-out" aria-live="polite">
-        Estimate: {count.toLocaleString('en-IN')} messages × ₹{rate.toFixed(2)} = <b>{inr(Math.round(base * 100) / 100)}</b> +{' '}
-        {inr(Math.round(gst * 100) / 100)} GST. Messages WhatsApp can't deliver are refunded; opted-out contacts are never sent to.
-      </p>
+      <div className="calc-out" aria-live="polite">
+        <p className="calc-total">
+          <b>{inr(Math.round((base + gst) * 100) / 100)}</b> including GST
+        </p>
+        <p>
+          {count.toLocaleString('en-IN')} {type === 'promo' ? 'promotional' : 'reminder or update'} messages ·{' '}
+          {inr(Math.round(base * 100) / 100)} messaging + {inr(Math.round(gst * 100) / 100)} GST
+        </p>
+        <p className="calc-note">
+          Messaging only, plan billed separately. Messages WhatsApp can’t deliver are refunded; opted-out contacts are
+          never sent to.
+        </p>
+      </div>
     </div>
   )
 }
@@ -155,6 +124,11 @@ export default function Pricing() {
       </header>
 
       <section className="wrap" aria-label="Plans" style={{ paddingBottom: 'clamp(70px, 9vw, 120px)' }}>
+        <p className="plans-note" data-reveal>
+          <b>Every trial starts on Growth for 14 days.</b> Choose your plan afterwards. No card needed, and you keep
+          your WhatsApp number.{' '}
+          <a href="#faq">Trial details</a>
+        </p>
         <div className="plans">
           {PLANS.map((p, i) => {
             const price = cycle === 'monthly' ? p.monthly : p.yearly
@@ -344,7 +318,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="faq-title">
+      <section className="section" id="faq" style={{ paddingTop: 0 }} aria-labelledby="faq-title">
         <div className="wrap">
           <div className="section-head">
             <h2 id="faq-title" data-reveal>

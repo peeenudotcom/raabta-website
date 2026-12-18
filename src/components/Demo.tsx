@@ -11,7 +11,7 @@ import '../demo.css'
 type Step = 0 | 1 | 2 | 3 | 4
 
 const STEPS: { label: string; hint: string; scrollHint: string; icon: ReactNode }[] = [
-  { label: 'Message', hint: 'Tap send to message the business', scrollHint: 'A customer messages the business', icon: <IconChat /> },
+  { label: 'Message', hint: 'Tap send to message the business', scrollHint: 'Tap send to start, or keep scrolling', icon: <IconChat /> },
   { label: 'Inbox', hint: 'Tap assign to hand it to a teammate', scrollHint: 'The team picks it up in the inbox', icon: <IconTeam /> },
   { label: 'Book', hint: 'Pick any time — it’s your choice', scrollHint: 'The customer picks a time', icon: <IconCal /> },
   { label: 'Remind', hint: 'Skip ahead to the day before', scrollHint: 'A reminder the day before', icon: <IconBell /> },
@@ -21,7 +21,7 @@ const STEPS: { label: string; hint: string; scrollHint: string; icon: ReactNode 
 export const BEATS = 10
 
 const SLOTS = ['Sat 10:30', 'Sat 11:00', 'Sat 12:30', 'Sun 10:00']
-const HELLO = 'Hi! Do you have an appointment available?'
+const HELLO = 'Hi! Is Saturday free?'
 
 export default function Demo({
   embed = false,
@@ -171,6 +171,7 @@ export default function Demo({
         </div>
 
         <div className="demo-stage">
+          <div className="demo-hint-row">
           <p className="demo-hint" aria-live="polite">
             {step < 4 ? (
               <>
@@ -182,6 +183,12 @@ export default function Demo({
               </>
             )}
           </p>
+          {embed && step < 4 && (
+            <a className="demo-skip" href="#after-demo">
+              Skip demo ↓
+            </a>
+          )}
+          </div>
 
           <div className={`device v-${view}`}>
             <div className="device-tag">{view === 'inbox' ? 'Your team’s Raabta inbox' : 'Your customer’s WhatsApp'}</div>

@@ -3255,3 +3255,63 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .faq summary::after { transition: none; }
 }
+
+/* ---- Pricing: trial note, total-first estimator ------------------------- */
+.plans-note {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--tint-2);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.plans-note b {
+  color: var(--ink);
+}
+.plans-note a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.calc .calc-qty {
+  width: 110px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-dark);
+  background: rgba(244, 239, 228, 0.08);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+}
+.calc .calc-qty:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.calc .calc-out p {
+  margin: 0;
+}
+.calc .calc-out .calc-total {
+  margin: 4px 0 4px;
+  font-size: 15px;
+}
+.calc .calc-out .calc-total b {
+  font-family: var(--f-display);
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 500;
+  margin-right: 6px;
+}
+.calc .calc-out .calc-note {
+  margin-top: 8px;
+  font-size: 13.5px;
+  opacity: 0.75;
+}
+/* Phones: 16px inputs stop iOS from zooming in */
+@media (max-width: 760px) {
+  .prod-search input {
+    font-size: 16px;
+  }
+}

@@ -555,3 +555,23 @@
   line-height: 1.04;
   margin: 16px 0 14px;
 }
+
+/* Hint pill + skip link sit on one row */
+.demo-hint-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+.demo-skip {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 4px;
+}
+.demo-skip:hover {
+  color: var(--accent-text);
+}
