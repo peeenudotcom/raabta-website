@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { LINKS } from '../lib/site'
 import '../demo.css'
+import { Ini, Nm, RLink } from '../lib/region'
 
 /* --------------------------------------------------------------------------
    Homepage hero: a click-through demo. The visitor plays the customer and the
@@ -161,9 +161,9 @@ export default function Demo({
                 <a className="btn btn-lime" href={LINKS.trial}>
                   Start free trial <span className="arrow">→</span>
                 </a>
-                <Link className="btn btn-ghost" to="/product">
+                <RLink className="btn btn-ghost" to="/product">
                   Explore the product
-                </Link>
+                </RLink>
               </div>
               <p className="hero-note">14 days of Growth free · No card needed</p>
             </>
@@ -209,7 +209,7 @@ export default function Demo({
 
                   {step >= 2 && (
                     <>
-                      <Bubble>Here are the open times with Meera. Tap one 👇</Bubble>
+                      <Bubble>Here are the open times with <Nm k="staff" />. Tap one 👇</Bubble>
                       <div className="wa-slots">
                         {SLOTS.map((s) => (
                           <button
@@ -232,7 +232,7 @@ export default function Demo({
                       <IconCheck />
                       <div>
                         <b>Booked</b>
-                        <small>{slot} · with Meera · confirmation sent automatically</small>
+                        <small>{slot} · with <Nm k="staff" /> · confirmation sent automatically</small>
                       </div>
                     </div>
                   )}
@@ -246,7 +246,7 @@ export default function Demo({
                         </button>
                       ) : (
                         <>
-                          <Bubble>Reminder: see you tomorrow, {slot} with Meera.</Bubble>
+                          <Bubble>Reminder: see you tomorrow, {slot} with <Nm k="staff" />.</Bubble>
                           <div className="wa-qr">
                             {['See you there', 'Reschedule'].map((a) => (
                               <button
@@ -305,24 +305,24 @@ export default function Demo({
                 </header>
                 <ul className="ib-list">
                   <li className="on">
-                    <span className="avatar">A</span>
+                    <span className="avatar"><Ini k="customer" /></span>
                     <div>
-                      <b>Ananya</b>
+                      <b><Nm k="customer" /></b>
                       <small>{HELLO}</small>
                     </div>
                     {!assigned && <span className="new">New</span>}
                   </li>
                   <li>
-                    <span className="avatar">R</span>
+                    <span className="avatar"><Ini k="c2" /></span>
                     <div>
-                      <b>Rohit</b>
+                      <b><Nm k="c2" /></b>
                       <small>Is the blue one back in stock?</small>
                     </div>
                   </li>
                   <li>
-                    <span className="avatar">K</span>
+                    <span className="avatar"><Ini k="c3" /></span>
                     <div>
-                      <b>Kavya</b>
+                      <b><Nm k="c3" /></b>
                       <small>Thank you!</small>
                     </div>
                   </li>
@@ -331,11 +331,11 @@ export default function Demo({
                   <Bubble>{HELLO}</Bubble>
                   {!assigned ? (
                     <button type="button" className="demo-action" data-pulse="" onClick={assign}>
-                      <span className="avatar sm">M</span> Assign to Meera
+                      <span className="avatar sm"><Ini k="staff" /></span> Assign to <Nm k="staff" />
                     </button>
                   ) : (
                     <>
-                      <div className="ib-sys pop">Assigned to Meera</div>
+                      <div className="ib-sys pop">Assigned to <Nm k="staff" /></div>
                       <Bubble me delay>
                         Yes! Let’s find a time for you.
                       </Bubble>

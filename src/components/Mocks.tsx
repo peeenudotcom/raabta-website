@@ -5,6 +5,8 @@
  * Class names prefixed `m-` are animation hooks for the home story timeline.
  */
 
+import { Ini, Nm, useRegion } from '../lib/region'
+
 export function HelloMock() {
   return (
     <div className="mock hello" aria-hidden>
@@ -17,9 +19,9 @@ export function HelloMock() {
       </div>
       <div className="hello-card ghost m-ghost">
         <div className="head">
-          <span className="avatar sm s">R</span>
+          <span className="avatar sm s"><Ini k="c2" /></span>
           <div className="meta">
-            <b>Rohit</b>
+            <b><Nm k="c2" /></b>
           </div>
           <span className="when">9:15</span>
         </div>
@@ -27,9 +29,9 @@ export function HelloMock() {
       </div>
       <div className="hello-card m-hello">
         <div className="head">
-          <span className="avatar">A</span>
+          <span className="avatar"><Ini k="customer" /></span>
           <div className="meta">
-            <b>Ananya</b>
+            <b><Nm k="customer" /></b>
             <small>New conversation · WhatsApp</small>
           </div>
           <span className="when">now</span>
@@ -56,27 +58,27 @@ export function InboxMock() {
             <span>Waiting</span>
           </div>
           <div className="inbox-row on m-row-a">
-            <span className="avatar">A</span>
+            <span className="avatar"><Ini k="customer" /></span>
             <div className="txt">
-              <b>Ananya <small>now</small></b>
+              <b><Nm k="customer" /> <small>now</small></b>
               <p>Do you have a slot this Saturday?</p>
               <div className="tags">
                 <span className="chip warn m-waiting">Waiting</span>
-                <span className="chip mint m-assigned-tag">Meera</span>
+                <span className="chip mint m-assigned-tag"><Nm k="staff" /></span>
               </div>
             </div>
           </div>
           <div className="inbox-row">
-            <span className="avatar s">R</span>
+            <span className="avatar s"><Ini k="c2" /></span>
             <div className="txt">
-              <b>Rohit <small>9:15</small></b>
+              <b><Nm k="c2" /> <small>9:15</small></b>
               <p>Thank you! See you next week.</p>
             </div>
           </div>
           <div className="inbox-row">
-            <span className="avatar v">K</span>
+            <span className="avatar v"><Ini k="c3" /></span>
             <div className="txt">
-              <b>Kavya <small>Fri</small></b>
+              <b><Nm k="c3" /> <small>Fri</small></b>
               <p>Is the blue one back in stock?</p>
               <div className="tags">
                 <span className="chip violet">Instagram</span>
@@ -84,27 +86,27 @@ export function InboxMock() {
             </div>
           </div>
           <div className="inbox-row">
-            <span className="avatar">S</span>
+            <span className="avatar"><Ini k="c4" /></span>
             <div className="txt">
-              <b>Sameer <small>Thu</small></b>
+              <b><Nm k="c4" /> <small>Thu</small></b>
               <p>What are the fees for the course?</p>
             </div>
           </div>
         </div>
         <div className="thread">
           <div className="thread-head">
-            <span className="avatar">A</span>
+            <span className="avatar"><Ini k="customer" /></span>
             <div className="who">
-              <b>Ananya</b>
+              <b><Nm k="customer" /></b>
               <small>Opted in · via join page</small>
             </div>
             <div className="assign">
               <span className="assign-btn m-assign-btn">
-                <span className="avatar sm v">M</span> Meera
+                <span className="avatar sm v"><Ini k="staff" /></span> <Nm k="staff" />
               </span>
               <div className="assign-menu m-assign-menu">
-                <div><span className="avatar sm s">A</span> Arjun</div>
-                <div className="on"><span className="avatar sm v">M</span> Meera</div>
+                <div><span className="avatar sm s"><Ini k="manager" /></span> <Nm k="manager" /></div>
+                <div className="on"><span className="avatar sm v"><Ini k="staff" /></span> <Nm k="staff" /></div>
                 <div><span className="avatar sm">D</span> Dev</div>
               </div>
             </div>
@@ -114,12 +116,12 @@ export function InboxMock() {
               Hi! Saw your post. Do you have a slot this Saturday? 🙂
               <span className="time">10:42</span>
             </div>
-            <div className="sys-note m-sys">Arjun assigned this to Meera</div>
+            <div className="sys-note m-sys"><Nm k="manager" /> assigned this to <Nm k="staff" /></div>
             <div className="typing m-typing" style={{ alignSelf: 'flex-end' }}>
               <i /><i /><i />
             </div>
             <div className="bubble out m-msg-out">
-              Hi Ananya! Yes — Saturday has 11:00 and 4:30 open. Shall I book one for you?
+              Hi <Nm k="customer" />! Yes — Saturday has 11:00 and 4:30 open. Shall I book one for you?
               <span className="saved-tag">Saved reply · /saturday</span>
               <span className="time">10:44 <span className="ticks">✓✓</span></span>
             </div>
@@ -135,6 +137,8 @@ export function InboxMock() {
 }
 
 export function CampaignMock() {
+  const r = useRegion()
+  const recipients = 412
   return (
     <div className="mock mock-window" aria-hidden>
       <div className="mock-chrome">
@@ -152,7 +156,7 @@ export function CampaignMock() {
           <div className="panel m-panel-msg">
             <h4>Message</h4>
             <div className="tpl">
-              Hi <span className="var">{'{{name}}'}</span>, our festive week slots are now open. Want us
+              Hi <span className="var">{'{{name}}'}</span>, our {r.festival} week slots are now open. Want us
               to hold one for you?
               <span className="stop">Reply STOP to unsubscribe</span>
               <div className="btnrow">
@@ -183,15 +187,15 @@ export function CampaignMock() {
         <div className="review m-review">
           <div>
             <small>Recipients</small>
-            <b>412</b>
+            <b>{recipients}</b>
           </div>
           <div>
             <small>Type</small>
-            <b>Promotion · ₹0.99</b>
+            <b>Promotion · {r.money(r.promo)}</b>
           </div>
           <div>
-            <small>Cost, before GST</small>
-            <b>₹407.88</b>
+            <small>Cost, {r.tax.inclusive ? 'inc.' : 'before'} {r.tax.name}</small>
+            <b>{r.money(Math.round(recipients * r.promo * 100) / 100)}</b>
           </div>
           <span className="go m-go">Confirm &amp; send</span>
         </div>
@@ -211,12 +215,12 @@ export function BookingMock() {
       <div className="booking">
         <div className="booking-chat">
           <div className="bubble in m-b-in">
-            Saturday works! Haircut with Meera, please.
+            Saturday works! Haircut with <Nm k="staff" />, please.
             <span className="time">10:46</span>
           </div>
           <div className="slot-card m-slots">
             <b>Choose a time</b>
-            <small>Haircut · Meera · Sat 22 Nov</small>
+            <small>Haircut · <Nm k="staff" /> · Sat 22 Nov</small>
             <div className="slots">
               <span>10:00</span>
               <span className="m-pick pick">11:00</span>
@@ -228,12 +232,12 @@ export function BookingMock() {
           </div>
           <div className="confirm m-confirm">
             <b><span className="check">✓</span> You're booked</b>
-            Sat 22 Nov, 11:00 with Meera. We'll send a reminder the day before.
+            Sat 22 Nov, 11:00 with <Nm k="staff" />. We'll send a reminder the day before.
           </div>
         </div>
         <div className="cal">
           <div className="cal-head">
-            <b>Meera · this week</b>
+            <b><Nm k="staff" /> · this week</b>
             <span className="chip mint">1 calendar per person</span>
           </div>
           <div className="cal-grid">
@@ -251,7 +255,7 @@ export function BookingMock() {
             <span className="c" />
             <span className="c"><span className="ev">Trim</span></span>
             <span className="c" />
-            <span className="c m-cal-cell"><span className="ev new m-new-ev">Ananya · Haircut</span></span>
+            <span className="c m-cal-cell"><span className="ev new m-new-ev"><Nm k="customer" /> · Haircut</span></span>
             <span className="h">12:30</span>
             <span className="c"><span className="ev">Spa</span></span>
             <span className="c" />
@@ -342,13 +346,13 @@ export function EcosystemMock() {
       <div className="eco-tile eco-mini m-eco-mini">
         <h4>Today</h4>
         <div className="mini-row">
-          <span className="avatar sm v">M</span> Meera's chats <span className="chip warn">2 waiting</span>
+          <span className="avatar sm v"><Ini k="staff" /></span> <Nm k="staff" />'s chats <span className="chip warn">2 waiting</span>
         </div>
         <div className="mini-row">
           <span className="avatar sm">⏰</span> Reminders <span className="chip mint">Scheduled</span>
         </div>
         <div className="mini-row">
-          <span className="avatar sm s">📣</span> Festive campaign <span className="chip">Sent</span>
+          <span className="avatar sm s">📣</span> <FestivalName /> campaign <span className="chip">Sent</span>
         </div>
       </div>
     </div>
@@ -356,7 +360,26 @@ export function EcosystemMock() {
 }
 
 /** Illustrative AI exchange in Hinglish: records the request, leaves confirming to the team. */
+const AI_CHAT = {
+  in: {
+    who: 'Kavya',
+    ask: 'Hi! 14 Feb ko wedding ke liye available ho?',
+    reply: 'Namaste Kavya! 14 Feb ki enquiry note kar li hai. Team aapko jaldi confirm karegi. Venue kis city mein hai?',
+    answer: 'Ludhiana, around 200 guests.',
+    lead: 'Kavya · Wedding · 14 Feb · Ludhiana · 200 guests',
+  },
+  // Australia: a diaspora caterer, the AI answering in the customer's own Hinglish
+  au: {
+    who: 'Harpreet',
+    ask: 'Hi! 14 Feb ko engagement party ke liye catering available hai?',
+    reply: 'Namaste Harpreet! 14 Feb ki enquiry note kar li hai. Team jaldi confirm karegi. Party kis suburb mein hai?',
+    answer: 'Harris Park, around 80 guests.',
+    lead: 'Harpreet · Catering · 14 Feb · Harris Park · 80 guests',
+  },
+}
+
 export function AiMock() {
+  const c = AI_CHAT[useRegion().id]
   return (
     <div className="mock mock-window" aria-hidden>
       <div className="mock-chrome">
@@ -365,33 +388,39 @@ export function AiMock() {
           <i />
           <i />
         </span>
-        <span className="title">Kavya · WhatsApp</span>
+        <span className="title">{c.who} · WhatsApp</span>
         <span className="crumb illus">Illustrative</span>
       </div>
       <div className="ai-mock">
         <div className="bubble in">
-          Hi! 14 Feb ko wedding ke liye available ho?
+          {c.ask}
           <span className="time">21:40</span>
         </div>
         <div className="bubble out">
-          <span className="ai-tag">AI</span> Namaste Kavya! 14 Feb ki enquiry note kar li hai. Team aapko jaldi
-          confirm karegi. Venue kis city mein hai?
+          <span className="ai-tag">AI</span> {c.reply}
           <span className="time">21:40</span>
         </div>
         <div className="bubble in">
-          Ludhiana, around 200 guests.
+          {c.answer}
           <span className="time">21:41</span>
         </div>
         <div className="ai-lead">
           <b>New enquiry captured</b>
-          <small>Kavya · Wedding · 14 Feb · Ludhiana · 200 guests</small>
+          <small>{c.lead}</small>
         </div>
       </div>
     </div>
   )
 }
 
+function FestivalName() {
+  const f = useRegion().festival
+  return <>{f[0].toUpperCase() + f.slice(1)}</>
+}
+
 export function FormsMock() {
+  const r = useRegion()
+  const budget = r.id === 'au' ? 'A$1,500 – A$3,000' : '₹15,000 – ₹25,000'
   return (
     <div className="mock mock-window" aria-hidden>
       <div className="mock-chrome">
@@ -412,7 +441,7 @@ export function FormsMock() {
           <div className="fm-sheet fm-s3">
             <b>Your enquiry</b>
             <label>
-              Name <span className="fm-field fm-type">Aman</span>
+              Name <span className="fm-field fm-type"><Nm k="lead" /></span>
             </label>
             <label>
               Looking for
@@ -423,7 +452,7 @@ export function FormsMock() {
               </span>
             </label>
             <label>
-              Budget <span className="fm-field fm-type fm-d2">₹15,000 – ₹25,000</span>
+              Budget <span className="fm-field fm-type fm-d2">{budget}</span>
             </label>
             <span className="fm-send">Send</span>
           </div>
@@ -431,7 +460,7 @@ export function FormsMock() {
         <div className="fm-flow">
           <small>Answers go straight to work</small>
           {[
-            ['Saved to Aman’s record', 'Contact'],
+            [`Saved to ${r.people.lead}’s record`, 'Contact'],
             ['New enquiry on the board', 'Enquiries'],
             ['Alert sent to the team', 'WhatsApp'],
             ['Added to the spreadsheet', 'Download'],

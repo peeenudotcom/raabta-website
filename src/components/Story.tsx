@@ -1,8 +1,8 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { gsap, ScrollTrigger, useGsap, useMedia, useReducedMotion } from '../lib/motion'
 import { LINKS } from '../lib/site'
 import '../journey.css'
+import { Ini, Nm, RLink, useRegion } from '../lib/region'
 
 /**
  * THE JOURNEY OF A HELLO
@@ -25,9 +25,9 @@ function FormHello() {
   return (
     <div className="jy-form f-hello">
       <div className="jy-hello-head">
-        <span className="avatar">A</span>
+        <span className="avatar"><Ini k="customer" /></span>
         <div>
-          <b>Ananya</b>
+          <b><Nm k="customer" /></b>
           <small>New conversation · WhatsApp</small>
         </div>
         <span className="when">10:42</span>
@@ -47,36 +47,36 @@ function FormInbox() {
       <div className="jy-inbox">
         <ul className="jy-list">
           <li className="on">
-            <span className="avatar">A</span>
+            <span className="avatar"><Ini k="customer" /></span>
             <div>
-              <b>Ananya</b>
-              <span className="chip mint jy-assigned">Meera</span>
+              <b><Nm k="customer" /></b>
+              <span className="chip mint jy-assigned"><Nm k="staff" /></span>
             </div>
           </li>
           <li>
-            <span className="avatar s">R</span>
+            <span className="avatar s"><Ini k="c2" /></span>
             <div>
-              <b>Rohit</b>
+              <b><Nm k="c2" /></b>
               <small>See you next week</small>
             </div>
           </li>
           <li>
-            <span className="avatar v">K</span>
+            <span className="avatar v"><Ini k="c3" /></span>
             <div>
-              <b>Kavya</b>
+              <b><Nm k="c3" /></b>
               <small>Instagram</small>
             </div>
           </li>
         </ul>
         <div className="jy-thread">
           <div className="jy-thread-head">
-            <span className="avatar">A</span>
+            <span className="avatar"><Ini k="customer" /></span>
             <div>
-              <b>Ananya</b>
+              <b><Nm k="customer" /></b>
               <small>Opted in via join page</small>
             </div>
             <span className="jy-assign">
-              <span className="avatar sm v">M</span> Meera
+              <span className="avatar sm v"><Ini k="staff" /></span> <Nm k="staff" />
             </span>
           </div>
           <div className="jy-thread-body">
@@ -84,7 +84,7 @@ function FormInbox() {
               {HELLO_TEXT}
               <span className="time">10:42</span>
             </div>
-            <div className="jy-sys">Assigned to Meera</div>
+            <div className="jy-sys">Assigned to <Nm k="staff" /></div>
             <div className="bubble out jy-reply">
               {REPLY_TEXT}
               <span className="time">
@@ -104,12 +104,12 @@ function FormCalendar() {
   return (
     <div className="jy-form f-cal">
       <div className="jy-bar">
-        <b>Ananya</b>
+        <b><Nm k="customer" /></b>
         <span className="chip">AI assistant</span>
       </div>
       <div className="jy-book-body">
         <div className="bubble out jy-ai">
-          Here are the open times with Meera this weekend. Tap the one that suits you.
+          Here are the open times with <Nm k="staff" /> this weekend. Tap the one that suits you.
           <span className="time">09:16</span>
         </div>
         <div className="jy-slots" role="list" aria-label="Open times offered in the chat">
@@ -128,7 +128,7 @@ function FormCalendar() {
         <span className="check">✓</span>
         <div>
           <b>Confirmed</b>
-          <small>Saturday 15 Nov · 11:00 · with Meera</small>
+          <small>Saturday 15 Nov · 11:00 · with <Nm k="staff" /></small>
         </div>
       </div>
     </div>
@@ -139,13 +139,13 @@ function FormRemind() {
   return (
     <div className="jy-form f-remind">
       <div className="jy-bar">
-        <b>Ananya</b>
+        <b><Nm k="customer" /></b>
         <span className="chip mint">Opted in</span>
       </div>
       <div className="jy-remind-body">
         <span className="jy-day">Friday</span>
         <div className="bubble out jy-r1">
-          Reminder: your appointment is tomorrow, Saturday at 11:00 with Meera. See you then!
+          Reminder: your appointment is tomorrow, Saturday at 11:00 with <Nm k="staff" />. See you then!
           <span className="time">18:00</span>
         </div>
         <div className="jy-qr jy-r2">
@@ -154,7 +154,7 @@ function FormRemind() {
         </div>
         <span className="jy-day jy-r3">Tuesday</span>
         <div className="bubble out jy-r4">
-          Thanks for coming in, Ananya! Whenever you’d like your next appointment, just reply here.
+          Thanks for coming in, <Nm k="customer" />! Whenever you’d like your next appointment, just reply here.
           <span className="time">11:30</span>
         </div>
       </div>
@@ -166,10 +166,10 @@ function FormTile() {
   return (
     <div className="jy-form f-tile">
       <div className="jy-hello-head">
-        <span className="avatar">A</span>
+        <span className="avatar"><Ini k="customer" /></span>
         <div>
-          <b>Ananya</b>
-          <small>Assigned to Meera</small>
+          <b><Nm k="customer" /></b>
+          <small>Assigned to <Nm k="staff" /></small>
         </div>
       </div>
       <div className="jy-tile-tags">
@@ -209,13 +209,13 @@ function WorldTiles() {
         </h4>
         <ul>
           <li>
-            <span className="avatar sm s">R</span> Rohit <small>9:15</small>
+            <span className="avatar sm s"><Ini k="c2" /></span> <Nm k="c2" /> <small>9:15</small>
           </li>
           <li>
-            <span className="avatar sm v">K</span> Kavya <small>Fri</small>
+            <span className="avatar sm v"><Ini k="c3" /></span> <Nm k="c3" /> <small>Fri</small>
           </li>
           <li>
-            <span className="avatar sm">S</span> Sameer <small>Thu</small>
+            <span className="avatar sm"><Ini k="c4" /></span> <Nm k="c4" /> <small>Thu</small>
           </li>
         </ul>
       </Tile>
@@ -228,27 +228,27 @@ function WorldTiles() {
           <dt>Opted-in audience</dt>
           <dd>412</dd>
           <dt>Cost before sending</dt>
-          <dd>₹407.88 + GST</dd>
+          <dd><Cost412 /></dd>
         </dl>
       </Tile>
       <Tile k="convo" x={-310} y={150}>
         <h4>
-          Kavya <span className="chip violet">Instagram</span>
+          <Nm k="c3" /> <span className="chip violet">Instagram</span>
         </h4>
         <p>“Is the blue one back in stock?”</p>
-        <span className="chip mint">Assigned to Arjun</span>
+        <span className="chip mint">Assigned to <Nm k="manager" /></span>
       </Tile>
       <Tile k="book" x={310} y={150}>
         <h4>Saturday</h4>
         <ul>
           <li>
-            10:00 <small>Rohit</small>
+            10:00 <small><Nm k="c2" /></small>
           </li>
           <li className="on">
-            11:00 <small>Ananya</small>
+            11:00 <small><Nm k="customer" /></small>
           </li>
           <li>
-            12:30 <small>Kavya</small>
+            12:30 <small><Nm k="c3" /></small>
           </li>
         </ul>
       </Tile>
@@ -270,7 +270,7 @@ interface Stage {
   word: string
   deva?: boolean
   copy: ReactNode
-  chip?: { text: string; icon: string; pos: React.CSSProperties }
+  chip?: { text: React.ReactNode; icon: React.ReactNode; pos: React.CSSProperties }
 }
 
 const CTAS = (
@@ -278,9 +278,9 @@ const CTAS = (
     <a className="btn btn-lime" href={LINKS.trial}>
       Start free trial <span className="arrow">→</span>
     </a>
-    <Link className="btn btn-ghost" to="/pricing">
+    <RLink className="btn btn-ghost" to="/pricing">
       See pricing
-    </Link>
+    </RLink>
   </div>
 )
 
@@ -325,7 +325,7 @@ const STAGES: Stage[] = [
         </p>
       </>
     ),
-    chip: { text: 'Assigned to Meera', icon: 'M', pos: { left: '-60px', bottom: '36px' } },
+    chip: { text: <>Assigned to <Nm k="staff" /></>, icon: <Ini k="staff" />, pos: { left: '-60px', bottom: '36px' } },
   },
   {
     key: 'booking',
@@ -394,9 +394,9 @@ const FINALE = (
       <a className="btn btn-lime" href={LINKS.trial}>
         Start free trial <span className="arrow">→</span>
       </a>
-      <Link className="btn btn-ghost" to="/product">
+      <RLink className="btn btn-ghost" to="/product">
         Explore the product
-      </Link>
+      </RLink>
     </div>
   </>
 )
@@ -714,4 +714,10 @@ export default function Story() {
       )}
     </section>
   )
+}
+
+/** The illustrative 412-recipient promotion, priced for the region */
+function Cost412() {
+  const r = useRegion()
+  return <>{r.money(Math.round(412 * r.promo * 100) / 100)} {r.taxTag}</>
 }

@@ -1264,10 +1264,12 @@
 
 /* ==== Built for how you sell ============================================== */
 .h-uses,
+.h-rules,
 .h-faq {
   padding-block: clamp(56px, 7vw, 104px) 0;
 }
 .h-uses h2,
+.h-rules h2,
 .h-faq h2 {
   margin: 0 0 clamp(24px, 3vw, 40px);
 }

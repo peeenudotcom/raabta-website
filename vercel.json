@@ -1,4 +1,20 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "AU" }],
+      "missing": [{ "type": "cookie", "key": "region" }],
+      "destination": "/au",
+      "permanent": false
+    },
+    {
+      "source": "/:page(product|solutions|pricing|about)",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "AU" }],
+      "missing": [{ "type": "cookie", "key": "region" }],
+      "destination": "/au/:page",
+      "permanent": false
+    }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

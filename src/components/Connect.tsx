@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { prefersReducedMotion } from '../lib/motion'
-import { LINKS, PLANS, inr } from '../lib/site'
+import { LINKS } from '../lib/site'
 import { IconBell, IconCal, IconChat, IconCheck, IconTeam } from './Demo'
 import '../connect.css'
+import { Nm, localise, useRegion } from '../lib/region'
 
 /* --------------------------------------------------------------------------
    "Works with LoyaltyFold and TheQRLinks": a short looping film of how
@@ -55,7 +56,7 @@ export default function Connect() {
 
   const flow = APPS[app]
   const cur = flow.steps[step]
-  const pro = PLANS.find((p) => p.id === 'pro')!
+  const r = useRegion()
 
   // Only run the film while it is on screen
   useEffect(() => {
@@ -197,7 +198,7 @@ export default function Connect() {
             <b>
               {String(step + 1).padStart(2, '0')} · {cur.label}
             </b>
-            {cur.text}
+            {localise(cur.text, r)}
           </p>
         </div>
 
@@ -215,7 +216,8 @@ export default function Connect() {
           </ul>
           <div className="cx-need">
             <p>
-              <b>What you need:</b> Raabta Pro ({inr(pro.monthly)} a month + GST) and {flow.price}. Set up by pasting one
+              <b>What you need:</b> Raabta Pro ({r.money(r.prices.pro.monthly)} a month {r.taxTag}) and{' '}
+              {r.id === 'au' ? `${flow.name} (ask us for Australian pricing)` : flow.price}. Set up by pasting one
               Raabta key into the app.
             </p>
             <a className="btn btn-ghost" href={LINKS.contact}>
@@ -257,7 +259,7 @@ function LoyaltySource({ on }: { on: On }) {
       </div>
       <div className={`cx-form cx-in ${on(0)}`}>
         <small>Add a customer</small>
-        <div className="cx-field">Aman</div>
+        <div className="cx-field"><Nm k="lead" /></div>
         <label className={`cx-tick ${on(1)}`}>
           <span className="box">
             <IconCheck />
@@ -275,7 +277,7 @@ function LoyaltyHub({ on }: { on: On }) {
       <div className={`cx-contact cx-in ${on(2)}`}>
         <span className="av">A</span>
         <div>
-          <b>Aman</b>
+          <b><Nm k="lead" /></b>
           <div className="cx-tags">
             <span className="chip lime">loyaltyfold</span>
             <span className="chip mint">Gold tier</span>
@@ -297,7 +299,7 @@ function LoyaltyHub({ on }: { on: On }) {
           <IconChat />
         </span>
         <div>
-          <small>Inbox · Aman · on your loyalty card</small>
+          <small>Inbox · <Nm k="lead" /> · on your loyalty card</small>
           “I’ll come in on Saturday!”
         </div>
       </div>
@@ -332,7 +334,7 @@ function QrSource({ on }: { on: On }) {
       </div>
       <div className={`cx-form cx-in ${on(1)}`}>
         <small>Enquiry form</small>
-        <div className="cx-field">Aman</div>
+        <div className="cx-field"><Nm k="lead" /></div>
         <div className="cx-field">Do you deliver to my area?</div>
         <label className={`cx-tick ${on(1)}`}>
           <span className="box">
@@ -346,6 +348,7 @@ function QrSource({ on }: { on: On }) {
 }
 
 function QrHub({ on, step }: { on: On; step: number }) {
+  const city = useRegion().id === 'au' ? 'Parramatta' : 'Ludhiana'
   return (
     <>
       <div className={`cx-row alert cx-in ${on(3)}`}>
@@ -354,7 +357,7 @@ function QrHub({ on, step }: { on: On; step: number }) {
         </span>
         <div>
           <small>Team alert · new enquiry</small>
-          Aman via TheQRLinks form · Ludhiana · “Do you deliver?”
+          <Nm k="lead" /> via TheQRLinks form · {city} · “Do you deliver?”
         </div>
       </div>
       <div className={`cx-row cx-in ${on(4)}`}>
@@ -363,7 +366,7 @@ function QrHub({ on, step }: { on: On; step: number }) {
         </span>
         <div>
           <small>Booking calendar</small>
-          Aman · Sat 11:00
+          <Nm k="lead" /> · Sat 11:00
         </div>
       </div>
       <div className={`cx-stats cx-in ${on(6)}`}>
@@ -388,7 +391,7 @@ function QrPhone({ on }: { on: On }) {
   return (
     <>
       <Bubble show={on(2)}>
-        Hi Aman, thank you for your enquiry with Your shop. We have received it and will get back to you shortly.
+        Hi <Nm k="lead" />, thank you for your enquiry with Your shop. We have received it and will get back to you shortly.
       </Bubble>
       <Bubble show={on(4)}>
         <span className="cx-ok">

@@ -4,6 +4,7 @@ import Connect from '../components/Connect'
 import { AiMock, BookingMock, CampaignMock, EcosystemMock, InboxMock } from '../components/Mocks'
 import { useReveals } from '../lib/motion'
 import { FEATURE_COUNT, GROUPS, PLAN_LABEL, THEMES, type PlanTag } from '../lib/features'
+import { localise, useRegion } from '../lib/region'
 import '../product.css'
 
 type Filter = 'any' | PlanTag
@@ -79,18 +80,20 @@ export default function Product() {
   useReveals(ref)
 
   const q = query.trim().toLowerCase()
+  const region = useRegion()
   const groups = useMemo(
     () =>
       GROUPS.map((g) => ({
         ...g,
-        items: g.items.filter((f) => {
+        summary: localise(g.summary, region),
+        items: g.items.map((f) => ({ ...f, t: localise(f.t, region), d: localise(f.d, region) })).filter((f) => {
           const plan = f.plan ?? g.plan ?? 'all'
           if (filter !== 'any' && plan !== filter) return false
           if (!q) return true
           return `${f.t} ${f.d} ${g.title}`.toLowerCase().includes(q)
         }),
       })).filter((g) => g.items.length > 0),
-    [q, filter],
+    [q, filter, region],
   )
   const shown = groups.reduce((n, g) => n + g.items.length, 0)
   const narrowed = q !== '' || filter !== 'any'
