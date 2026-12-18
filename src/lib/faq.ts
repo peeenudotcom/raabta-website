@@ -26,3 +26,28 @@ export const FAQ: [string, string][] = [
   ],
 ]
 
+
+// Australian site: same questions, with the ones Australian businesses ask first.
+// CONFIRM the GST answer once the billing setup for Australia is settled.
+export const FAQ_AU: [string, string][] = [
+  FAQ[0],
+  FAQ[1],
+  FAQ[2],
+  [
+    'Do my customers need WhatsApp?',
+    'Yes. Raabta works with customers who already message you on WhatsApp, and Instagram on Growth and Pro. It doesn’t send SMS, so it suits businesses whose customers already chat on WhatsApp.',
+  ],
+  [
+    'Does it follow Australia’s spam rules?',
+    'Campaigns only go to people who opted in, consent is recorded on every contact, every promotion says how to unsubscribe, and STOP removes someone from every list straight away. These are the basics the Spam Act 2003 asks for. You stay responsible for how you collect consent.',
+  ],
+  [
+    'Are prices in Australian dollars?',
+    'Yes. Plans and message rates on the Australian site are in AUD and shown as the total you pay, GST included.',
+  ],
+  FAQ[3],
+  FAQ[4],
+  FAQ[5],
+]
+
+export const faqFor = (r: { id: string }) => (r.id === 'au' ? FAQ_AU : FAQ)

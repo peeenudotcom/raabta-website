@@ -41,3 +41,37 @@ sections (mobile and `prefers-reduced-motion`). The CSS default is the finished 
 - **22 ready templates**: from the live homepage; confirm the count is current.
 - **Privacy wording**: privacy says "we never see … contacts" while the homepage mentions numbers synced from a phone.
 - All chats, names and campaign figures in product visuals are invented and labelled illustrative.
+
+## Australian site (`/au`)
+
+The same pages are served at `/au`, `/au/product`, `/au/solutions`, `/au/pricing` and `/au/about`, in Australian English and AUD.
+
+| What | File |
+|---|---|
+| Region settings: AUD prices, GST, message rates, hero copy, AI languages, demo names | `src/lib/region.tsx` (`AU`) |
+| Australian wording for shared sentences (feature list, partner film) | `src/lib/region.tsx` (`AU_COPY`) |
+| Australian industries | `src/pages/Solutions.tsx` (`SOLUTIONS_AU`) |
+| Australian FAQ | `src/lib/faq.ts` (`FAQ_AU`) |
+| Titles, descriptions, hreflang | `src/seo.json` + `scripts/prerender-meta.mjs` |
+| Geo redirect | `vercel.json` |
+
+**Location:** on Vercel, a visitor from Australia (`x-vercel-ip-country: AU`) who opens `/` or a page like `/pricing`
+is sent to the `/au` version (temporary redirect). Choosing a country in the footer sets a `region` cookie, and after
+that the redirect leaves them alone. Search engines get `hreflang` links (en-IN, en-AU, x-default) on every page and in
+the sitemap. The redirect only runs on Vercel, not in `npm run dev`.
+
+**Confirm before launch (AU):**
+
+- **AUD plan prices** (A$39 / A$89 / A$179 a month, yearly = 10 months) are proposals, not converted rupees.
+- **GST:** prices are shown GST-inclusive, as Australian Consumer Law expects. Confirm whether TARAHUT is registered for
+  Australian GST, or whether sales are B2B to GST-registered businesses, and that tax invoices can show GST.
+- **Message rates** (A$0.13 promotion, A$0.04 utility/authentication/service) are Meta's Australian rates + 15%,
+  estimated. Check them against Meta's current rate card.
+- **Payments:** Razorpay doesn't take Australian merchants. The AU copy says "by card" and "payment links" without
+  naming a provider. Deposits for AU businesses need a provider such as Stripe.
+- **Scheduling:** the app schedules campaigns in India time. The AU copy leaves out the time zone; the app needs
+  Australian time zones before AU launch.
+- **Privacy:** policies are written for India's DPDP Act. An Australian Privacy Act / APP statement is needed, and data
+  is hosted in AWS Mumbai (shown on About).
+- **Done-for-you setup** A$149 and the partner apps' (LoyaltyFold, TheQRLinks) Australian pricing.
+- **AI languages** listed for AU (Mandarin, Vietnamese, Arabic) assume the assistant replies in any language.

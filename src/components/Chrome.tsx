@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { LINKS, demoChatLink } from '../lib/site'
+import { IN, AU, pathIn, rememberRegion, usePath, useRegion } from '../lib/region'
 
 const PAGES = [
   { to: '/product', label: 'Product' },
@@ -26,6 +27,7 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const loc = useLocation()
   const btnRef = useRef<HTMLButtonElement>(null)
+  const p = usePath()
 
   useEffect(() => setOpen(false), [loc.pathname])
   useEffect(() => {
@@ -43,13 +45,13 @@ export function Nav() {
   return (
     <header className="nav">
       <nav className="nav-bar" aria-label="Main">
-        <Link to="/" className="nav-logo" aria-label="Raabta home">
+        <Link to={p('/')} className="nav-logo" aria-label="Raabta home">
           <Logo />
         </Link>
         <ul className="nav-links">
-          {PAGES.map((p) => (
-            <li key={p.to}>
-              <NavLink to={p.to}>{p.label}</NavLink>
+          {PAGES.map((pg) => (
+            <li key={pg.to}>
+              <NavLink to={p(pg.to)}>{pg.label}</NavLink>
             </li>
           ))}
         </ul>
@@ -78,14 +80,14 @@ export function Nav() {
       <div id="nav-sheet" className="nav-sheet" hidden={!open}>
         <ul>
           <li>
-            <NavLink to="/" end>
+            <NavLink to={p('/')} end>
               Home <span aria-hidden>→</span>
             </NavLink>
           </li>
-          {PAGES.map((p) => (
-            <li key={p.to}>
-              <NavLink to={p.to}>
-                {p.label} <span aria-hidden>→</span>
+          {PAGES.map((pg) => (
+            <li key={pg.to}>
+              <NavLink to={p(pg.to)}>
+                {pg.label} <span aria-hidden>→</span>
               </NavLink>
             </li>
           ))}
@@ -107,6 +109,7 @@ export function Nav() {
 }
 
 export function Footer() {
+  const p = usePath()
   return (
     <footer className="footer">
       <div className="wrap">
@@ -121,10 +124,10 @@ export function Footer() {
           <div>
             <h3>Raabta</h3>
             <ul>
-              <li><Link to="/product">Product</Link></li>
-              <li><Link to="/solutions">Solutions</Link></li>
-              <li><Link to="/pricing">Pricing</Link></li>
-              <li><Link to="/about">About</Link></li>
+              <li><Link to={p('/product')}>Product</Link></li>
+              <li><Link to={p('/solutions')}>Solutions</Link></li>
+              <li><Link to={p('/pricing')}>Pricing</Link></li>
+              <li><Link to={p('/about')}>About</Link></li>
             </ul>
           </div>
           <div>
@@ -151,8 +154,31 @@ export function Footer() {
           <span>© {new Date().getFullYear()} Sukhija Techno Aid (trading as TARAHUT), India.</span>
           <span>WhatsApp is a trademark of WhatsApp LLC. Product screens on this site are illustrative.</span>
         </div>
+        <RegionSwitch />
       </div>
     </footer>
+  )
+}
+
+/** India ↔ Australia. Remembers the choice so the geo redirect won't override it. */
+function RegionSwitch() {
+  const r = useRegion()
+  const { pathname, hash } = useLocation()
+  return (
+    <nav className="region-switch" aria-label="Choose your country">
+      <span>Region:</span>
+      {[IN, AU].map((x) => (
+        <Link
+          key={x.id}
+          to={pathIn(pathname, x) + hash}
+          aria-current={x.id === r.id ? 'true' : undefined}
+          hrefLang={x.lang}
+          onClick={() => rememberRegion(x.id)}
+        >
+          {x.id === 'in' ? '🇮🇳' : '🇦🇺'} {x.name}
+        </Link>
+      ))}
+    </nav>
   )
 }
 

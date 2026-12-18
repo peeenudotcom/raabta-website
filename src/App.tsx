@@ -7,6 +7,7 @@ import Solutions from './pages/Solutions'
 import Pricing from './pages/Pricing'
 import About from './pages/About'
 import SEO from './seo.json'
+import { RegionProvider, regionFromPath, usePath } from './lib/region'
 
 type PageMeta = { title: string; description: string }
 const PAGES = SEO.pages as Record<string, PageMeta>
@@ -26,6 +27,7 @@ function Titles() {
   const { pathname } = useLocation()
   useEffect(() => {
     const page = PAGES[pathname]
+    document.documentElement.lang = regionFromPath(pathname).lang
     document.title = page?.title ?? 'Page not found · Raabta'
     if (!page) return
     const url = SEO.site + (pathname === '/' ? '/' : pathname)
@@ -45,6 +47,7 @@ function Titles() {
 }
 
 function NotFound() {
+  const p = usePath()
   return (
     <section className="notfound">
       <div className="wrap">
@@ -52,7 +55,7 @@ function NotFound() {
         <p className="lede" style={{ margin: '0 auto 28px' }}>
           This page doesn't exist. Let's get you back to the conversation.
         </p>
-        <Link className="btn" to="/">
+        <Link className="btn" to={p('/')}>
           Back to home
         </Link>
       </div>
@@ -63,6 +66,7 @@ function NotFound() {
 export default function App() {
   return (
     <BrowserRouter>
+      <RegionProvider>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -71,15 +75,20 @@ export default function App() {
       <Nav />
       <main id="main">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/product" element={<Product />} />
-          <Route path="/solutions" element={<Solutions />} />
-          <Route path="/pricing" element={<Pricing />} />
-          <Route path="/about" element={<About />} />
+          {['', '/au'].map((prefix) => (
+            <Route key={prefix || 'in'} path={prefix || '/'}>
+              <Route index element={<Home />} />
+              <Route path="product" element={<Product />} />
+              <Route path="solutions" element={<Solutions />} />
+              <Route path="pricing" element={<Pricing />} />
+              <Route path="about" element={<About />} />
+            </Route>
+          ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
+      </RegionProvider>
     </BrowserRouter>
   )
 }

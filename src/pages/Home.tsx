@@ -1,11 +1,12 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { DemoChat } from '../components/Chrome'
 import { Link } from 'react-router-dom'
-import { FAQ } from '../lib/faq'
+import { faqFor } from '../lib/faq'
 import Demo, { BEATS, IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
 import { AiMock, BookingMock, CampaignMock, EcosystemMock, FormsMock, InboxMock } from '../components/Mocks'
 import { gsap, ScrollTrigger, useGsap, useReveals } from '../lib/motion'
-import { LINKS, PLANS, TRIAL, inr } from '../lib/site'
+import { LINKS, PLANS, TRIAL } from '../lib/site'
+import { usePath, useRegion, type Region } from '../lib/region'
 import '../home.css'
 
 /* --------------------------------------------------------------------------
@@ -15,10 +16,10 @@ import '../home.css'
    Every product screen is illustrative.
    -------------------------------------------------------------------------- */
 
-const FEATURES = [
+const featuresFor = (r: Region) => [
   {
     title: 'AI assistant',
-    text: 'Answers enquiries instantly in Hindi, Hinglish, Punjabi or English, captures the lead, and hands over to your team when needed.',
+    text: `Answers enquiries instantly in ${r.aiLanguages}, captures the lead, and hands over to your team when needed.`,
     plan: 'Included on Growth and Pro · your own key on Starter',
     to: '/product#ai',
     mock: <AiMock />,
@@ -62,20 +63,49 @@ const FEATURES = [
 ]
 
 
-const USES = [
-  { id: 'retail', k: 'Retail & shops', line: 'Stock questions, offers and repeat customers' },
-  { id: 'studios', k: 'Studios & wellness', line: 'Class bookings and reminders that fill slots' },
-  { id: 'clinics', k: 'Clinics & services', line: 'Appointments that confirm themselves' },
-  { id: 'coaches', k: 'Coaches & consultants', line: 'Enquiries, calls and follow-ups in one place' },
+const USES = {
+  in: [
+    { id: 'retail', k: 'Retail & shops', line: 'Stock questions, offers and repeat customers' },
+    { id: 'studios', k: 'Studios & wellness', line: 'Class bookings and reminders that fill slots' },
+    { id: 'clinics', k: 'Clinics & services', line: 'Appointments that confirm themselves' },
+    { id: 'coaches', k: 'Coaches & consultants', line: 'Enquiries, calls and follow-ups in one place' },
+  ],
+  au: [
+    { id: 'trades', k: 'Tradies & home services', line: 'Quote requests, job photos and booked-in visits' },
+    { id: 'studios', k: 'Hair, beauty & barbers', line: 'Bookings, deposits and reminders that cut no-shows' },
+    { id: 'clinics', k: 'Allied health & clinics', line: 'Appointments that confirm themselves' },
+    { id: 'retail', k: 'Grocers, cafes & caterers', line: 'Orders, catering enquiries and regulars' },
+    { id: 'coaches', k: 'Tutors, coaches & agents', line: 'Enquiries, calls and follow-ups in one place' },
+  ],
+}
+
+/** AU only: the rules Australian businesses ask about, mapped to what Raabta already does. */
+const AU_RULES = [
+  {
+    t: 'Consent on record',
+    d: 'Campaigns only go to people who opted in, and Raabta keeps when and how each person agreed — the consent the Spam Act 2003 asks for.',
+  },
+  {
+    t: 'Unsubscribe that works straight away',
+    d: 'Every promotion carries “Reply STOP to unsubscribe”. STOP removes the person from every list at once, well inside the Spam Act’s five business days.',
+  },
+  {
+    t: 'Sent from your own business',
+    d: 'Every message comes from your own verified WhatsApp Business number on Meta’s official API, so customers always know who it’s from.',
+  },
 ]
 
-const starter = PLANS[0]
+const starterId = PLANS[0].id
 
 // Pinned demo timeline: window opens over REVEAL, then the demo plays over PLAY
 const REVEAL = 1.35
 const PLAY = 2.6
 
 export default function Home() {
+  const r = useRegion()
+  const p = usePath()
+  const FEATURES = featuresFor(r)
+  const starter = { name: PLANS[0].name, monthly: r.prices[starterId].monthly }
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [beat, setBeat] = useState<number | undefined>(undefined)
@@ -181,7 +211,7 @@ export default function Home() {
             ease: 'power2.out',
             scrollTrigger: { trigger: el, start: 'top 85%', once: true },
             onUpdate: () => {
-              el.textContent = Math.round(obj.v).toLocaleString('en-IN')
+              el.textContent = r.num(Math.round(obj.v))
             },
           })
         })
@@ -204,14 +234,12 @@ export default function Home() {
         <div className="wrap h-hero-top">
           <div className="h-hero-intro">
             <span className="eyebrow">
-              <span className="dot" /> Official WhatsApp Business API · Made for how India sells
+              <span className="dot" /> {r.eyebrow}
             </span>
             <h1 id="hero-title">
               Turn WhatsApp chats into <span className="voice">confirmed bookings.</span>
             </h1>
-            <p className="h-hero-lede">
-              Share one inbox, send automatic reminders and see what each campaign costs before you send it.
-            </p>
+            <p className="h-hero-lede">{r.heroLede}</p>
             <div className="hero-ctas">
               <a className="btn btn-lime" href={LINKS.trial}>
                 Start free trial <span className="arrow">→</span>
@@ -259,8 +287,8 @@ export default function Home() {
       {/* 3 · Statement */}
       <section className="h-statement" id="after-demo" aria-label="What Raabta does">
         <p className="wrap h-big">
-          {words('One WhatsApp number')} <Pill tone="lime" to="/product#inbox" label="See the shared inbox" ><ChatMini /></Pill> {words('for your whole team,')}{' '}
-          <Pill tone="night" to="/product#team" label="See team logins and roles" ><TeamMini /></Pill> {words('every booking')} <Pill tone="tint" to="/product#bookings" label="See bookings and reminders" ><BookMini /></Pill>{' '}
+          {words('One WhatsApp number')} <Pill tone="lime" to={p('/product#inbox')} label="See the shared inbox" ><ChatMini /></Pill> {words('for your whole team,')}{' '}
+          <Pill tone="night" to={p('/product#team')} label="See team logins and roles" ><TeamMini /></Pill> {words('every booking')} <Pill tone="tint" to={p('/product#bookings')} label="See bookings and reminders" ><BookMini /></Pill>{' '}
           {words('and every reminder.')}
         </p>
       </section>
@@ -271,7 +299,7 @@ export default function Home() {
           <h2 id="facts-title" data-reveal>
             Simple start. <span className="voice">Straight numbers.</span>
           </h2>
-          <Link className="text-link" to="/pricing" data-reveal>
+          <Link className="text-link" to={p('/pricing')} data-reveal>
             See all plans →
           </Link>
         </div>
@@ -290,9 +318,12 @@ export default function Home() {
           </div>
           <div data-reveal data-delay="0.12">
             <dt>
-              ₹<span data-count={starter.monthly}>{starter.monthly.toLocaleString('en-IN')}</span>
+              {r.symbol}
+              <span data-count={starter.monthly}>{r.num(starter.monthly)}</span>
             </dt>
-            <dd>a month for {starter.name}, before GST</dd>
+            <dd>
+              a month for {starter.name}, {r.tax.inclusive ? `${r.tax.name} included` : `before ${r.tax.name}`}
+            </dd>
           </div>
           <div data-reveal data-delay="0.18">
             <dt>
@@ -320,7 +351,7 @@ export default function Home() {
             <ol className="h-feat-list">
               {FEATURES.map((f, i) => (
                 <li key={f.title} className={i === active ? 'on' : ''}>
-                  <Link to={f.to} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
+                  <Link to={p(f.to)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}>
                     <span className="n">0{i + 1}</span>
                     <span className="t">
                       {f.title}
@@ -348,9 +379,9 @@ export default function Home() {
           Built for <span className="voice">how you sell.</span>
         </h2>
         <ul className="h-uses-list">
-          {USES.map((u, i) => (
+          {USES[r.id].map((u, i) => (
             <li key={u.id} data-reveal data-delay={String(i * 0.05)}>
-              <Link to={`/solutions#${u.id}`}>
+              <Link to={p(`/solutions#${u.id}`)}>
                 <b>{u.k}</b>
                 <span>{u.line}</span>
                 <span className="arrow" aria-hidden>
@@ -362,19 +393,36 @@ export default function Home() {
         </ul>
       </section>
 
+      {/* 6b · Australia: the rules people ask about */}
+      {r.id === 'au' && (
+        <section className="wrap h-rules" aria-labelledby="rules-title">
+          <h2 id="rules-title" data-reveal>
+            Plays by <span className="voice">Australian rules.</span>
+          </h2>
+          <div className="notes">
+            {AU_RULES.map((x, i) => (
+              <div key={x.t} className="note" data-reveal data-delay={String(i * 0.06)}>
+                <h3>{x.t}</h3>
+                <p>{x.d}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 7 · Questions */}
       <section className="wrap h-faq" aria-labelledby="hfaq-title">
         <h2 id="hfaq-title" data-reveal>
           Before you <span className="voice">start.</span>
         </h2>
         <div className="faq" data-reveal>
-          {FAQ.slice(0, 3).map(([q, a]) => (
+          {faqFor(r).slice(0, 3).map(([q, a]) => (
             <details key={q}>
               <summary>{q}</summary>
               <p>{a}</p>
             </details>
           ))}
-          <Link className="text-link" to="/pricing#faq">
+          <Link className="text-link" to={p('/pricing#faq')}>
             More questions →
           </Link>
         </div>
@@ -396,7 +444,7 @@ export default function Home() {
           </div>
           <DemoChat />
           <p className="h-brief-note">
-            14 days of Growth free · No card needed · plans from {inr(starter.monthly)} a month
+            14 days of Growth free · No card needed · plans from {r.money(starter.monthly)} a month
           </p>
         </div>
       </section>
@@ -406,13 +454,14 @@ export default function Home() {
 
 /** One illustrative conversation: enquiry → teammate → booking → reminder. Plays once on load. */
 function HeroChat() {
+  const { people: P } = useRegion()
   return (
-    <figure className="hc" aria-label="Illustrative conversation: a customer asks for Saturday, Meera replies and the booking is confirmed with a reminder">
+    <figure className="hc" aria-label={`Illustrative conversation: a customer asks for Saturday, ${P.staff} replies and the booking is confirmed with a reminder`}>
       <div className="hc-card" aria-hidden>
         <header className="hc-head">
-          <span className="avatar">A</span>
+          <span className="avatar">{P.customer[0]}</span>
           <div>
-            <b>Ananya</b>
+            <b>{P.customer}</b>
             <small>WhatsApp · new enquiry</small>
           </div>
           <span className="hc-tag">Illustrative</span>
@@ -422,7 +471,7 @@ function HeroChat() {
             Hi! Is Saturday free for a haircut?
           </p>
           <p className="hc-sys" style={{ '--d': 1.1 } as React.CSSProperties}>
-            <span className="avatar sm">M</span> Assigned to Meera
+            <span className="avatar sm">{P.staff[0]}</span> Assigned to {P.staff}
           </p>
           <p className="hc-b me" style={{ '--d': 1.9 } as React.CSSProperties}>
             Yes! Saturday has 11:00 and 4:30 open. Which suits you?
@@ -435,7 +484,7 @@ function HeroChat() {
               <IconCheck />
             </span>
             <div>
-              <b>Booked · Sat 11:00 with Meera</b>
+              <b>Booked · Sat 11:00 with {P.staff}</b>
               <small>Reminder goes out the day before</small>
             </div>
           </div>
@@ -466,9 +515,10 @@ function ChatMini() {
 }
 
 function TeamMini() {
+  const { people: P } = useRegion()
   return (
     <span className="pm-team">
-      {['A', 'R', 'M'].map((l, i) => (
+      {[P.customer, P.c2, P.staff].map((n) => n[0]).map((l, i) => (
         <span key={l} className={`pm-av pm-av${i}`}>
           {l}
         </span>

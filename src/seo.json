@@ -21,6 +21,26 @@
     "/about": {
       "title": "About & contact · Raabta",
       "description": "Raabta is built in India by TARAHUT. Get in touch with the team about WhatsApp campaigns, the shared inbox, bookings or setting up your number."
+    },
+    "/au": {
+      "title": "Raabta Australia — WhatsApp inbox, campaigns and bookings for small business",
+      "description": "Turn WhatsApp chats into confirmed bookings. A shared team inbox, automatic reminders and campaigns priced in AUD, on the official WhatsApp Business API. For tradies, salons, clinics and local businesses in Australia. 14 days free, no card needed."
+    },
+    "/au/product": {
+      "title": "Product · Raabta Australia",
+      "description": "Every Raabta feature for Australian businesses: shared WhatsApp inbox, an AI assistant that answers in your customer's language, campaigns with the cost shown first, bookings, reminders and automations."
+    },
+    "/au/solutions": {
+      "title": "Solutions · Raabta Australia",
+      "description": "How tradies, hair and beauty salons, allied health clinics, grocers, caterers, tutors and wedding vendors in Australia use Raabta to answer enquiries and fill bookings on WhatsApp."
+    },
+    "/au/pricing": {
+      "title": "Pricing in AUD · Raabta Australia",
+      "description": "Raabta plans from A$39 a month, GST included. WhatsApp messages at Meta's own rate plus 15%, with the campaign cost shown in AUD before you send."
+    },
+    "/au/about": {
+      "title": "About & contact · Raabta Australia",
+      "description": "Raabta is built by TARAHUT. Get in touch about WhatsApp campaigns, the shared inbox, bookings or setting up your number for your Australian business."
     }
   }
 }

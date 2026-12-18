@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { FinalCTA } from '../components/Chrome'
 import { useReveals } from '../lib/motion'
-import { FAQ } from '../lib/faq'
-import { LINKS, MATRIX, MESSAGE_RATES, PLANS, TRIAL, inr } from '../lib/site'
+import { faqFor } from '../lib/faq'
+import { LINKS, MATRIX, PLANS, TRIAL } from '../lib/site'
+import { useRegion } from '../lib/region'
 
 type Cycle = 'monthly' | 'yearly'
 
@@ -34,15 +35,26 @@ function BillingToggle({ cycle, setCycle }: { cycle: Cycle; setCycle: (c: Cycle)
 
 /** Prices never animate: what you read on the first frame is the price. */
 function Amount({ value }: { value: number }) {
-  return <b>{value.toLocaleString('en-IN')}</b>
+  const r = useRegion()
+  return (
+    <b>
+      {/* India shows the bare number as before; Australia needs A$ so it isn't read as US dollars */}
+      {r.id === 'au' && <small className="amount-cur">{r.symbol}</small>}
+      {r.num(value)}
+    </b>
+  )
 }
 
 function CostCalculator() {
   const [count, setCount] = useState(500)
   const [type, setType] = useState<'promo' | 'utility'>('promo')
-  const rate = type === 'promo' ? 0.99 : 0.13
-  const base = count * rate
-  const gst = base * 0.18
+  const r = useRegion()
+  const rate = type === 'promo' ? r.promo : r.utility
+  const cents = (n: number) => r.money(Math.round(n * 100) / 100)
+  // India: GST is added on top. Australia: prices already include GST, so it is the part inside the total.
+  const total = r.tax.inclusive ? count * rate : count * rate * (1 + r.tax.rate)
+  const gst = r.tax.inclusive ? total - total / (1 + r.tax.rate) : count * rate * r.tax.rate
+  const base = total - gst
   return (
     <div className="calc">
       <label htmlFor="calc-range">
@@ -72,19 +84,21 @@ function CostCalculator() {
       </div>
       <div className="calc-row" role="radiogroup" aria-label="Message type" style={{ marginTop: 12 }}>
         <label style={{ display: 'inline-flex', gap: 8, alignItems: 'center', margin: 0 }}>
-          <input type="radio" name="mt" checked={type === 'promo'} onChange={() => setType('promo')} /> Promotion (₹0.99)
+          <input type="radio" name="mt" checked={type === 'promo'} onChange={() => setType('promo')} /> Promotion ({r.money(r.promo)})
         </label>
         <label style={{ display: 'inline-flex', gap: 8, alignItems: 'center', margin: 0 }}>
-          <input type="radio" name="mt" checked={type === 'utility'} onChange={() => setType('utility')} /> Reminder or update (₹0.13)
+          <input type="radio" name="mt" checked={type === 'utility'} onChange={() => setType('utility')} /> Reminder or update ({r.money(r.utility)})
         </label>
       </div>
       <div className="calc-out" aria-live="polite">
         <p className="calc-total">
-          <b>{inr(Math.round((base + gst) * 100) / 100)}</b> including GST
+          <b>{cents(total)}</b> including GST
         </p>
         <p>
-          {count.toLocaleString('en-IN')} {type === 'promo' ? 'promotional' : 'reminder or update'} messages ·{' '}
-          {inr(Math.round(base * 100) / 100)} messaging + {inr(Math.round(gst * 100) / 100)} GST
+          {r.num(count)} {type === 'promo' ? 'promotional' : 'reminder or update'} messages ·{' '}
+          {r.tax.inclusive
+            ? `includes ${cents(gst)} GST`
+            : `${cents(base)} messaging + ${cents(gst)} GST`}
         </p>
         <p className="calc-note">
           Messaging only, plan billed separately. Messages WhatsApp can’t deliver are refunded; opted-out contacts are
@@ -98,6 +112,9 @@ function CostCalculator() {
 export default function Pricing() {
   const ref = useRef<HTMLDivElement>(null)
   const [cycle, setCycle] = useState<Cycle>('monthly')
+  const r = useRegion()
+  const au = r.tax.inclusive
+  const withTax = (n: number) => r.money(Math.round(n * (100 + r.tax.rate * 100)) / 100)
   useReveals(ref)
 
   return (
@@ -111,15 +128,17 @@ export default function Pricing() {
             Pay for the plan. <span className="voice">Messages at cost + 15%.</span>
           </h1>
           <p className="lede" data-reveal data-delay="0.1">
-            Software is priced monthly or yearly. Messages are prepaid from a wallet you top up in the app. Every
-            price is in Indian rupees and before 18% GST.
+            Software is priced monthly or yearly. Messages are prepaid from a wallet you top up in the app.{' '}
+            {au
+              ? 'Every price is in Australian dollars and is the total you pay, GST included.'
+              : 'Every price is in Indian rupees and before 18% GST.'}
           </p>
           <div data-reveal data-delay="0.15">
             <BillingToggle cycle={cycle} setCycle={setCycle} />
           </div>
         </div>
         <div className="ghost-word" aria-hidden data-speed="-0.15">
-          ₹
+          {r.symbol}
         </div>
       </header>
 
@@ -131,7 +150,8 @@ export default function Pricing() {
         </p>
         <div className="plans">
           {PLANS.map((p, i) => {
-            const price = cycle === 'monthly' ? p.monthly : p.yearly
+            const rp = r.prices[p.id]
+            const price = cycle === 'monthly' ? rp.monthly : rp.yearly
             return (
               <article key={p.id} className={`plan ${p.popular ? 'pop' : ''}`} data-reveal data-delay={i * 0.08} aria-labelledby={`plan-${p.id}`}>
                 {p.popular && <span className="chip lime badge">Most popular</span>}
@@ -139,12 +159,18 @@ export default function Pricing() {
                 <p className="for">{p.for}</p>
                 <div className="amount">
                   <Amount value={price} />
-                  <span>{cycle === 'monthly' ? '/ month' : '/ year'} + GST</span>
+                  <span>
+                    {cycle === 'monthly' ? '/ month' : '/ year'} {r.taxTag}
+                  </span>
                 </div>
                 <p className="sub">
-                  {cycle === 'monthly'
-                    ? `${inr(Math.round(p.monthly * 118) / 100)} a month with GST`
-                    : `Two months free · ${inr(Math.round(p.yearly * 118) / 100)} a year with GST`}
+                  {au
+                    ? cycle === 'monthly'
+                      ? `Billed monthly in AUD · ${r.money(rp.monthly * 12)} over a year`
+                      : `Two months free · works out at ${r.money(Math.round((rp.yearly / 12) * 100) / 100)} a month`
+                    : cycle === 'monthly'
+                      ? `${withTax(rp.monthly)} a month with GST`
+                      : `Two months free · ${withTax(rp.yearly)} a year with GST`}
                 </p>
                 <a className={`btn ${p.popular ? 'btn-lime' : ''}`} href={LINKS.trial}>
                   Start free trial <span className="arrow">→</span>
@@ -170,7 +196,7 @@ export default function Pricing() {
         </div>
         <p style={{ marginTop: 22, color: 'var(--muted)', fontSize: 15, maxWidth: '60em' }}>
           Every trial gets 14 days of everything in Growth, with {TRIAL.aiReplies} AI replies, up to{' '}
-          {TRIAL.contacts} contacts and {TRIAL.logins} team logins. No card needed. When it ends nothing is deleted; sending simply pauses until you pick a plan. Done-for-you setup is ₹2,999 once, and free on any yearly plan.
+          {TRIAL.contacts} contacts and {TRIAL.logins} team logins. No card needed. When it ends nothing is deleted; sending simply pauses until you pick a plan. Done-for-you setup is {r.money(r.setupFee)} once, and free on any yearly plan.
         </p>
         <div className="three-things" data-reveal>
           <h2>Three different things</h2>
@@ -209,19 +235,20 @@ export default function Pricing() {
           </div>
           <div>
             <ul className="rate-table">
-              {MESSAGE_RATES.map((r) => (
-                <li key={r.type} data-reveal>
+              {r.rates.map((x) => (
+                <li key={x.type} data-reveal>
                   <div>
-                    <b>{r.type}</b>
-                    <small>{r.meta}</small>
-                    {r.note && <small className="rate-note">{r.note}</small>}
+                    <b>{x.type}</b>
+                    <small>{x.meta}</small>
+                    {x.note && <small className="rate-note">{x.note}</small>}
                   </div>
-                  <span className={r.price.length > 8 ? 'long' : ''}>{r.price}</span>
+                  <span className={x.price.length > 8 ? 'long' : ''}>{x.price}</span>
                 </li>
               ))}
             </ul>
             <p style={{ marginTop: 14, fontSize: 14, color: 'rgba(244,239,228,.6)' }}>
-              Per message, before 18% GST. Free replies are per number, per month.
+              {au ? 'Per message, in AUD, GST included.' : 'Per message, before 18% GST.'} Free replies are per
+              number, per month.
             </p>
           </div>
         </div>
@@ -286,8 +313,17 @@ export default function Pricing() {
           <div className="notes">
             <div className="note" data-reveal>
               <h3>GST</h3>
-              <p>Prices are in Indian rupees and exclude GST. 18% GST is added to plans and to wallet top-ups at checkout.</p>
-              <p>For example, Starter with GST comes to ₹824.82 a month.</p>
+              {au ? (
+                <>
+                  <p>Prices are in Australian dollars and already include GST. What you see is what you pay.</p>
+                  <p>Every payment comes with a tax invoice showing the GST amount.</p>
+                </>
+              ) : (
+                <>
+                  <p>Prices are in Indian rupees and exclude GST. 18% GST is added to plans and to wallet top-ups at checkout.</p>
+                  <p>For example, Starter with GST comes to {withTax(r.prices.starter.monthly)} a month.</p>
+                </>
+              )}
             </div>
             <div className="note" data-reveal data-delay="0.06">
               <h3>How contacts are counted</h3>
@@ -326,7 +362,7 @@ export default function Pricing() {
             </h2>
           </div>
           <div className="faq" data-reveal>
-            {FAQ.map(([q, a]) => (
+            {faqFor(r).map(([q, a]) => (
               <details key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>

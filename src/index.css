@@ -524,6 +524,33 @@ p {
   font-size: 13px;
   color: rgba(244, 239, 228, 0.55);
 }
+.region-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: rgba(244, 239, 228, 0.55);
+}
+.region-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: rgba(244, 239, 228, 0.8);
+  text-decoration: none;
+}
+.region-switch a:hover,
+.region-switch a:focus-visible {
+  color: var(--lime);
+}
+.region-switch a[aria-current] {
+  color: var(--ivory);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 @media (max-width: 860px) {
   .footer-top {
     grid-template-columns: 1fr 1fr;
@@ -2499,6 +2526,11 @@ p {
   font-size: clamp(48px, 4.6vw, 66px);
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+.plan .amount .amount-cur {
+  font-size: 0.45em;
+  margin-right: 2px;
+  vertical-align: 0.9em;
 }
 .plan .amount span {
   font-size: 15px;
