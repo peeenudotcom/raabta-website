@@ -40,7 +40,7 @@ const FEATURES = [
   {
     title: 'WhatsApp Forms',
     isNew: true,
-    text: 'A neat form inside the chat, with no website or links. Answers are saved, turned into an enquiry and sent to your team.',
+    text: 'A short form, sent as a one-tap link from the chat. Answers are saved, turned into an enquiry and sent to your team.',
     plan: 'Ready-made forms, or build your own in minutes',
     to: '/product#forms',
     mock: <FormsMock />,
