@@ -216,7 +216,7 @@ export default function Connect() {
           </ul>
           <div className="cx-need">
             <p>
-              <b>What you need:</b> Raabta Pro ({r.money(r.prices.pro.monthly)} a month {r.taxTag}) and{' '}
+              <b>What you need:</b> Raabta Pro{r.pilot ? '' : ` (${r.money(r.prices.pro.monthly)} a month ${r.taxTag})`} and{' '}
               {r.id === 'au' ? `${flow.name} (ask us for Australian pricing)` : flow.price}. Set up by pasting one
               Raabta key into the app.
             </p>

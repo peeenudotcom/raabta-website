@@ -60,6 +60,14 @@ is sent to the `/au` version (temporary redirect). Choosing a country in the foo
 that the redirect leaves them alone. Search engines get `hreflang` links (en-IN, en-AU, x-default) on every page and in
 the sitemap. The redirect only runs on Vercel, not in `npm run dev`.
 
+**Pilot mode (current):** `AU.pilot = true` in `src/lib/region.tsx`. While it's on, the Australian pages show no
+prices or self-serve trial: every "Start free trial" becomes "Book a call" (`cta` settings), plans read
+"AUD pricing confirmed on your call", and the rate table and estimator are hidden. Health, NDIS and children's
+services are left out of the AU industries until a privacy review. Set `pilot: false` once the items below are done.
+
+**Analytics:** Vercel Web Analytics (`src/components/Cta.tsx`) records page views and a `cta` event for every
+trial / book-a-call click, tagged with region and position. Turn it on in the Vercel project (Analytics → Enable).
+
 **Confirm before launch (AU):**
 
 - **AUD plan prices** (A$39 / A$89 / A$179 a month, yearly = 10 months) are proposals, not converted rupees.

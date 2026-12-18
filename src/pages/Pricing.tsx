@@ -3,6 +3,7 @@ import { FinalCTA } from '../components/Chrome'
 import { useReveals } from '../lib/motion'
 import { faqFor } from '../lib/faq'
 import { LINKS, MATRIX, PLANS, TRIAL } from '../lib/site'
+import { PrimaryCta } from '../components/Cta'
 import { useRegion } from '../lib/region'
 
 type Cycle = 'monthly' | 'yearly'
@@ -128,25 +129,38 @@ export default function Pricing() {
             Pay for the plan. <span className="voice">Messages at cost + 15%.</span>
           </h1>
           <p className="lede" data-reveal data-delay="0.1">
-            Software is priced monthly or yearly. Messages are prepaid from a wallet you top up in the app.{' '}
-            {au
-              ? 'Every price is in Australian dollars and is the total you pay, GST included.'
-              : 'Every price is in Indian rupees and before 18% GST.'}
+            {r.pilot
+              ? 'Raabta is in a small pilot in Australia. Plans and features are the same everywhere; your plan, setup and AUD pricing are agreed with you on a call before anything is billed.'
+              : 'Software is priced monthly or yearly. Messages are paid from a wallet you top up in the app, or billed to your own card by Meta. Every price is in Indian rupees and before 18% GST.'}
           </p>
-          <div data-reveal data-delay="0.15">
-            <BillingToggle cycle={cycle} setCycle={setCycle} />
+          {!r.pilot && (
+            <div data-reveal data-delay="0.15">
+              <BillingToggle cycle={cycle} setCycle={setCycle} />
+            </div>
+          )}
+        </div>
+        {!r.pilot && (
+          <div className="ghost-word" aria-hidden data-speed="-0.15">
+            {r.symbol}
           </div>
-        </div>
-        <div className="ghost-word" aria-hidden data-speed="-0.15">
-          {r.symbol}
-        </div>
+        )}
       </header>
 
       <section className="wrap" aria-label="Plans" style={{ paddingBottom: 'clamp(70px, 9vw, 120px)' }}>
         <p className="plans-note" data-reveal>
-          <b>Every trial starts on Growth for 14 days.</b> Choose your plan afterwards. No card needed, and you keep
-          your WhatsApp number.{' '}
-          <a href="#faq">Trial details</a>
+          {r.pilot ? (
+            <>
+              <b>The Australian pilot is set up with you.</b> Book a call and we’ll confirm the right plan, your AUD
+              pricing and how your WhatsApp number connects.{' '}
+              <a href="#faq">Pilot details</a>
+            </>
+          ) : (
+            <>
+              <b>Every trial starts on Growth for 14 days.</b> Choose your plan afterwards. No card needed, and you keep
+              your WhatsApp number.{' '}
+              <a href="#faq">Trial details</a>
+            </>
+          )}
         </p>
         <div className="plans">
           {PLANS.map((p, i) => {
@@ -157,6 +171,15 @@ export default function Pricing() {
                 {p.popular && <span className="chip lime badge">Most popular</span>}
                 <h3 id={`plan-${p.id}`}>{p.name}</h3>
                 <p className="for">{p.for}</p>
+                {r.pilot ? (
+                  <>
+                    <div className="amount">
+                      <b className="amount-pilot">Pilot</b>
+                    </div>
+                    <p className="sub">AUD pricing confirmed on your call</p>
+                  </>
+                ) : (
+                  <>
                 <div className="amount">
                   <Amount value={price} />
                   <span>
@@ -172,9 +195,9 @@ export default function Pricing() {
                       ? `${withTax(rp.monthly)} a month with GST`
                       : `Two months free · ${withTax(rp.yearly)} a year with GST`}
                 </p>
-                <a className={`btn ${p.popular ? 'btn-lime' : ''}`} href={LINKS.trial}>
-                  Start free trial <span className="arrow">→</span>
-                </a>
+                  </>
+                )}
+                <PrimaryCta className={`btn ${p.popular ? 'btn-lime' : ''}`} where={`pricing-${p.id}`} />
                 <dl>
                   {p.limits.map((l) => (
                     <div key={l.label} style={{ display: 'contents' }}>
@@ -195,8 +218,19 @@ export default function Pricing() {
           })}
         </div>
         <p style={{ marginTop: 22, color: 'var(--muted)', fontSize: 15, maxWidth: '60em' }}>
-          Every trial gets 14 days of everything in Growth, with {TRIAL.aiReplies} AI replies, up to{' '}
-          {TRIAL.contacts} contacts and {TRIAL.logins} team logins. No card needed. When it ends nothing is deleted; sending simply pauses until you pick a plan. Done-for-you setup is {r.money(r.setupFee)} once, and free on any yearly plan.
+          {r.pilot ? (
+            <>
+              Pilot businesses get the same plans shown here, set up with our team. Pricing, billing and any setup fee
+              are agreed in AUD before you pay anything.
+            </>
+          ) : (
+            <>
+              Every trial gets 14 days of everything in Growth, with {TRIAL.aiReplies} AI replies, up to{' '}
+              {TRIAL.contacts} contacts and {TRIAL.logins} team logins. No card needed. WhatsApp’s own message charges
+              still apply to anything you send. When it ends nothing is deleted; sending simply pauses until you pick a
+              plan. Done-for-you setup is {r.money(r.setupFee)} once, and free on any yearly plan.
+            </>
+          )}
         </p>
         <div className="three-things" data-reveal>
           <h2>Three different things</h2>
@@ -227,12 +261,20 @@ export default function Pricing() {
               WhatsApp's own rate, <span className="voice" style={{ color: 'var(--lime)' }}>plus 15%.</span>
             </h2>
             <p className="lede" data-reveal>
-              Pay Meta your way: with your own card, or through a Raabta wallet we manage for you. Messages are
-              charged when sent, and refunded automatically if WhatsApp can't deliver them. You see a campaign's
-              cost before you confirm. When WhatsApp changes its rates, ours follow.
+              Pay Meta your way. Through a Raabta wallet we manage for you, messages cost WhatsApp’s own rate plus
+              15%, are charged when sent, and are refunded automatically if WhatsApp can’t deliver them. Or Meta bills
+              your own card directly at its own rate. Either way you see a campaign’s cost before you confirm.
             </p>
-            <CostCalculator />
+            {r.pilot ? (
+              <p className="lede" data-reveal>
+                WhatsApp’s Australian rates differ from other countries. We’ll walk you through the current rates, in
+                AUD, on your call, and the app shows each campaign’s cost before you send it.
+              </p>
+            ) : (
+              <CostCalculator />
+            )}
           </div>
+          {!r.pilot && (
           <div>
             <ul className="rate-table">
               {r.rates.map((x) => (
@@ -251,6 +293,7 @@ export default function Pricing() {
               number, per month.
             </p>
           </div>
+          )}
         </div>
       </section>
 
@@ -312,11 +355,10 @@ export default function Pricing() {
           </h2>
           <div className="notes">
             <div className="note" data-reveal>
-              <h3>GST</h3>
+              <h3>{au ? 'Pricing and GST' : 'GST'}</h3>
               {au ? (
                 <>
-                  <p>Prices are in Australian dollars and already include GST. What you see is what you pay.</p>
-                  <p>Every payment comes with a tax invoice showing the GST amount.</p>
+                  <p>During the pilot, your plan price, setup and how GST applies are agreed with you in writing before you pay anything.</p>
                 </>
               ) : (
                 <>
@@ -375,7 +417,15 @@ export default function Pricing() {
       <FinalCTA
         title={
           <>
-            Try Growth <span className="voice">free</span> for 14 days.
+            {r.pilot ? (
+              <>
+                Join the <span className="voice">Australian</span> pilot.
+              </>
+            ) : (
+              <>
+                Try Growth <span className="voice">free</span> for 14 days.
+              </>
+            )}
           </>
         }
       />

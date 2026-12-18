@@ -6,7 +6,7 @@
 
 import { createContext, Fragment, useContext, type ReactNode } from 'react'
 import { Link, useLocation, type LinkProps } from 'react-router-dom'
-import { MESSAGE_RATES, type PlanId } from './site'
+import { LINKS, MESSAGE_RATES, TRIAL, type PlanId } from './site'
 
 export type RegionId = 'in' | 'au'
 
@@ -50,6 +50,21 @@ export interface Region {
   aiLanguages: string
   festival: string
   people: People
+  /**
+   * Pilot mode: no self-serve trial and no published prices. Calls to action book a call instead.
+   * Australia stays in pilot mode until AUD billing, Australian terms and a privacy review are in place.
+   */
+  pilot: boolean
+  cta: {
+    /** Main button, e.g. "Start free trial" */
+    primary: string
+    primaryHref: string
+    /** Second button, e.g. "Book a live walkthrough" */
+    secondary: string
+    secondaryHref: string
+    /** Small line under the buttons */
+    note: string
+  }
 }
 
 const inrFmt = (n: number) =>
@@ -82,6 +97,14 @@ export const IN: Region = {
   aiLanguages: 'Hindi, Hinglish, Punjabi or English',
   festival: 'festive',
   people: { customer: 'Ananya', staff: 'Meera', manager: 'Arjun', c2: 'Rohit', c3: 'Kavya', c4: 'Sameer', lead: 'Aman' },
+  pilot: false,
+  cta: {
+    primary: 'Start free trial',
+    primaryHref: LINKS.trial,
+    secondary: 'Book a live walkthrough',
+    secondaryHref: LINKS.demo,
+    note: TRIAL.line,
+  },
 }
 
 export const AU: Region = {
@@ -114,10 +137,18 @@ export const AU: Region = {
   setupFee: 149,
   eyebrow: 'Official WhatsApp Business API · Made for Australian small business',
   heroLede:
-    'Your customers are already on WhatsApp. Share one inbox with your team, send automatic reminders and see what each campaign costs, in AUD, before you send it.',
+    'Your customers are already on WhatsApp. Share one inbox with your team, send automatic reminders and see what each campaign costs before you send it.',
   aiLanguages: 'English, Punjabi, Hindi, Mandarin, Vietnamese, Arabic and more',
   festival: 'EOFY',
   people: { customer: 'Chloe', staff: 'Priya', manager: 'Jack', c2: 'Liam', c3: 'Harpreet', c4: 'Omar', lead: 'Sam' },
+  pilot: true,
+  cta: {
+    primary: 'Book a call',
+    primaryHref: LINKS.demo,
+    secondary: 'Ask about the pilot',
+    secondaryHref: LINKS.contact,
+    note: 'Australian pilot · limited places · we set it up with you',
+  },
 }
 
 export const REGIONS: Record<RegionId, Region> = { in: IN, au: AU }
@@ -174,7 +205,10 @@ const AU_COPY: Record<string, string> = {
   'English, Hindi, Hinglish, Punjabi and more, whatever the customer writes in.':
     'English, Punjabi, Hindi, Mandarin, Vietnamese, Arabic and more, whatever the customer writes in.',
   'English, Hindi and Hinglish': 'In the way people write',
-  '₹2,999 once, free on any yearly plan.': 'A$149 once, free on any yearly plan.',
+  '₹2,999 once, free on any yearly plan.': 'Included in how we set up each Australian pilot business.',
+  'Free 14-day trial': 'Set up with you',
+  'Sign up yourself in minutes: everything in Growth, with 50 AI replies, 500 contacts and 2 team logins. No card.':
+    'During the Australian pilot, we set up your workspace with you on a call instead of a self-serve trial.',
   'GST invoices': 'Tax invoices',
   'Add money in one tap, from ₹100 through Razorpay; charged as messages go out.':
     'Add money in one tap, by card; charged as messages go out.',

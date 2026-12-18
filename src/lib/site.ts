@@ -23,7 +23,7 @@ export const demoChatLink = DEMO_WHATSAPP ? `https://wa.me/${DEMO_WHATSAPP}?text
 
 export const TRIAL = {
   days: 14,
-  line: '14 days of Growth free · No card needed',
+  line: '14 days of Growth free · 500 contacts, 2 team logins, 50 AI replies · No card needed',
   aiReplies: 50,
   contacts: 500,
   logins: 2,

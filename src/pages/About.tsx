@@ -1,9 +1,12 @@
 import { useRef } from 'react'
 import { useReveals } from '../lib/motion'
 import { LINKS } from '../lib/site'
+import { PrimaryCta } from '../components/Cta'
+import { useRegion } from '../lib/region'
 
 export default function About() {
   const ref = useRef<HTMLDivElement>(null)
+  const { pilot } = useRegion()
   useReveals(ref)
 
   return (
@@ -117,9 +120,12 @@ export default function About() {
               <a className="btn" href={LINKS.contact}>
                 Go to the contact page <span className="arrow">→</span>
               </a>
-              <a className="btn btn-ghost" href={LINKS.trial}>
-                Or start a free trial
-              </a>
+              <PrimaryCta
+                className="btn btn-ghost"
+                arrow={false}
+                label={pilot ? 'Or book a call' : 'Or start a free trial'}
+                where="about"
+              />
             </div>
           </div>
           <div style={{ marginTop: 40 }}>

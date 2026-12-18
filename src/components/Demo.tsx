@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { LINKS } from '../lib/site'
+import { PrimaryCta } from './Cta'
 import '../demo.css'
-import { Ini, Nm, RLink } from '../lib/region'
+import { Ini, Nm, RLink, useRegion } from '../lib/region'
 
 /* --------------------------------------------------------------------------
    Homepage hero: a click-through demo. The visitor plays the customer and the
@@ -158,14 +158,12 @@ export default function Demo({
           {!embed && (
             <>
               <div className="hero-ctas">
-                <a className="btn btn-lime" href={LINKS.trial}>
-                  Start free trial <span className="arrow">→</span>
-                </a>
+                <PrimaryCta where="demo" />
                 <RLink className="btn btn-ghost" to="/product">
                   Explore the product
                 </RLink>
               </div>
-              <p className="hero-note">14 days of Growth free · No card needed</p>
+              <HeroNote />
             </>
           )}
         </div>
@@ -288,9 +286,7 @@ export default function Demo({
                       That’s <span className="voice">Raabta.</span>
                     </h2>
                     <p>Message, team, booking and reminder: one number, one place.</p>
-                    <a className="btn btn-lime" href={LINKS.trial}>
-                      Start free trial <span className="arrow">→</span>
-                    </a>
+                    <PrimaryCta where="demo-done" />
                     <button type="button" className="btn btn-ghost" onClick={() => (onBeat ? onBeat(0) : goTo(0))}>
                       ↺ Play again
                     </button>
@@ -421,4 +417,8 @@ function IconFast() {
       <path d="M4 6l7 6-7 6zM13 6l7 6-7 6z" />
     </svg>
   )
+}
+
+function HeroNote() {
+  return <p className="hero-note">{useRegion().cta.note}</p>
 }

@@ -1,8 +1,9 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { gsap, ScrollTrigger, useGsap, useMedia, useReducedMotion } from '../lib/motion'
-import { LINKS } from '../lib/site'
+import { TRIAL } from '../lib/site'
 import '../journey.css'
 import { Ini, Nm, RLink, useRegion } from '../lib/region'
+import { PrimaryCta } from './Cta'
 
 /**
  * THE JOURNEY OF A HELLO
@@ -275,9 +276,7 @@ interface Stage {
 
 const CTAS = (
   <div className="hero-ctas">
-    <a className="btn btn-lime" href={LINKS.trial}>
-      Start free trial <span className="arrow">→</span>
-    </a>
+    <PrimaryCta where="story" />
     <RLink className="btn btn-ghost" to="/pricing">
       See pricing
     </RLink>
@@ -302,7 +301,7 @@ const STAGES: Stage[] = [
           team can share. Follow one hello to see how.
         </p>
         {CTAS}
-        <p className="hero-note">14 days of Growth free · No card needed</p>
+        <p className="hero-note">{TRIAL.line}</p>
       </>
     ),
     chip: { text: 'Opted in via your join page', icon: '✓', pos: { left: '40%', top: '-58px' } },
@@ -391,9 +390,7 @@ const FINALE = (
       Every conversation <span className="voice">can go somewhere.</span>
     </h2>
     <div className="hero-ctas jy-finale-ctas">
-      <a className="btn btn-lime" href={LINKS.trial}>
-        Start free trial <span className="arrow">→</span>
-      </a>
+      <PrimaryCta where="story" />
       <RLink className="btn btn-ghost" to="/product">
         Explore the product
       </RLink>
@@ -719,5 +716,6 @@ export default function Story() {
 /** The illustrative 412-recipient promotion, priced for the region */
 function Cost412() {
   const r = useRegion()
+  if (r.pilot) return <>Shown before you send</>
   return <>{r.money(Math.round(412 * r.promo * 100) / 100)} {r.taxTag}</>
 }

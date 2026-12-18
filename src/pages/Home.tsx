@@ -5,7 +5,8 @@ import { faqFor } from '../lib/faq'
 import Demo, { BEATS, IconBell, IconCal, IconChat, IconCheck, IconTeam } from '../components/Demo'
 import { AiMock, BookingMock, CampaignMock, EcosystemMock, FormsMock, InboxMock } from '../components/Mocks'
 import { gsap, ScrollTrigger, useGsap, useReveals } from '../lib/motion'
-import { LINKS, PLANS, TRIAL } from '../lib/site'
+import { PLANS, TRIAL } from '../lib/site'
+import { PrimaryCta, SecondaryCta } from '../components/Cta'
 import { usePath, useRegion, type Region } from '../lib/region'
 import '../home.css'
 
@@ -73,21 +74,20 @@ const USES = {
   au: [
     { id: 'trades', k: 'Tradies & home services', line: 'Quote requests, job photos and booked-in visits' },
     { id: 'studios', k: 'Hair, beauty & barbers', line: 'Bookings, deposits and reminders that cut no-shows' },
-    { id: 'clinics', k: 'Allied health & clinics', line: 'Appointments that confirm themselves' },
     { id: 'retail', k: 'Grocers, cafes & caterers', line: 'Orders, catering enquiries and regulars' },
-    { id: 'coaches', k: 'Tutors, coaches & agents', line: 'Enquiries, calls and follow-ups in one place' },
+    { id: 'coaches', k: 'Adult education & agents', line: 'Enquiries, calls and follow-ups in one place' },
   ],
 }
 
-/** AU only: the rules Australian businesses ask about, mapped to what Raabta already does. */
+/** AU only: how Raabta helps with consent. Worded as help, not a compliance guarantee. */
 const AU_RULES = [
   {
     t: 'Consent on record',
-    d: 'Campaigns only go to people who opted in, and Raabta keeps when and how each person agreed — the consent the Spam Act 2003 asks for.',
+    d: 'Campaigns go to people who opted in, and Raabta records when and how each person agreed, so you have the record the Spam Act 2003 expects you to keep. How you collect consent is still up to you.',
   },
   {
-    t: 'Unsubscribe that works straight away',
-    d: 'Every promotion carries “Reply STOP to unsubscribe”. STOP removes the person from every list at once, well inside the Spam Act’s five business days.',
+    t: 'An unsubscribe in every promotion',
+    d: 'Every promotion carries “Reply STOP to unsubscribe”, and Raabta is built to take the person off every list as soon as they reply.',
   },
   {
     t: 'Sent from your own business',
@@ -106,6 +106,25 @@ export default function Home() {
   const p = usePath()
   const FEATURES = featuresFor(r)
   const starter = { name: PLANS[0].name, monthly: r.prices[starterId].monthly }
+  const wallet = { n: 15, before: '+', after: '%', label: 'on WhatsApp’s own message cost, through the Raabta wallet' }
+  // Facts that hold for the region. The Australian pilot shows no prices or trial figures yet.
+  const stats: { n: number; before?: string; after?: string; label: string }[] = r.pilot
+    ? [
+        { n: 1, label: 'WhatsApp number for your whole team' },
+        { n: 5, label: 'team logins on Growth, unlimited on Pro' },
+        { n: 1000, label: 'free customer-service replies a month from Meta, per number' },
+        wallet,
+      ]
+    : [
+        { n: TRIAL.days, label: 'days of Growth, free to try' },
+        { n: TRIAL.aiReplies, label: 'AI replies included in the trial' },
+        {
+          n: starter.monthly,
+          before: r.symbol,
+          label: `a month for ${starter.name}, ${r.tax.inclusive ? `${r.tax.name} included` : `before ${r.tax.name}`}`,
+        },
+        wallet,
+      ]
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const [beat, setBeat] = useState<number | undefined>(undefined)
@@ -241,16 +260,12 @@ export default function Home() {
             </h1>
             <p className="h-hero-lede">{r.heroLede}</p>
             <div className="hero-ctas">
-              <a className="btn btn-lime" href={LINKS.trial}>
-                Start free trial <span className="arrow">→</span>
-              </a>
+              <PrimaryCta where="home-hero" />
               <a className="btn btn-ghost" href="#try" onClick={openDemo}>
                 Try the chat demo ↓
               </a>
             </div>
-            <p className="h-hero-trial">
-              {TRIAL.line}
-            </p>
+            <p className="h-hero-trial">{r.cta.note}</p>
           </div>
           <HeroChat />
         </div>
@@ -304,33 +319,16 @@ export default function Home() {
           </Link>
         </div>
         <dl className="h-stats">
-          <div data-reveal>
-            <dt>
-              <span data-count="14">14</span>
-            </dt>
-            <dd>days of Growth, free to try</dd>
-          </div>
-          <div data-reveal data-delay="0.06">
-            <dt>
-              <span data-count="50">50</span>
-            </dt>
-            <dd>AI replies included in the trial</dd>
-          </div>
-          <div data-reveal data-delay="0.12">
-            <dt>
-              {r.symbol}
-              <span data-count={starter.monthly}>{r.num(starter.monthly)}</span>
-            </dt>
-            <dd>
-              a month for {starter.name}, {r.tax.inclusive ? `${r.tax.name} included` : `before ${r.tax.name}`}
-            </dd>
-          </div>
-          <div data-reveal data-delay="0.18">
-            <dt>
-              +<span data-count="15">15</span>%
-            </dt>
-            <dd>on top of WhatsApp’s own message cost</dd>
-          </div>
+          {stats.map((x, i) => (
+            <div key={x.label} data-reveal data-delay={i ? String(i * 0.06) : undefined}>
+              <dt>
+                {x.before}
+                <span data-count={x.n}>{r.num(x.n)}</span>
+                {x.after}
+              </dt>
+              <dd>{x.label}</dd>
+            </div>
+          ))}
         </dl>
       </section>
 
@@ -397,7 +395,7 @@ export default function Home() {
       {r.id === 'au' && (
         <section className="wrap h-rules" aria-labelledby="rules-title">
           <h2 id="rules-title" data-reveal>
-            Plays by <span className="voice">Australian rules.</span>
+            Built to help you <span className="voice">manage consent.</span>
           </h2>
           <div className="notes">
             {AU_RULES.map((x, i) => (
@@ -435,16 +433,12 @@ export default function Home() {
             Try it on your <span className="voice">own number.</span>
           </h2>
           <div className="h-brief-actions" data-reveal data-delay="0.1">
-            <a className="btn btn-lime" href={LINKS.trial}>
-              Start free trial <span className="arrow">→</span>
-            </a>
-            <a className="btn btn-ghost" href={LINKS.demo}>
-              Book a live walkthrough
-            </a>
+            <PrimaryCta where="home-end" />
+            <SecondaryCta where="home-end" />
           </div>
           <DemoChat />
           <p className="h-brief-note">
-            14 days of Growth free · No card needed · plans from {r.money(starter.monthly)} a month
+            {r.pilot ? r.cta.note : `${r.cta.note} · plans from ${r.money(starter.monthly)} a month`}
           </p>
         </div>
       </section>

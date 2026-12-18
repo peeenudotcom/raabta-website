@@ -27,27 +27,29 @@ export const FAQ: [string, string][] = [
 ]
 
 
-// Australian site: same questions, with the ones Australian businesses ask first.
-// CONFIRM the GST answer once the billing setup for Australia is settled.
+// Australian site, in pilot mode: no self-serve trial or published AUD prices yet.
 export const FAQ_AU: [string, string][] = [
-  FAQ[0],
-  FAQ[1],
-  FAQ[2],
+  [
+    'Can I keep my WhatsApp number?',
+    'In most cases, yes. Raabta can connect a number you already use in the WhatsApp Business app, and it keeps working on your phone. Some numbers can’t be connected; we check yours on your call before anything is set up.',
+  ],
+  [
+    'How does the Australian pilot work?',
+    'We’re starting with a small group of Australian businesses. Book a call, we look at your WhatsApp number and what you need, agree your plan and AUD pricing in writing, and then set Raabta up with you.',
+  ],
   [
     'Do my customers need WhatsApp?',
     'Yes. Raabta works with customers who already message you on WhatsApp, and Instagram on Growth and Pro. It doesn’t send SMS, so it suits businesses whose customers already chat on WhatsApp.',
   ],
   [
-    'Does it follow Australia’s spam rules?',
-    'Campaigns only go to people who opted in, consent is recorded on every contact, every promotion says how to unsubscribe, and STOP removes someone from every list straight away. These are the basics the Spam Act 2003 asks for. You stay responsible for how you collect consent.',
+    'What will it cost?',
+    'The plans are the same as everywhere: Starter, Growth and Pro. During the pilot, your price in AUD and any setup are agreed with you before you pay anything. WhatsApp messages cost Meta’s own Australian rate, plus 15% when you pay through the Raabta wallet.',
   ],
   [
-    'Are prices in Australian dollars?',
-    'Yes. Plans and message rates on the Australian site are in AUD and shown as the total you pay, GST included.',
+    'Does it help with Australia’s spam rules?',
+    'It’s built to: campaigns go to people who opted in, consent is recorded on every contact, every promotion says how to unsubscribe, and STOP takes someone off every list. You stay responsible for how you collect consent and what you send.',
   ],
-  FAQ[3],
   FAQ[4],
-  FAQ[5],
 ]
 
 export const faqFor = (r: { id: string }) => (r.id === 'au' ? FAQ_AU : FAQ)
