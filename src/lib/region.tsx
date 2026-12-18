@@ -147,7 +147,8 @@ export const AU: Region = {
     primaryHref: LINKS.demo,
     secondary: 'Ask about the pilot',
     secondaryHref: LINKS.contact,
-    note: 'Australian pilot · limited places · we set it up with you',
+    // The booking page lists slots in India time and can't show a time zone yet
+    note: 'Australian pilot · limited places · call times show in India time (Sydney is 4½–5½ hrs ahead)',
   },
 }
 
