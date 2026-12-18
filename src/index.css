@@ -2527,6 +2527,9 @@ p {
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+.plan .amount .amount-pilot {
+  font-size: clamp(36px, 3.4vw, 48px);
+}
 .plan .amount .amount-cur {
   font-size: 0.45em;
   margin-right: 2px;

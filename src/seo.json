@@ -24,7 +24,7 @@
     },
     "/au": {
       "title": "Raabta Australia — WhatsApp inbox, campaigns and bookings for small business",
-      "description": "Turn WhatsApp chats into confirmed bookings. A shared team inbox, automatic reminders and campaigns priced in AUD, on the official WhatsApp Business API. For tradies, salons, clinics and local businesses in Australia. 14 days free, no card needed."
+      "description": "Turn WhatsApp chats into confirmed bookings. A shared team inbox, automatic reminders and campaigns with the cost shown first, on the official WhatsApp Business API. Now in a pilot with Australian tradies, salons and local businesses."
     },
     "/au/product": {
       "title": "Product · Raabta Australia",
@@ -32,11 +32,11 @@
     },
     "/au/solutions": {
       "title": "Solutions · Raabta Australia",
-      "description": "How tradies, hair and beauty salons, allied health clinics, grocers, caterers, tutors and wedding vendors in Australia use Raabta to answer enquiries and fill bookings on WhatsApp."
+      "description": "How tradies, hair and beauty salons, grocers, caterers, education agents and wedding vendors in Australia use Raabta to answer enquiries and fill bookings on WhatsApp."
     },
     "/au/pricing": {
-      "title": "Pricing in AUD · Raabta Australia",
-      "description": "Raabta plans from A$39 a month, GST included. WhatsApp messages at Meta's own rate plus 15%, with the campaign cost shown in AUD before you send."
+      "title": "Pricing · Raabta Australia",
+      "description": "Raabta's Starter, Growth and Pro plans for Australian businesses. During the pilot, AUD pricing is agreed with you on a call. WhatsApp messages at Meta's own rate, plus 15% through the Raabta wallet."
     },
     "/au/about": {
       "title": "About & contact · Raabta Australia",

@@ -256,7 +256,8 @@ const SOLUTIONS: Solution[] = [
 ]
 
 /* Australian site: the businesses most likely to have customers on WhatsApp already.
-   Chats are illustrative. Prices come from the AU region settings (to confirm). */
+   Chats are illustrative. Health and NDIS providers are left out until a privacy review
+   of Australian health information is done; services for children need the same review. */
 const SOLUTIONS_AU: Solution[] = [
   {
     id: 'trades',
@@ -283,7 +284,7 @@ const SOLUTIONS_AU: Solution[] = [
       {
         title: 'A reminder the day before',
         text: 'Fewer wasted trips: customers get a reminder automatically and can reschedule from the message.',
-        feat: 'Utility messages · AUD_UTILITY each',
+        feat: 'Automatic reminders · every plan',
       },
     ],
     thread: {
@@ -323,7 +324,7 @@ const SOLUTIONS_AU: Solution[] = [
       {
         title: 'Hold the slot with a deposit',
         text: 'Ask for a deposit for longer services like colour or a bridal trial, so the slot is really theirs.',
-        feat: 'Advance payments · Growth & Pro',
+        feat: 'Deposits · Growth & Pro · Australian payments set up on your call',
       },
     ],
     thread: {
@@ -334,46 +335,6 @@ const SOLUTIONS_AU: Solution[] = [
       msgs: [
         { from: 'out', time: '18:00', text: 'Reminder: cut and colour tomorrow at 10:00 am with Priya. See you then!', buttons: ['See you there', 'Reschedule'] },
         { from: 'in', time: '18:05', text: 'See you there 🙌' },
-      ],
-    },
-  },
-  {
-    id: 'clinics',
-    kicker: 'Allied health & clinics',
-    title: (
-      <>
-        Appointments that <span className="voice">confirm themselves.</span>
-      </>
-    ),
-    intro:
-      'Physios, chiros, dentists, psychologists and NDIS providers spend hours confirming visits by phone. Move the routine to WhatsApp and keep reception for the people in front of them.',
-    who: ['Physio & chiro', 'Dental', 'GP & specialist clinics', 'NDIS providers'],
-    moments: [
-      {
-        title: 'Confirmations go out on their own',
-        text: 'Every booking sends a confirmation, and a reminder follows before the visit.',
-        feat: 'Utility messages · AUD_UTILITY each',
-      },
-      {
-        title: 'Reception shares one number',
-        text: 'Assign questions to the right person and see which patients are still waiting for a reply.',
-        feat: 'Shared inbox · assignment',
-      },
-      {
-        title: 'Keep clinical detail out of chat',
-        text: 'Use WhatsApp for times, directions and reminders. Health details belong in your practice software.',
-        feat: 'Your privacy obligations still apply',
-      },
-    ],
-    thread: {
-      name: 'Your clinic',
-      sub: 'Business account',
-      initial: 'C',
-      day: 'Today',
-      msgs: [
-        { from: 'out', time: '09:00', text: 'Your appointment is confirmed for Tue 25 Nov at 5:30 pm. We’ll remind you the day before.' },
-        { from: 'in', time: '09:12', text: 'Thanks! Is there parking nearby?' },
-        { from: 'out', time: '09:14', text: 'Yes, there’s 2P street parking out the front. See you Tuesday!' },
       ],
     },
   },
@@ -402,7 +363,7 @@ const SOLUTIONS_AU: Solution[] = [
       {
         title: 'Specials for the people who care',
         text: 'Diwali sweets, Eid platters, Christmas hampers or an EOFY special: send to a saved group and see the cost before you confirm.',
-        feat: 'Campaigns · promotion AUD_PROMO per message',
+        feat: 'Campaigns · cost shown before you send',
       },
     ],
     thread: {
@@ -419,15 +380,15 @@ const SOLUTIONS_AU: Solution[] = [
   },
   {
     id: 'coaches',
-    kicker: 'Tutors, coaches & agents',
+    kicker: 'Adult education & agents',
     title: (
       <>
         Every enquiry, <span className="voice">followed up.</span>
       </>
     ),
     intro:
-      'Tutors, driving schools, coaches, and migration and education agents win on follow-up. Every enquiry is captured, lands on your board and is followed up until a session or a call is booked.',
-    who: ['Tutoring & coaching colleges', 'Driving schools', 'Migration & education agents', 'Coaches'],
+      'English test prep, migration and education agents, and business coaches win on follow-up. Every enquiry is captured, lands on your board and is followed up until a session or a call is booked.',
+    who: ['IELTS & PTE prep', 'Migration & education agents', 'Business & career coaches', 'Professional courses'],
     moments: [
       {
         title: 'The AI captures the enquiry',
@@ -451,8 +412,8 @@ const SOLUTIONS_AU: Solution[] = [
       initial: 'P',
       day: 'Monday',
       msgs: [
-        { from: 'in', time: '20:10', text: 'Hi! Do you have selective school prep classes starting next term?' },
-        { from: 'out', time: '20:12', text: 'Yes! Term 1 classes start on 3 Feb. You can book a free assessment here.', buttons: ['Book an assessment'] },
+        { from: 'in', time: '20:10', text: 'Hi! Do you have PTE classes starting this month?' },
+        { from: 'out', time: '20:12', text: 'Yes! The next evening batch starts on 3 Feb. You can book a free level check here.', buttons: ['Book a level check'] },
       ],
     },
   },
@@ -481,7 +442,7 @@ const SOLUTIONS_AU: Solution[] = [
       {
         title: 'Quote, deposit, confirmed',
         text: 'Build a quote from your rate card and send a payment link. When the deposit is paid, the booking confirms itself.',
-        feat: 'Quotes & payment links',
+        feat: 'Quotes & payment links · Australian payments set up on your call',
       },
     ],
     thread: {
@@ -534,16 +495,7 @@ function Thread({ t }: { t: Solution['thread'] }) {
 
 export default function Solutions() {
   const r = useRegion()
-  const SOLUTIONS_R =
-    r.id === 'au'
-      ? SOLUTIONS_AU.map((x) => ({
-          ...x,
-          moments: x.moments.map((m) => ({
-            ...m,
-            feat: m.feat.replace('AUD_UTILITY', r.money(r.utility)).replace('AUD_PROMO', r.money(r.promo)),
-          })),
-        }))
-      : SOLUTIONS
+  const SOLUTIONS_R = r.id === 'au' ? SOLUTIONS_AU : SOLUTIONS
   const ref = useRef<HTMLDivElement>(null)
   useReveals(ref)
 
@@ -559,7 +511,7 @@ export default function Solutions() {
           </h1>
           <p className="lede" data-reveal data-delay="0.1">
             {r.id === 'au'
-              ? 'Tradies, salons, clinics, grocers, tutors and creators all run on conversations.'
+              ? 'Tradies, salons, grocers, caterers, agents and creators all run on conversations.'
               : 'Shops, studios, clinics, coaches and creators all run on conversations.'} Here's how each one uses Raabta day to
             day. The chats shown are illustrative examples, not real customers.
           </p>

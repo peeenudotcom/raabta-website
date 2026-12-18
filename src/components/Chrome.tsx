@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { LINKS, demoChatLink } from '../lib/site'
 import { IN, AU, pathIn, rememberRegion, usePath, useRegion } from '../lib/region'
+import { PrimaryCta, SecondaryCta } from './Cta'
 
 const PAGES = [
   { to: '/product', label: 'Product' },
@@ -28,6 +29,7 @@ export function Nav() {
   const loc = useLocation()
   const btnRef = useRef<HTMLButtonElement>(null)
   const p = usePath()
+  const r = useRegion()
 
   useEffect(() => setOpen(false), [loc.pathname])
   useEffect(() => {
@@ -59,12 +61,12 @@ export function Nav() {
           <a className="nav-signin" href={LINKS.signin}>
             Sign in
           </a>
-          <a className="nav-signin nav-demo" href={LINKS.demo}>
-            Book a walkthrough
-          </a>
-          <a className="btn btn-lime btn-sm nav-trial" href={LINKS.trial}>
-            Start free trial
-          </a>
+          {!r.pilot && (
+            <a className="nav-signin nav-demo" href={LINKS.demo}>
+              Book a walkthrough
+            </a>
+          )}
+          <PrimaryCta className="btn btn-lime btn-sm nav-trial" arrow={false} where="nav" />
           <button
             ref={btnRef}
             className="nav-toggle"
@@ -96,12 +98,12 @@ export function Nav() {
           <a className="btn btn-ghost" href={LINKS.signin}>
             Sign in
           </a>
-          <a className="btn btn-ghost" href={LINKS.demo}>
-            Book a walkthrough
-          </a>
-          <a className="btn btn-lime" href={LINKS.trial}>
-            Free trial
-          </a>
+          {!r.pilot && (
+            <a className="btn btn-ghost" href={LINKS.demo}>
+              Book a walkthrough
+            </a>
+          )}
+          <PrimaryCta className="btn btn-lime" arrow={false} label={r.pilot ? undefined : 'Free trial'} where="nav-sheet" />
         </div>
       </div>
     </header>
@@ -133,7 +135,7 @@ export function Footer() {
           <div>
             <h3>Account</h3>
             <ul>
-              <li><a href={LINKS.trial}>Start free trial</a></li>
+              <li><PrimaryCta className="" arrow={false} where="footer" /></li>
               <li><a href={LINKS.signin}>Sign in</a></li>
               <li><a href={LINKS.contact}>Contact</a></li>
             </ul>
@@ -206,6 +208,7 @@ export function FinalCTA({
 }: {
   title?: React.ReactNode
 }) {
+  const r = useRegion()
   return (
     <section className="final" aria-labelledby="final-title">
       <div className="final-bubbles" aria-hidden>
@@ -222,15 +225,11 @@ export function FinalCTA({
           {title}
         </h2>
         <p className="lede" data-reveal data-delay="0.1">
-          14 days of everything in Growth, free. No card needed.
+          {r.cta.note}
         </p>
         <div className="hero-ctas" data-reveal data-delay="0.2">
-          <a className="btn btn-lime" href={LINKS.trial}>
-            Start your free trial <span className="arrow">→</span>
-          </a>
-          <a className="btn btn-ghost" href={LINKS.demo}>
-            Book a live walkthrough
-          </a>
+          <PrimaryCta label={r.pilot ? undefined : 'Start your free trial'} where="final" />
+          <SecondaryCta where="final" />
         </div>
         <DemoChat />
       </div>

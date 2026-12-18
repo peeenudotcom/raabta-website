@@ -191,11 +191,11 @@ export function CampaignMock() {
           </div>
           <div>
             <small>Type</small>
-            <b>Promotion · {r.money(r.promo)}</b>
+            <b>{r.pilot ? 'Promotion' : `Promotion · ${r.money(r.promo)}`}</b>
           </div>
           <div>
-            <small>Cost, {r.tax.inclusive ? 'inc.' : 'before'} {r.tax.name}</small>
-            <b>{r.money(Math.round(recipients * r.promo * 100) / 100)}</b>
+            <small>{r.pilot ? 'Cost' : `Cost, ${r.tax.inclusive ? 'inc.' : 'before'} ${r.tax.name}`}</small>
+            <b>{r.pilot ? 'Shown first' : r.money(Math.round(recipients * r.promo * 100) / 100)}</b>
           </div>
           <span className="go m-go">Confirm &amp; send</span>
         </div>

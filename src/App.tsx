@@ -8,6 +8,7 @@ import Pricing from './pages/Pricing'
 import About from './pages/About'
 import SEO from './seo.json'
 import { RegionProvider, regionFromPath, usePath } from './lib/region'
+import { SiteAnalytics } from './components/Cta'
 
 type PageMeta = { title: string; description: string }
 const PAGES = SEO.pages as Record<string, PageMeta>
@@ -29,7 +30,17 @@ function Titles() {
     const page = PAGES[pathname]
     document.documentElement.lang = regionFromPath(pathname).lang
     document.title = page?.title ?? 'Page not found · Raabta'
-    if (!page) return
+    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    if (!page) {
+      if (!robots) {
+        robots = document.createElement('meta')
+        robots.name = 'robots'
+        document.head.appendChild(robots)
+      }
+      robots.content = 'noindex'
+      return
+    }
+    robots?.remove()
     const url = SEO.site + (pathname === '/' ? '/' : pathname)
     setMeta('name', 'description', page.description)
     setMeta('property', 'og:title', page.title)
@@ -88,6 +99,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <SiteAnalytics />
       </RegionProvider>
     </BrowserRouter>
   )
