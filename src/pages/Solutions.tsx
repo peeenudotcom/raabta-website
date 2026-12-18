@@ -314,9 +314,6 @@ export default function Solutions() {
             ))}
           </nav>
         </div>
-        <div className="ghost-word" aria-hidden data-speed="-0.15">
-          Namaste
-        </div>
       </header>
 
       <div className="wrap">
