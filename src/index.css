@@ -3315,3 +3315,13 @@ p {
     font-size: 16px;
   }
 }
+
+/* Solutions: the phone column spans the whole section so the phone can stay in view while the text scrolls */
+@media (min-width: 901px) {
+  .solution-grid > :last-child {
+    align-self: stretch;
+  }
+  .solution .phone-thread {
+    top: clamp(110px, 16vh, 160px);
+  }
+}
