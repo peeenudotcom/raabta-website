@@ -1,7 +1,7 @@
 # Raabta marketing site
 
 React 19 + TypeScript + Vite, GSAP ScrollTrigger for motion, React Router for pages.
-Nothing here touches the live Raabta app — all CTAs link out to the app at app.raabtachat.com (raabta.tarahutaibuilds.com still works).
+Nothing here touches the live Raabta app — all CTAs link out to raabta.tarahutaibuilds.com.
 
 ## Run
 
