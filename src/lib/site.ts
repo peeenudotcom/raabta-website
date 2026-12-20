@@ -2,7 +2,7 @@
 // Every figure here was checked against https://raabta.tarahutaibuilds.com on 16 Nov 2026.
 // Plan details were re-checked against the team's feature guide on 28 Nov 2026.
 
-const APP = 'https://raabta.tarahutaibuilds.com'
+const APP = 'https://app.raabtachat.com'
 
 export const LINKS = {
   signin: `${APP}/login`,
